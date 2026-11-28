@@ -1,0 +1,56 @@
+name: Check for new/changed NetExec modules
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # weekly, Monday 06:00 UTC
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Install latest NetExec into a venv
+        run: |
+          python -m venv /tmp/nxcenv
+          /tmp/nxcenv/bin/pip install git+https://github.com/Pennyw0rth/NetExec
+      - name: Introspect latest NetExec
+        run: /tmp/nxcenv/bin/python tools/introspect.py /tmp/nxc-latest.json
+      - name: Diff module/protocol names against curated data
+        run: |
+          python - <<'PYEOF'
+          import json, yaml, glob, sys
+          latest = json.load(open("/tmp/nxc-latest.json"))
+          curated = {}
+          for f in glob.glob("data/curated/modules_*.yml"):
+              curated.update(yaml.safe_load(open(f)))
+          new_mods = [n for n, m in latest["modules"].items()
+                      if not m["description"].strip().upper().startswith("[REMOVED]")
+                      and n not in curated and n != "example module"]
+          new_protos = [p for p in latest["protocols"] if p not in yaml.safe_load(open("data/curated/protocols.yml"))]
+          if new_mods or new_protos:
+              print("::warning::New/uncurated modules:", new_mods)
+              print("::warning::New/uncurated protocols:", new_protos)
+              with open("sync-report.txt", "w") as f:
+                  f.write(f"New modules not yet curated: {new_mods}\nNew protocols not yet curated: {new_protos}\n")
+              sys.exit(1)
+          print("No new modules/protocols found.")
+          PYEOF
+      - name: Open issue if drift found
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.existsSync('sync-report.txt') ? fs.readFileSync('sync-report.txt', 'utf8') : 'New modules/protocols detected.';
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'NetExec docs out of sync with upstream',
+              body: body + '\n\nRun `tools/introspect.py` against latest NetExec and add entries to `data/curated/`.',
+              labels: ['docs-sync']
+            });

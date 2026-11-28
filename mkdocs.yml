@@ -1,0 +1,54 @@
+site_name: NetExec Reference
+site_description: Comprehensive, source-generated documentation for NetExec (nxc) — every protocol, every module (including undocumented ones), plus a methodology/kill-chain view.
+repo_url: https://github.com/imhasin/netexec-docs
+repo_name: netexec-docs
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: red
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: black
+      accent: red
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+markdown_extensions:
+  - tables
+  - fenced_code
+  - admonition
+  - toc:
+      permalink: true
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Protocol reference:
+    - Overview: protocols/index.md
+    - FTP: protocols/ftp.md
+    - LDAP: protocols/ldap.md
+    - MSSQL: protocols/mssql.md
+    - NFS: protocols/nfs.md
+    - RDP: protocols/rdp.md
+    - SMB: protocols/smb.md
+    - SSH: protocols/ssh.md
+    - VNC: protocols/vnc.md
+    - WINRM: protocols/winrm.md
+    - WMI: protocols/wmi.md
+  - Methodology: methodology/index.md
+  - All modules: modules/index.md
