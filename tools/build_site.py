@@ -116,27 +116,103 @@ def protocol_md(name, pdata, meta, modules_for_proto):
     return "\n".join(lines)
 
 
+TIER_ORDER = ["none", "cred", "admin"]
+TIER_LABEL = {
+    "none": "You have no credential yet",
+    "cred": "You have a valid credential (domain or local, non-admin)",
+    "admin": "You have admin-level access",
+}
+TIER_BLURB = {
+    "none": "Nothing authenticated yet. These either need no credential at all, or only check for a "
+            "vulnerability/misconfiguration pre-auth. Run these first on any new target — some of them "
+            "(`gpp_password`, `timeroast`, `zerologon`) can hand you a credential outright.",
+    "cred": "Any domain or local account, no admin rights. Most of what you can do here is read-only "
+            "recon and looting of secrets that were left somewhere a regular user can reach. A few modules "
+            "need something more specific on top of a credential (a writable share, a SQL login, a coercion "
+            "listener) — that extra requirement is called out on each one.",
+    "admin": "Local admin on the target, admin on a DC, SQL sysadmin, or Backup Operator membership. This "
+             "is where lsass/NTDS dumping, service exec and most privilege-abuse modules live. Prefer the "
+             "quieter options (`masky`, `dpapi_hash`) over the loud ones (`procdump`, `nanodump`) when opsec "
+             "matters — `enum_av` tells you what's watching before you choose.",
+}
+ADMIN_REQS = {"admin-cred", "admin-cred-dc", "sql-sysadmin", "backup-operator-member"}
+NONE_REQS = {"none", ""}
+# requirement tags that mean "needs something extra beyond the tier baseline" — shown as a callout per module
+EXTRA_REQ_LABEL = {
+    "share-write": "write access to a share",
+    "sql-login": "a SQL login",
+    "linked-server": "a linked SQL server",
+    "listener": "a listener you control (for coercion)",
+    "second-account": "a second account to test with",
+    "group-write-rights": "write rights on a group",
+    "machine-account-quota": "available Machine Account Quota",
+    "laps-read-rights": "read rights on LAPS attributes",
+    "write-msds-keycredentiallink": "write rights on msDS-KeyCredentialLink",
+    "domain-admin-child": "admin on a child domain",
+    "bloodhound-data": "a BloodHound dataset already collected",
+    "keepass-running": "KeePass running on the target",
+    "adcs-template": "a usable ADCS enrollment template",
+    "metasploit-listener": "a Metasploit handler", "metasploit-handler": "a Metasploit handler",
+    "empire-listener": "an Empire listener",
+    "admin-cred-dc": "admin specifically on a DC",
+}
+
+
+def tier_for(req):
+    reqs = set(req)
+    if reqs & ADMIN_REQS:
+        return "admin"
+    if reqs <= NONE_REQS:
+        return "none"
+    return "cred"
+
+
 def methodology_md():
-    by_phase = defaultdict(list)
+    buckets = defaultdict(lambda: defaultdict(list))  # tier -> phase -> [names]
     for n, m in DATA["modules"].items():
         if m["removed"] or n not in CURATED:
             continue
-        by_phase[CURATED[n]["ph"]].append(n)
-    lines = ["# Methodology / kill-chain view", "",
-             "Modules grouped by what you need before you can run them, and what stage of an engagement they fit. "
-             "Within each phase, start from the top.", ""]
-    for ph in PHASE_ORDER:
-        mods = sorted(by_phase.get(ph, []), key=mod_sort_key)
-        if not mods:
+        c = CURATED[n]
+        buckets[tier_for(c.get("req", []))][c["ph"]].append(n)
+
+    lines = [
+        "# Methodology / kill-chain view",
+        "",
+        "The same module set as the [protocol reference](../protocols/index.md), reorganized around the "
+        "question you actually have in the field: **what do I already have, and what does that let me run "
+        "next?** First split by situation (what you have), then by phase (what the module is for). Every "
+        "entry explains why you'd reach for it, not just what it's called.",
+        "",
+    ]
+    for tier in TIER_ORDER:
+        if buckets.get(tier):
+            lines.append(f"- [{TIER_LABEL[tier]}](#{slug(TIER_LABEL[tier])})")
+    lines.append("")
+    for tier in TIER_ORDER:
+        phases = buckets.get(tier, {})
+        if not phases:
             continue
-        lines.append(f"## {PHASE_LABEL.get(ph, ph.title())}")
+        lines.append(f"## {TIER_LABEL[tier]}")
         lines.append("")
-        lines.append("| Module | Protocols | Requires | Produces |")
-        lines.append("|---|---|---|---|")
-        for n in mods:
-            m = DATA["modules"][n]
-            c = CURATED[n]
-            lines.append(f"| [`{n}`](../modules/{slug(n)}.md) | {', '.join(m['protocols'])} | {', '.join(c.get('req',[])) or '-'} | {', '.join(c.get('prod',[])) or '-'} |")
+        lines.append(TIER_BLURB[tier])
+        lines.append("")
+        for ph in PHASE_ORDER:
+            mods = sorted(phases.get(ph, []), key=mod_sort_key)
+            if not mods:
+                continue
+            lines.append(f"### {PHASE_LABEL.get(ph, ph.title())}")
+            lines.append("")
+            for n in mods:
+                m = DATA["modules"][n]
+                c = CURATED[n]
+                extras = [EXTRA_REQ_LABEL[r] for r in c.get("req", []) if r in EXTRA_REQ_LABEL]
+                extra_str = f" — needs **{', '.join(extras)}** on top of this" if extras else ""
+                protos = ", ".join(f"`{p}`" for p in m["protocols"])
+                produces = ", ".join(c.get("prod", [])) or "-"
+                lines.append(f"**[`{n}`](../modules/{slug(n)}.md)** ({protos}){extra_str}")
+                lines.append("")
+                lines.append(f"> {c.get('note', m['description'])} *(produces: {produces})*")
+                lines.append("")
         lines.append("")
     return "\n".join(lines)
 
