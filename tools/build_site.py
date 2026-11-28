@@ -175,13 +175,20 @@ def methodology_md():
         c = CURATED[n]
         buckets[tier_for(c.get("req", []))][c["ph"]].append(n)
 
+    walkthrough = (ROOT / "data/curated/walkthrough.md").read_text()
+
     lines = [
         "# Methodology / kill-chain view",
         "",
-        "The same module set as the [protocol reference](../protocols/index.md), reorganized around the "
-        "question you actually have in the field: **what do I already have, and what does that let me run "
-        "next?** First split by situation (what you have), then by phase (what the module is for). Every "
-        "entry explains why you'd reach for it, not just what it's called.",
+        "Two layers. First, a [full engagement walkthrough](#full-engagement-walkthrough-start-to-finish) "
+        "that goes start-to-finish through a real AD test across four common starting scenarios. Second, "
+        "the complete module set reorganized as a quick-reference lookup: **what do I already have, and "
+        "what does that let me run next?** — split by situation, then by phase, with the reasoning for each "
+        "module spelled out instead of just its name.",
+        "",
+        walkthrough,
+        "",
+        "## Module quick reference, by situation",
         "",
     ]
     for tier in TIER_ORDER:
