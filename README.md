@@ -7,7 +7,9 @@ Built against **v1.5.1** ("Yippie-Ki-Yay", commit `3999b0ab`): 10 protocols, 126
 tracked including historical/removed ones), each tagged with phase, prerequisites and output — including modules
 not listed in the official wiki at the time of writing (e.g. `slinky`).
 
-Live site: published via GitHub Pages — see "Publishing" below.
+Live site: **https://imhasin.github.io/NetExec-Guide/**
+
+Free to use, copy, modify and redistribute by anyone — see [License](#license).
 
 ## Layout
 
@@ -64,3 +66,8 @@ mkdocs serve
 This documents NetExec's own protocols and modules as shipped upstream — attack techniques already built into
 a widely used, actively maintained open-source pentesting tool, with notes on detection footprint so defenders
 and operators alike know what each module touches.
+
+## License
+
+[MIT](LICENSE) — free for anyone to use, copy, modify and redistribute, with no cost and no restriction beyond
+keeping the copyright notice. NetExec itself is BSD-2-Clause; see the LICENSE file for how the two apply.
