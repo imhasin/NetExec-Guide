@@ -5,11 +5,20 @@ on:
     - cron: "0 6 * * 1"  # weekly, Monday 06:00 UTC
   workflow_dispatch: {}
 
+# Least privilege: read the repo, open an issue on drift, nothing else.
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # This job installs and runs unpinned upstream NetExec code, so do not
+          # leave the GITHUB_TOKEN in .git/config where that code could read it.
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
