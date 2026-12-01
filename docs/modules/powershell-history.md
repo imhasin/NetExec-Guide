@@ -1,25 +1,35 @@
-# powershell_history
+# `powershell_history`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Extracts PowerShell history for all users and looks for sensitive commands.
 
-Extracts PowerShell history for all users and looks for sensitive commands.
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** cleartext-creds, files
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod">files</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Reads PSReadLine history files from every user profile.
+    Looks for secrets typed into PowerShell by past interactive sessions.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Looks for secrets typed into PowerShell by past interactive sessions.
+    Reads PSReadLine history files from every user profile.
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M powershell_history
+nxc smb <target> -u <user> -p <pass> -M powershell_history
 ```
 
-Source: `nxc/modules/powershell_history.py` (65 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/powershell_history.py` (65 lines)</small>

@@ -1,37 +1,47 @@
-# winscp
+# `winscp`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Looks for WinSCP.ini files in the registry and default locations and tries to extract credentials.
 
-Looks for WinSCP.ini files in the registry and default locations and tries to extract credentials.
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** cleartext-creds
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">cleartext creds</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Reads WinSCP.ini from registry/disk.
+    Decodes WinSCP saved site passwords.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Decodes WinSCP saved site passwords.
+    Reads WinSCP.ini from registry/disk.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-PATH        Specify the Path if you already found a WinSCP.ini file. (Example: PATH="C:\\Users\\USERNAME\\Documents\\WinSCP_Passwords\\WinSCP.ini")
+    ```text
+    PATH        Specify the Path if you already found a WinSCP.ini file. (Example: PATH="C:\\Users\\USERNAME\\Documents\\WinSCP_Passwords\\WinSCP.ini")
 
 REQUIRES ADMIN PRIVILEGES:
 As Default the script looks into the registry and searches for WinSCP.ini files in
     \"C:\\Users\\{USERNAME}\\Documents\\WinSCP.ini\" and in
     \"C:\\Users\\{USERNAME}\\AppData\\Roaming\\WinSCP.ini\",
     for every user found on the System.
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M winscp
+nxc smb <target> -u <user> -p <pass> -M winscp
 ```
 
-Source: `nxc/modules/winscp.py` (386 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/winscp.py` (386 lines)</small>

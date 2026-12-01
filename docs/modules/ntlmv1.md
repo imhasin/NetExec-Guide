@@ -1,25 +1,35 @@
-# ntlmv1
+# `ntlmv1`
 
-`Admin-tier` · protocols: `smb` · category: Enumeration
+> Detect if lmcompatibilitylevel on the target is set to lower than 3 (which means ntlmv1 is enabled)
 
-Detect if lmcompatibilitylevel on the target is set to lower than 3 (which means ntlmv1 is enabled)
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-vulnerability-check">Vuln check</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `vulnerability-check`
-- **Requires:** admin-cred
-- **Produces:** vuln-status
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-bug-check: Vulnerability checks |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">vuln status</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Remote registry read.
+    Flags hosts with LmCompatibilityLevel < 3 (NTLMv1 enabled), a relay/crack target.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Flags hosts with LmCompatibilityLevel < 3 (NTLMv1 enabled), a relay/crack target.
+    Remote registry read.
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M ntlmv1
+nxc smb <target> -u <user> -p <pass> -M ntlmv1
 ```
 
-Source: `nxc/modules/ntlmv1.py` (55 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/ntlmv1.py` (55 lines)</small>

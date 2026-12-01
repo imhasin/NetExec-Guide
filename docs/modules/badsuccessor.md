@@ -1,31 +1,41 @@
-# badsuccessor
+# `badsuccessor`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Check if vulnerable to bad successor attack (DMSA)
 
-Check if vulnerable to bad successor attack (DMSA)
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-vulnerability-check">Vuln check</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `vulnerability-check`
-- **Requires:** valid-cred
-- **Produces:** vuln-status
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-bug-check: Vulnerability checks |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">vuln status</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads only.
+    Checks for the dMSA (delegated Managed Service Account) condition behind the BadSuccessor issue by reviewing permissions on OUs.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Checks for the dMSA (delegated Managed Service Account) condition behind the BadSuccessor issue by reviewing permissions on OUs.
+    LDAP reads only.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M badsuccessor
+nxc ldap <target> -u <user> -p <pass> -M badsuccessor
 ```
 
-Source: `nxc/modules/badsuccessor.py` (216 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/badsuccessor.py` (216 lines)</small>

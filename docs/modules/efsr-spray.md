@@ -1,23 +1,42 @@
-# efsr_spray
+# `efsr_spray`
 
-`Low-priv` · protocols: `smb` · category: Privilege Escalation
+> [REMOVED] Tries to activate the EFSR service by creating a file with the encryption attribute on some available share.
 
-> **Removed from current NetExec** — kept here for historical reference only.
+!!! warning "Removed from current NetExec"
 
-[REMOVED] Tries to activate the EFSR service by creating a file with the encryption attribute on some available share.
+    Kept here for historical reference only — not shipped in the documented build.
 
-## Module options
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-```text
-FILE_NAME      Name of the file which will be tried to create and afterwards delete
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Protocols** | `smb` |
+| **Requires** | `none` |
+| **Produces** | <span class="nxc-badge nb-prod">—</span> |
+
+!!! note "Opsec / footprint"
+
+    _not documented_
+
+??? note "Module options (`-o KEY=value`)"
+
+    ```text
+    FILE_NAME      Name of the file which will be tried to create and afterwards delete
 SHARE_NAME     If set, ONLY this share will be used
 EXCLUDED_SHARES List of share names which will not be used, separated by comma
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M efsr_spray
+nxc smb <target> -u <user> -p <pass> -M efsr_spray
 ```
 
-Source: `nxc/modules/efsr_spray.py` (20 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/efsr_spray.py` (20 lines)</small>

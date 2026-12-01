@@ -1,25 +1,35 @@
-# hyperv-host
+# `hyperv-host`
 
-`Admin-tier` · protocols: `smb` · category: Enumeration
+> Performs a registry query on the VM to lookup its HyperV Host
 
-Performs a registry query on the VM to lookup its HyperV Host
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** admin-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Remote registry read.
+    Identifies the Hyper-V host of a VM, useful for finding hypervisor targets.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Identifies the Hyper-V host of a VM, useful for finding hypervisor targets.
+    Remote registry read.
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M hyperv-host
+nxc smb <target> -u <user> -p <pass> -M hyperv-host
 ```
 
-Source: `nxc/modules/hyperv-host.py` (53 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/hyperv-host.py` (53 lines)</small>

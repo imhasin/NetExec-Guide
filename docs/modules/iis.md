@@ -1,31 +1,41 @@
-# iis
+# `iis`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Checks for credentials in IIS Application Pool configuration files using appcmd.exe
 
-Checks for credentials in IIS Application Pool configuration files using appcmd.exe
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** cleartext-creds
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">cleartext creds</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Runs appcmd.exe remotely via exec method.
+    Reads IIS application pool identity passwords from configuration.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Reads IIS application pool identity passwords from configuration.
+    Runs appcmd.exe remotely via exec method.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M iis
+nxc smb <target> -u <user> -p <pass> -M iis
 ```
 
-Source: `nxc/modules/iis.py` (76 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/iis.py` (76 lines)</small>

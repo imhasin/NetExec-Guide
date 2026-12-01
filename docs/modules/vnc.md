@@ -1,31 +1,57 @@
-# vnc
+# `vnc`
 
-`Admin-tier` · protocols: `smb`, `wmi`, `winrm` · category: Credential Dumping
+> Loot Passwords from VNC server and client configurations
 
-Loot Passwords from VNC server and client configurations
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** cleartext-creds
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb`, `wmi`, `winrm` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">cleartext creds</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Reads VNC server/client config files/registry remotely.
+    Recovers VNC passwords (weakly obfuscated DES) from common VNC implementations.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Recovers VNC passwords (weakly obfuscated DES) from common VNC implementations.
+    Reads VNC server/client config files/registry remotely.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-NO_REMOTEOPS     Do not use RemoteRegistry. Will not dump RealVNC, ThighVNC and TigerVNC passwords. Default is False
-```
+    | Option | Description |
+    |---|---|
+    | `NO_REMOTEOPS` | Do not use RemoteRegistry. Will not dump RealVNC, ThighVNC and TigerVNC passwords. Default is False |
 
-## Example
+## Usage
 
-```bash
-nxc smb <target> -u user -p pass -M vnc
-```
+=== "smb"
 
-Source: `nxc/modules/vnc.py` (216 lines)
+    ```bash
+    nxc smb <target> -u <user> -p <pass> -M vnc -o NO_REMOTEOPS=<value>
+    ```
+
+=== "wmi"
+
+    ```bash
+    nxc wmi <target> -u <user> -p <pass> -M vnc -o NO_REMOTEOPS=<value>
+    ```
+
+=== "winrm"
+
+    ```bash
+    nxc winrm <target> -u <user> -p <pass> -M vnc -o NO_REMOTEOPS=<value>
+    ```
+
+Options: `NO_REMOTEOPS` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [`wmi` protocol](../protocols/wmi.md) · [`winrm` protocol](../protocols/winrm.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/vnc.py` (216 lines)</small>

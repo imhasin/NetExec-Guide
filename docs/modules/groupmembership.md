@@ -1,31 +1,43 @@
-# groupmembership
+# `groupmembership`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Query the groups to which a user belongs.
 
-Query the groups to which a user belongs.
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** domain-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">domain info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads.
+    Shows the groups a user belongs to.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Shows the groups a user belongs to.
+    LDAP reads.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-USER    Choose a username to query group membership
-```
+    | Option | Description |
+    |---|---|
+    | `USER` | Choose a username to query group membership |
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M groupmembership
+nxc ldap <target> -u <user> -p <pass> -M groupmembership -o USER=<value>
 ```
 
-Source: `nxc/modules/groupmembership.py` (86 lines)
+Options: `USER` — pass with `-o KEY=value`.
+
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/groupmembership.py` (86 lines)</small>

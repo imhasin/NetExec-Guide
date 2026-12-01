@@ -1,25 +1,33 @@
-# keepass_trigger
+# `keepass_trigger`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Set up a malicious KeePass trigger to export the database in cleartext.
 
-Set up a malicious KeePass trigger to export the database in cleartext.
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred, keepass-running
-- **Produces:** cleartext-creds
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred`, `keepass-running` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">cleartext creds</span> |
 
-## Opsec
+!!! warning "Extra prerequisite"
 
-Writes a malicious trigger into KeePass config and waits for it to fire or forces a restart; intrusive and detectable.
+    On top of the access tier above, this needs **KeePass running on the target**.
 
-## Notes
+!!! tip "When to use it"
 
-Exports the KeePass DB in cleartext by planting an export trigger.
+    Exports the KeePass DB in cleartext by planting an export trigger.
 
-## Module options
+!!! danger "Opsec — loud"
 
-```text
-ACTION (mandatory)      Performs one of the following actions, specified by the user:
+    Writes a malicious trigger into KeePass config and waits for it to fire or forces a restart; intrusive and detectable.
+
+??? note "Module options (`-o KEY=value`)"
+
+    ```text
+    ACTION (mandatory)      Performs one of the following actions, specified by the user:
                           ADD           insert a new malicious trigger into KEEPASS_CONFIG_PATH's specified file
                           CHECK         check if a malicious trigger is currently set in KEEPASS_CONFIG_PATH's
                                         specified file
@@ -47,12 +55,18 @@ PSH_EXEC_METHOD         Powershell execution method, may avoid detections depend
 
 Not all variables used by the module are available as options (ex: trigger name, temp folder path, etc.),
 but they can still be easily edited in the module __init__ code if needed
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M keepass_trigger
+nxc smb <target> -u <user> -p <pass> -M keepass_trigger
 ```
 
-Source: `nxc/modules/keepass_trigger.py` (409 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/keepass_trigger.py` (409 lines)</small>

@@ -1,25 +1,55 @@
-# rdcman
+# `rdcman`
 
-`Admin-tier` · protocols: `smb`, `wmi`, `winrm`, `mssql` · category: Credential Dumping
+> Remotely dump Remote Desktop Connection Manager (sysinternals) credentials
 
-Remotely dump Remote Desktop Connection Manager (sysinternals) credentials
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span> <span class="nxc-badge nb-proto">mssql</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** cleartext-creds
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb`, `wmi`, `winrm`, `mssql` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">cleartext creds</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Reads RDCMan .rdg files from user profiles.
+    Extracts Sysinternals RDCMan saved RDP credentials.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Extracts Sysinternals RDCMan saved RDP credentials.
+    Reads RDCMan .rdg files from user profiles.
 
-## Example
+## Usage
 
-```bash
-nxc smb <target> -u user -p pass -M rdcman
-```
+=== "smb"
 
-Source: `nxc/modules/rdcman.py` (44 lines)
+    ```bash
+    nxc smb <target> -u <user> -p <pass> -M rdcman
+    ```
+
+=== "wmi"
+
+    ```bash
+    nxc wmi <target> -u <user> -p <pass> -M rdcman
+    ```
+
+=== "winrm"
+
+    ```bash
+    nxc winrm <target> -u <user> -p <pass> -M rdcman
+    ```
+
+=== "mssql"
+
+    ```bash
+    nxc mssql <target> -u <user> -p <pass> -M rdcman
+    ```
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [`wmi` protocol](../protocols/wmi.md) · [`winrm` protocol](../protocols/winrm.md) · [`mssql` protocol](../protocols/mssql.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/rdcman.py` (44 lines)</small>

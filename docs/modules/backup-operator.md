@@ -1,31 +1,41 @@
-# backup_operator
+# `backup_operator`
 
-`Low-priv` · protocols: `smb` · category: Privilege Escalation
+> Exploit user in backup operator group to dump NTDS @mpgn_x64
 
-Exploit user in backup operator group to dump NTDS @mpgn_x64
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-privilege-escalation">Privesc</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `privilege-escalation`
-- **Requires:** valid-cred, backup-operator-member
-- **Produces:** ntds, hashes
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-arrow-up-bold-box: Privilege escalation / abuse |
+| **Protocols** | `smb` |
+| **Requires** | `valid-cred`, `backup-operator-member` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">ntds</span> <span class="nxc-badge nb-prod-hot">hashes</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Uses SeBackupPrivilege to remotely dump the registry/NTDS; generates file access + remote registry events.
+    Abuses Backup Operators group membership to dump the SAM/NTDS without full local admin.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Abuses Backup Operators group membership to dump the SAM/NTDS without full local admin.
+    Uses SeBackupPrivilege to remotely dump the registry/NTDS; generates file access + remote registry events.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-NO OPTIONS
-```
+    ```text
+    NO OPTIONS
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M backup_operator
+nxc smb <target> -u <user> -p <pass> -M backup_operator
 ```
 
-Source: `nxc/modules/backup_operator.py` (294 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/backup_operator.py` (294 lines)</small>

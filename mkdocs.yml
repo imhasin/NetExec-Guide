@@ -1,9 +1,13 @@
 site_name: NetExec Reference
-site_description: Comprehensive, source-generated documentation for NetExec (nxc) — every protocol, every module (including undocumented ones), plus a methodology/kill-chain view.
-repo_url: https://github.com/imhasin/netexec-docs
-repo_name: netexec-docs
+site_description: Operator-first, source-generated documentation for NetExec (nxc) — every protocol, every module (including undocumented ones), organised around how a real engagement actually runs.
+repo_url: https://github.com/imhasin/NetExec-Guide
+repo_name: imhasin/NetExec-Guide
 theme:
   name: material
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/console-network
+  favicon: https://raw.githubusercontent.com/Pennyw0rth/NetExec/main/docs/assets/favicon.ico
   palette:
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
@@ -20,25 +24,61 @@ theme:
         icon: material/brightness-7
         name: Switch to dark mode
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.top
     - navigation.indexes
+    - navigation.tracking
+    - navigation.footer
     - search.suggest
     - search.highlight
+    - search.share
     - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
     - toc.follow
 markdown_extensions:
-  - tables
-  - fenced_code
+  - abbr
   - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
   - toc:
       permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 plugins:
   - search
 
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.2.1/tablesort.min.js
+  - javascripts/tablesort.js
+
 nav:
   - Home: index.md
-  - Protocol reference:
+  - Methodology:
+    - Kill-chain view: methodology/index.md
+  - Protocols:
     - Overview: protocols/index.md
     - FTP: protocols/ftp.md
     - LDAP: protocols/ldap.md
@@ -50,5 +90,5 @@ nav:
     - VNC: protocols/vnc.md
     - WINRM: protocols/winrm.md
     - WMI: protocols/wmi.md
-  - Methodology: methodology/index.md
-  - All modules: modules/index.md
+  - Modules:
+    - All modules: modules/index.md

@@ -1,31 +1,43 @@
-# webdav
+# `webdav`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> Checks whether the WebClient service is running on the target
 
-Checks whether the WebClient service is running on the target
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-vulnerability-check">Vuln check</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `vulnerability-check`
-- **Requires:** valid-cred
-- **Produces:** vuln-status
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-bug-check: Vulnerability checks |
+| **Protocols** | `smb` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">vuln status</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Checks WebClient service state only.
+    WebClient running is a prerequisite for several WebDAV-based coercion/relay tricks.
 
-## Notes
+!!! note "Opsec / footprint"
 
-WebClient running is a prerequisite for several WebDAV-based coercion/relay tricks.
+    Checks WebClient service state only.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-MSG     Info message when the WebClient service is running. '{}' is replaced by the target.
-```
+    | Option | Description |
+    |---|---|
+    | `MSG` | Info message when the WebClient service is running. '{}' is replaced by the target. |
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M webdav
+nxc smb <target> -u <user> -p <pass> -M webdav -o MSG=<value>
 ```
 
-Source: `nxc/modules/webdav.py` (52 lines)
+Options: `MSG` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/webdav.py` (52 lines)</small>

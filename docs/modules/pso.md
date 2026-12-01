@@ -1,21 +1,40 @@
-# pso
+# `pso`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> [REMOVED] This module moved to the core option --pso
 
-> **Removed from current NetExec** — kept here for historical reference only.
+!!! warning "Removed from current NetExec"
 
-[REMOVED] This module moved to the core option --pso
+    Kept here for historical reference only — not shipped in the documented build.
 
-## Module options
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-```text
-No options available.
-```
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Protocols** | `ldap` |
+| **Requires** | `none` |
+| **Produces** | <span class="nxc-badge nb-prod">—</span> |
 
-## Example
+!!! note "Opsec / footprint"
+
+    _not documented_
+
+??? note "Module options (`-o KEY=value`)"
+
+    ```text
+    No options available.
+    ```
+
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M pso
+nxc ldap <target> -u <user> -p <pass> -M pso
 ```
 
-Source: `nxc/modules/pso.py` (23 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/pso.py` (23 lines)</small>

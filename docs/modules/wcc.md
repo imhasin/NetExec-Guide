@@ -1,33 +1,45 @@
-# wcc
+# `wcc`
 
-`Admin-tier` · protocols: `smb` · category: Enumeration
+> Check various security configuration items on Windows machines
 
-Check various security configuration items on Windows machines
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** admin-cred
-- **Produces:** host-info, files
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> <span class="nxc-badge nb-prod">files</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Multiple registry/config reads bundled into one report.
+    Batches a set of common Windows hardening checks (similar to a mini security baseline) in one pass.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Batches a set of common Windows hardening checks (similar to a mini security baseline) in one pass.
+    Multiple registry/config reads bundled into one report.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-OUTPUT_FORMAT   Format for report (Default: 'json')
-OUTPUT          Path for report
-QUIET           Do not print results to stdout (Default: False)
-```
+    | Option | Description |
+    |---|---|
+    | `OUTPUT_FORMAT` | Format for report (Default: 'json') |
+    | `OUTPUT` | Path for report |
+    | `QUIET` | Do not print results to stdout (Default: False) |
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M wcc
+nxc smb <target> -u <user> -p <pass> -M wcc -o OUTPUT_FORMAT=<value>
 ```
 
-Source: `nxc/modules/wcc.py` (749 lines)
+Options: `OUTPUT_FORMAT`, `OUTPUT`, `QUIET` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/wcc.py` (749 lines)</small>

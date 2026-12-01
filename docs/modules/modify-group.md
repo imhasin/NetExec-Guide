@@ -1,25 +1,33 @@
-# modify-group
+# `modify-group`
 
-`Low-priv` · protocols: `smb`, `ldap` · category: Privilege Escalation
+> Modify the group membership of users and computers
 
-Modify the group membership of users and computers
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-privilege-escalation">Privesc</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `privilege-escalation`
-- **Requires:** valid-cred, group-write-rights
-- **Produces:** config-change
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-arrow-up-bold-box: Privilege escalation / abuse |
+| **Protocols** | `smb`, `ldap` |
+| **Requires** | `valid-cred`, `group-write-rights` |
+| **Produces** | <span class="nxc-badge nb-prod">config change</span> |
 
-## Opsec
+!!! warning "Extra prerequisite"
 
-Changes group membership (audit events 4728/4732/4756). REMOVE=True reverts.
+    On top of the access tier above, this needs **write rights on a group**.
 
-## Notes
+!!! tip "When to use it"
 
-Adds or removes a user or computer from a group via SAMR (SMB) or LDAP. Needs write rights on the group.
+    Adds or removes a user or computer from a group via SAMR (SMB) or LDAP. Needs write rights on the group.
 
-## Module options
+!!! note "Opsec / footprint"
 
-```text
-Required (at least one of):
+    Changes group membership (audit events 4728/4732/4756). REMOVE=True reverts.
+
+??? note "Module options (`-o KEY=value`)"
+
+    ```text
+    Required (at least one of):
 GROUP       Name of the group to add/remove the user to/from
 USER        Username of the account to modify
 
@@ -41,12 +49,26 @@ SMB/SAMR KNOWN LIMITATIONS:
       Domain Local and Universal groups require the LDAP protocol.
     - Cross-domain groups (e.g. Enterprise Admins) cannot be modified via SAMR.
       Use LDAP instead.
-```
+    ```
 
-## Example
+## Usage
 
-```bash
-nxc smb <target> -u user -p pass -M modify-group
-```
+=== "smb"
 
-Source: `nxc/modules/modify-group.py` (168 lines)
+    ```bash
+    nxc smb <target> -u <user> -p <pass> -M modify-group
+    ```
+
+=== "ldap"
+
+    ```bash
+    nxc ldap <target> -u <user> -p <pass> -M modify-group
+    ```
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/modify-group.py` (168 lines)</small>

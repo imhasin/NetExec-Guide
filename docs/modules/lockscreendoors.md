@@ -1,31 +1,41 @@
-# lockscreendoors
+# `lockscreendoors`
 
-`Admin-tier` · protocols: `smb` · category: Enumeration
+> Detect Windows lock screen backdoors by checking FileDescriptions of accessibility binaries.
 
-Detect Windows lock screen backdoors by checking FileDescriptions of accessibility binaries.
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** admin-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Reads file metadata for accessibility binaries.
+    Detects lock-screen backdoors (sticky-keys style persistence) by checking replaced accessibility binaries.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Detects lock-screen backdoors (sticky-keys style persistence) by checking replaced accessibility binaries.
+    Reads file metadata for accessibility binaries.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M lockscreendoors
+nxc smb <target> -u <user> -p <pass> -M lockscreendoors
 ```
 
-Source: `nxc/modules/lockscreendoors.py` (89 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/lockscreendoors.py` (89 lines)</small>

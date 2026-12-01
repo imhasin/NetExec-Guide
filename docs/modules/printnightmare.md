@@ -1,31 +1,43 @@
-# printnightmare
+# `printnightmare`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> Check if host vulnerable to printnightmare
 
-Check if host vulnerable to printnightmare
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-vulnerability-check">Vuln check</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `vulnerability-check`
-- **Requires:** valid-cred
-- **Produces:** vuln-status
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-bug-check: Vulnerability checks |
+| **Protocols** | `smb` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">vuln status</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-RPC probe to the spooler service; no exploitation by this module.
+    Checks PrintNightmare (CVE-2021-1675/34527) exposure.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Checks PrintNightmare (CVE-2021-1675/34527) exposure.
+    RPC probe to the spooler service; no exploitation by this module.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-PORT    Port to check (defaults to 445)
-```
+    | Option | Description |
+    |---|---|
+    | `PORT` | Port to check (defaults to 445) |
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M printnightmare
+nxc smb <target> -u <user> -p <pass> -M printnightmare -o PORT=<value>
 ```
 
-Source: `nxc/modules/printnightmare.py` (265 lines)
+Options: `PORT` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/printnightmare.py` (265 lines)</small>

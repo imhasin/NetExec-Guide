@@ -1,21 +1,40 @@
-# ntlm_reflection
+# `ntlm_reflection`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> [REMOVED] This module has been integrated into the enum_cve module.
 
-> **Removed from current NetExec** — kept here for historical reference only.
+!!! warning "Removed from current NetExec"
 
-[REMOVED] This module has been integrated into the enum_cve module.
+    Kept here for historical reference only — not shipped in the documented build.
 
-## Module options
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-```text
-No options available
-```
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Protocols** | `smb` |
+| **Requires** | `none` |
+| **Produces** | <span class="nxc-badge nb-prod">—</span> |
 
-## Example
+!!! note "Opsec / footprint"
+
+    _not documented_
+
+??? note "Module options (`-o KEY=value`)"
+
+    ```text
+    No options available
+    ```
+
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M ntlm_reflection
+nxc smb <target> -u <user> -p <pass> -M ntlm_reflection
 ```
 
-Source: `nxc/modules/ntlm_reflection.py` (86 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/ntlm_reflection.py` (86 lines)</small>

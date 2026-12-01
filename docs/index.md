@@ -1,22 +1,58 @@
-# NetExec reference
+# NetExec Reference
 
-Comprehensive, generated-from-source documentation of [NetExec](https://github.com/Pennyw0rth/NetExec) (nxc),
-built against **v1.5.1** ("Yippie-Ki-Yay", commit `3999b0ab`).
+Operator-first, generated-from-source documentation of
+[NetExec](https://github.com/Pennyw0rth/NetExec) (nxc), built against **v1.5.1**
+("Yippie-Ki-Yay", commit `3999b0ab`).
 
-- **10** protocols documented with every command-line flag.
-- **127** active modules documented (plus 11 tracked as removed/historical), each tagged with
-  phase, prerequisites, and output, including modules not listed on the official wiki (e.g. `slinky`).
-- A [methodology view](methodology/index.md) groups every module by kill-chain phase instead of by protocol,
-  so you can go from "what do I have" to "what can I run" directly.
+<div class="grid cards" markdown>
 
-## How this is built
+-   :material-sitemap: __Methodology / kill-chain__
 
-All mechanical facts (flags, options, hooks, docstrings) are introspected directly from the NetExec source
-with `tools/introspect.py` — nothing here is hand-transcribed from `--help` output. Phase/requires/produces/opsec
-fields are curated by hand in `data/curated/` on top of that. See the repo README for how to regenerate against
-a newer nxc release.
+    ---
 
-## Start here
+    The fastest way in. Four engagement scenarios start-to-finish, then every module
+    grouped by *what you already hold* → *what you can run next*.
 
-- [Protocol reference](protocols/index.md) — classic per-protocol docs (flags + modules)
-- [Methodology / kill-chain view](methodology/index.md) — modules grouped by attack phase
+    [:octicons-arrow-right-24: Open the kill-chain view](methodology/index.md)
+
+-   :material-console-network: __Protocols__
+
+    ---
+
+    Per-protocol reference: every command-line flag, plus the modules that ride each
+    protocol with their phase and loot at a glance.
+
+    [:octicons-arrow-right-24: Browse 10 protocols](protocols/index.md)
+
+-   :material-view-grid-plus: __All modules__
+
+    ---
+
+    127 active modules (11 more tracked as removed), each tagged with
+    access tier, phase, prerequisites and output. Grouped by phase, sortable.
+
+    [:octicons-arrow-right-24: Module index](modules/index.md)
+
+-   :material-source-branch: __How it's built__
+
+    ---
+
+    Flags and docstrings are introspected from source; phase/requires/produces/opsec
+    are curated on top. Nothing is transcribed from `--help`.
+
+    [:octicons-arrow-right-24: Regenerate against a newer nxc](https://github.com/imhasin/NetExec-Guide#regenerating-against-a-newer-netexec-release)
+
+</div>
+
+## First three commands on any engagement
+
+```bash
+nxc smb <range> --generate-hosts-file hosts.txt    # sweep: who's domain-joined, who's standalone
+nxc smb <dc> -u '' -p '' --pass-pol                 # lockout policy before you spray anything
+nxc ldap <dc> -u '' -p ''                           # confirm the domain name, try an anon bind
+```
+
+!!! tip "Start from what you hold"
+    If you already have a credential, skip straight to the
+    [module quick reference by situation](methodology/index.md#module-quick-reference-by-situation) —
+    it's organised around exactly that question.

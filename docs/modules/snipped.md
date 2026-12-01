@@ -1,31 +1,41 @@
-# snipped
+# `snipped`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Downloads screenshots taken by the (new) Snipping Tool.
 
-Downloads screenshots taken by the (new) Snipping Tool.
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** files
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">files</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Copies Snipping Tool cache files from user profiles.
+    Recovers recent screenshots that may contain sensitive on-screen data.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Recovers recent screenshots that may contain sensitive on-screen data.
+    Copies Snipping Tool cache files from user profiles.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-USERS: Download only specified user(s); format: -o USERS=user1,user2,user3
-```
+    ```text
+    USERS: Download only specified user(s); format: -o USERS=user1,user2,user3
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M snipped
+nxc smb <target> -u <user> -p <pass> -M snipped
 ```
 
-Source: `nxc/modules/snipped.py` (135 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/snipped.py` (135 lines)</small>

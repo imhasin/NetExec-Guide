@@ -1,32 +1,44 @@
-# sccm
+# `sccm`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Find a SCCM infrastructure in the Active Directory
 
-Find a SCCM infrastructure in the Active Directory
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads.
+    Locates SCCM/MECM infrastructure (site servers, management points) through the System Management container.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Locates SCCM/MECM infrastructure (site servers, management points) through the System Management container.
+    LDAP reads.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-BASE_DN            The base domain name for the LDAP query
-REC_RESOLVE        Resolve members of groups recursively. Default: False
-```
+    | Option | Description |
+    |---|---|
+    | `BASE_DN` | The base domain name for the LDAP query |
+    | `REC_RESOLVE` | Resolve members of groups recursively. Default: False |
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M sccm
+nxc ldap <target> -u <user> -p <pass> -M sccm -o BASE_DN=<value>
 ```
 
-Source: `nxc/modules/sccm.py` (287 lines)
+Options: `BASE_DN`, `REC_RESOLVE` — pass with `-o KEY=value`.
+
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/sccm.py` (287 lines)</small>

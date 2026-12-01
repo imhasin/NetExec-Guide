@@ -1,31 +1,41 @@
-# maq
+# `maq`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Retrieves the MachineAccountQuota domain-level attribute, check SeMachineAccountPrivilege (GPO/SYSVOL) and containers where computers can be created
 
-Retrieves the MachineAccountQuota domain-level attribute, check SeMachineAccountPrivilege (GPO/SYSVOL) and containers where computers can be created
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** domain-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">domain info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads; also checks SYSVOL/GPO for SeMachineAccountPrivilege.
+    Reads ms-DS-MachineAccountQuota and related privilege settings that decide whether add-computer will work.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Reads ms-DS-MachineAccountQuota and related privilege settings that decide whether add-computer will work.
+    LDAP reads; also checks SYSVOL/GPO for SeMachineAccountPrivilege.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M maq
+nxc ldap <target> -u <user> -p <pass> -M maq
 ```
 
-Source: `nxc/modules/maq.py` (181 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/maq.py` (181 lines)</small>

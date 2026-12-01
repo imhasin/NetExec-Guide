@@ -1,31 +1,41 @@
-# dns-nonsecure
+# `dns-nonsecure`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Detects DNS zones that allow nonsecure dynamic updates
 
-Detects DNS zones that allow nonsecure dynamic updates
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** domain-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">domain info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads.
+    Finds AD-integrated DNS zones allowing nonsecure dynamic updates.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Finds AD-integrated DNS zones allowing nonsecure dynamic updates.
+    LDAP reads.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M dns-nonsecure
+nxc ldap <target> -u <user> -p <pass> -M dns-nonsecure
 ```
 
-Source: `nxc/modules/dns-nonsecure.py` (68 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/dns-nonsecure.py` (68 lines)</small>

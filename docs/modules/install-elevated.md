@@ -1,25 +1,35 @@
-# install_elevated
+# `install_elevated`
 
-`Admin-tier` · protocols: `smb` · category: Enumeration
+> Checks for AlwaysInstallElevated
 
-Checks for AlwaysInstallElevated
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** admin-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Remote registry read.
+    Checks AlwaysInstallElevated, a classic local-privesc misconfiguration, remotely across many hosts at once.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Checks AlwaysInstallElevated, a classic local-privesc misconfiguration, remotely across many hosts at once.
+    Remote registry read.
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M install_elevated
+nxc smb <target> -u <user> -p <pass> -M install_elevated
 ```
 
-Source: `nxc/modules/install_elevated.py` (71 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/install_elevated.py` (71 lines)</small>

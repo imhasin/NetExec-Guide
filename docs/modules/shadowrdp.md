@@ -1,25 +1,35 @@
-# shadowrdp
+# `shadowrdp`
 
-`Admin-tier` · protocols: `smb` · category: Privilege Escalation
+> Enables or disables shadow RDP
 
-Enables or disables shadow RDP
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-privilege-escalation">Privesc</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `privilege-escalation`
-- **Requires:** admin-cred
-- **Produces:** config-change
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-arrow-up-bold-box: Privilege escalation / abuse |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">config change</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Enables RDP Shadowing, letting you watch/control another user's session; highly intrusive.
+    Toggle RDP Shadow so another logged-on user's session can be viewed/controlled.
 
-## Notes
+!!! danger "Opsec — loud"
 
-Toggle RDP Shadow so another logged-on user's session can be viewed/controlled.
+    Enables RDP Shadowing, letting you watch/control another user's session; highly intrusive.
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M shadowrdp
+nxc smb <target> -u <user> -p <pass> -M shadowrdp
 ```
 
-Source: `nxc/modules/shadowrdp.py` (84 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/shadowrdp.py` (84 lines)</small>

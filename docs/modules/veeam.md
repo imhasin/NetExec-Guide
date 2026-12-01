@@ -1,31 +1,41 @@
-# veeam
+# `veeam`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Extracts credentials from local Veeam SQL Database
 
-Extracts credentials from local Veeam SQL Database
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** cleartext-creds
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">cleartext creds</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Queries the local Veeam SQL database via exec method.
+    Veeam backup server credentials are frequently domain admin — high-value target when present.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Veeam backup server credentials are frequently domain admin — high-value target when present.
+    Queries the local Veeam SQL database via exec method.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M veeam
+nxc smb <target> -u <user> -p <pass> -M veeam
 ```
 
-Source: `nxc/modules/veeam.py` (190 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/veeam.py` (190 lines)</small>

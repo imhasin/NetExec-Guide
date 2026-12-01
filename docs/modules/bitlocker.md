@@ -1,34 +1,52 @@
-# bitlocker
+# `bitlocker`
 
-`Admin-tier` · protocols: `smb`, `wmi` · category: Enumeration
+> Enumerating BitLocker Status on target(s) If it is enabled or disabled.
 
-Enumerating BitLocker Status on target(s) If it is enabled or disabled.
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** admin-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb`, `wmi` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-WMI query.
+    Reports BitLocker protection status per volume.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Reports BitLocker protection status per volume.
+    WMI query.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-USAGE:
+    ```text
+    USAGE:
 
 NetExec smb <IP> -u <username> -p <password> -M bitlocker
 NetExec wmi <IP> -u <username> -p <password> -M bitlocker (Better option to use on real life.)
-```
+    ```
 
-## Example
+## Usage
 
-```bash
-nxc smb <target> -u user -p pass -M bitlocker
-```
+=== "smb"
 
-Source: `nxc/modules/bitlocker.py` (116 lines)
+    ```bash
+    nxc smb <target> -u <user> -p <pass> -M bitlocker
+    ```
+
+=== "wmi"
+
+    ```bash
+    nxc wmi <target> -u <user> -p <pass> -M bitlocker
+    ```
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [`wmi` protocol](../protocols/wmi.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/bitlocker.py` (116 lines)</small>

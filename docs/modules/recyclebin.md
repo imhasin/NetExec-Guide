@@ -1,31 +1,41 @@
-# recyclebin
+# `recyclebin`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Lists and exports users' recycle bins
 
-Lists and exports users' recycle bins
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** files
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">files</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Lists and copies files from each user's Recycle Bin.
+    Looks for sensitive deleted-but-recoverable files.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Looks for sensitive deleted-but-recoverable files.
+    Lists and copies files from each user's Recycle Bin.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M recyclebin
+nxc smb <target> -u <user> -p <pass> -M recyclebin
 ```
 
-Source: `nxc/modules/recyclebin.py` (106 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/recyclebin.py` (106 lines)</small>

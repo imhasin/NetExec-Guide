@@ -1,37 +1,47 @@
-# certipy-find
+# `certipy-find`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> certipy find command with options to export the result to text/csv/json. Default: Show only vulnerable templates
 
-certipy find command with options to export the result to text/csv/json. Default: Show only vulnerable templates
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** domain-info, files
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">domain info</span> <span class="nxc-badge nb-prod">files</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads; large queries against the Configuration partition.
+    Wraps Certipy's find logic inside nxc. By default only vulnerable templates are shown; options export text/csv/json.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Wraps Certipy's find logic inside nxc. By default only vulnerable templates are shown; options export text/csv/json.
+    LDAP reads; large queries against the Configuration partition.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-VULN        Show only vulnerable configurations (Default: True)
+    ```text
+    VULN        Show only vulnerable configurations (Default: True)
 ENABLED     Show only enabled templates
 
 Export options:
 TEXT        Export results to a plain text file
 CSV         Export results to a CSV file
 JSON        Export results to a JSON file
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M certipy-find
+nxc ldap <target> -u <user> -p <pass> -M certipy-find
 ```
 
-Source: `nxc/modules/certipy-find.py` (142 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/certipy-find.py` (142 lines)</small>

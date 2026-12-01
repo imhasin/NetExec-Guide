@@ -1,31 +1,41 @@
-# entra-id
+# `entra-id`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Find the Entra ID sync server
 
-Find the Entra ID sync server
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads.
+    Finds the Entra ID (Azure AD Connect) sync server so it can be targeted with the msol module.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Finds the Entra ID (Azure AD Connect) sync server so it can be targeted with the msol module.
+    LDAP reads.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available.
-```
+    ```text
+    No options available.
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M entra-id
+nxc ldap <target> -u <user> -p <pass> -M entra-id
 ```
 
-Source: `nxc/modules/entra-id.py` (83 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/entra-id.py` (83 lines)</small>

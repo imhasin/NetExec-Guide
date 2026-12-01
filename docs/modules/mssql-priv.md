@@ -1,34 +1,48 @@
-# mssql_priv
+# `mssql_priv`
 
-`Low-priv` · protocols: `mssql` · category: Privilege Escalation
+> Enumerate and exploit MSSQL privileges
 
-Enumerate and exploit MSSQL privileges
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-privilege-escalation">Privesc</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">mssql</span></p>
 
-- **Phase:** `privilege-escalation`
-- **Requires:** sql-login
-- **Produces:** config-change
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-arrow-up-bold-box: Privilege escalation / abuse |
+| **Protocols** | `mssql` |
+| **Requires** | `sql-login` |
+| **Produces** | <span class="nxc-badge nb-prod">config change</span> |
 
-## Opsec
+!!! warning "Extra prerequisite"
 
-Impersonation-based privilege changes inside SQL Server.
+    On top of the access tier above, this needs **a SQL login**.
 
-## Notes
+!!! tip "When to use it"
 
-Enumerate (ACTION=enum_priv) and exploit (privesc/rollback) MSSQL privilege paths such as impersonation and ownership chains.
+    Enumerate (ACTION=enum_priv) and exploit (privesc/rollback) MSSQL privilege paths such as impersonation and ownership chains.
 
-## Module options
+!!! note "Opsec / footprint"
 
-```text
-ACTION    Specifies the action to perform:
+    Impersonation-based privilege changes inside SQL Server.
+
+??? note "Module options (`-o KEY=value`)"
+
+    ```text
+    ACTION    Specifies the action to perform:
     - enum_priv (default)
     - privesc
     - rollback (remove sysadmin privilege)
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc mssql <target> -u user -p pass -M mssql_priv
+nxc mssql <target> -u <user> -p <pass> -M mssql_priv
 ```
 
-Source: `nxc/modules/mssql_priv.py` (471 lines)
+## See also
+
+[`mssql` protocol](../protocols/mssql.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/mssql_priv.py` (471 lines)</small>

@@ -1,35 +1,45 @@
-# pre2k
+# `pre2k`
 
-`Low-priv` · protocols: `ldap` · category: Privilege Escalation
+> Identify pre-created computer accounts, save the results to a file, and obtain TGTs for each
 
-Identify pre-created computer accounts, save the results to a file, and obtain TGTs for each
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-privilege-escalation">Privesc</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `privilege-escalation`
-- **Requires:** valid-cred
-- **Produces:** tickets, cleartext-creds
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-arrow-up-bold-box: Privilege escalation / abuse |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">tickets</span> <span class="nxc-badge nb-prod-hot">cleartext creds</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Requests TGTs for each candidate account; generates failed/successful Kerberos auth events (4768).
+    Finds pre-created computer accounts whose password is predictable (lowercase hostname) and requests TGTs for them.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Finds pre-created computer accounts whose password is predictable (lowercase hostname) and requests TGTs for them.
+    Requests TGTs for each candidate account; generates failed/successful Kerberos auth events (4768).
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-ALL     Attempt to authenticate for every computer object in the domain (default: False)
+    ```text
+    ALL     Attempt to authenticate for every computer object in the domain (default: False)
 
 Examples:
 nxc ldap $IP -u $USER -p $PASSWORD -M pre2k
 nxc ldap $IP -u $USER -p $PASSWORD -M pre2k -o ALL=True
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M pre2k
+nxc ldap <target> -u <user> -p <pass> -M pre2k
 ```
 
-Source: `nxc/modules/pre2k.py` (149 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/pre2k.py` (149 lines)</small>

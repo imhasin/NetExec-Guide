@@ -1,25 +1,35 @@
-# runasppl
+# `runasppl`
 
-`Admin-tier` · protocols: `smb` · category: Enumeration
+> Check if the registry value RunAsPPL is set or not
 
-Check if the registry value RunAsPPL is set or not
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** admin-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Remote registry read.
+    Checks whether RunAsPPL (LSA protection) is enabled, which affects whether lsass-dump modules will work.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Checks whether RunAsPPL (LSA protection) is enabled, which affects whether lsass-dump modules will work.
+    Remote registry read.
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M runasppl
+nxc smb <target> -u <user> -p <pass> -M runasppl
 ```
 
-Source: `nxc/modules/runasppl.py` (53 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/runasppl.py` (53 lines)</small>

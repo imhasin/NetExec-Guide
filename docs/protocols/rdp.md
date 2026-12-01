@@ -1,16 +1,20 @@
 # RDP protocol
 
-**Role in a methodology:** Credential spraying, screenshotting and command exec against RDP where NLA is on or off.
+!!! abstract "Role in an engagement"
 
-Screenshot without needing NLA/creds is one of the few pre-auth recon options in nxc.
+    Credential spraying, screenshotting and command exec against RDP where NLA is on or off.
 
-_own stuff using RDP_
+!!! tip "Notes"
+
+    Screenshot without needing NLA/creds is one of the few pre-auth recon options in nxc.
 
 ## Command-line options
 
+Common groups are shown inline; the rest are collapsed — expand as needed.
+
 ### Authentication
 
-| Flag | Help | Default/Choices |
+| Flag | Help | Default / choices |
 |---|---|---|
 | `-u`, `--username` | username(s) or file(s) containing usernames |  |
 | `-p`, `--password` | password(s) or file(s) containing passwords |  |
@@ -22,19 +26,19 @@ _own stuff using RDP_
 | `--ufail-limit` | max number of failed login attempts per username |  |
 | `--fail-limit` | max number of failed login attempts per host |  |
 
-### Certificate Authentication
+??? info "Certificate Authentication"
 
-| Flag | Help | Default/Choices |
-|---|---|---|
-| `--pfx-cert` | Use certificate authentication from pfx file .pfx |  |
-| `--pfx-base64` | Use certificate authentication from pfx file encoded in base64 |  |
-| `--pfx-pass` | Password of the pfx certificate |  |
-| `--pem-cert` | Use certificate authentication from PEM file |  |
-| `--pem-key` | Private key for the PEM format |  |
+    | Flag | Help | Default / choices |
+    |---|---|---|
+    | `--pfx-cert` | Use certificate authentication from pfx file .pfx |  |
+    | `--pfx-base64` | Use certificate authentication from pfx file encoded in base64 |  |
+    | `--pfx-pass` | Password of the pfx certificate |  |
+    | `--pem-cert` | Use certificate authentication from PEM file |  |
+    | `--pem-key` | Private key for the PEM format |  |
 
 ### Command Execution
 
-| Flag | Help | Default/Choices |
+| Flag | Help | Default / choices |
 |---|---|---|
 | `-x` | execute the specified command |  |
 | `-X` | execute the specified PowerShell command |  |
@@ -42,61 +46,61 @@ _own stuff using RDP_
 | `--clipboard-delay` | Maximum time to wait for clipboard initialization and command output | default: `30` |
 | `--no-output` | do not retrieve command output |  |
 
-### DNS
+??? info "DNS"
 
-| Flag | Help | Default/Choices |
-|---|---|---|
-| `-6` | Enable force IPv6 |  |
-| `--dns-server` | Specify DNS server (default: Use hosts file & System DNS) |  |
-| `--dns-tcp` | Use TCP instead of UDP for DNS queries |  |
-| `--dns-timeout` | DNS query timeout in seconds | default: `3` |
+    | Flag | Help | Default / choices |
+    |---|---|---|
+    | `-6` | Enable force IPv6 |  |
+    | `--dns-server` | Specify DNS server (default: Use hosts file & System DNS) |  |
+    | `--dns-tcp` | Use TCP instead of UDP for DNS queries |  |
+    | `--dns-timeout` | DNS query timeout in seconds | default: `3` |
 
-### Generic Options
+??? info "Generic Options"
 
-| Flag | Help | Default/Choices |
-|---|---|---|
-| `--version` | Display nxc version |  |
-| `-t`, `--threads` | set how many concurrent threads to use | default: `256` |
-| `--timeout` | [DEPRECATED] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
-| `--jitter` | sets a random delay between each authentication |  |
-| `--exclude-hosts` | Exclude one or more hosts, IPs, CIDRs or hostnames from the scan |  |
-| `--skip-self` | Exclude the local machine from the scan |  |
+    | Flag | Help | Default / choices |
+    |---|---|---|
+    | `--version` | Display nxc version |  |
+    | `-t`, `--threads` | set how many concurrent threads to use | default: `256` |
+    | `--timeout` | [DEPRECATED] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
+    | `--jitter` | sets a random delay between each authentication |  |
+    | `--exclude-hosts` | Exclude one or more hosts, IPs, CIDRs or hostnames from the scan |  |
+    | `--skip-self` | Exclude the local machine from the scan |  |
 
-### Kerberos Authentication
+??? info "Kerberos Authentication"
 
-| Flag | Help | Default/Choices |
-|---|---|---|
-| `-k`, `--kerberos` | Use Kerberos authentication |  |
-| `--use-kcache` | Use Kerberos authentication from ccache file (KRB5CCNAME) |  |
-| `--aesKey` | AES key to use for Kerberos Authentication (128 or 256 bits) |  |
-| `--kdcHost` | FQDN of the domain controller. If omitted it will use the domain part (FQDN) specified in the target parameter |  |
+    | Flag | Help | Default / choices |
+    |---|---|---|
+    | `-k`, `--kerberos` | Use Kerberos authentication |  |
+    | `--use-kcache` | Use Kerberos authentication from ccache file (KRB5CCNAME) |  |
+    | `--aesKey` | AES key to use for Kerberos Authentication (128 or 256 bits) |  |
+    | `--kdcHost` | FQDN of the domain controller. If omitted it will use the domain part (FQDN) specified in the target parameter |  |
 
-### Output Options
+??? info "Output Options"
 
-| Flag | Help | Default/Choices |
-|---|---|---|
-| `--no-progress` | do not displaying progress bar during scan |  |
-| `--log` | export result into a custom file |  |
-| `--verbose` | enable verbose output |  |
-| `--debug` | enable debug level information |  |
+    | Flag | Help | Default / choices |
+    |---|---|---|
+    | `--no-progress` | do not displaying progress bar during scan |  |
+    | `--log` | export result into a custom file |  |
+    | `--verbose` | enable verbose output |  |
+    | `--debug` | enable debug level information |  |
 
-### Screenshot
+??? info "Screenshot"
 
-| Flag | Help | Default/Choices |
-|---|---|---|
-| `--screenshot` | Screenshot RDP if connection success |  |
-| `--screentime` | Time to wait for desktop image | default: `5` |
-| `--res` | Resolution in WIDTHxHEIGHT format | default: `1024x768` |
-| `--nla-screenshot` | Screenshot RDP login prompt if NLA is disabled |  |
+    | Flag | Help | Default / choices |
+    |---|---|---|
+    | `--screenshot` | Screenshot RDP if connection success |  |
+    | `--screentime` | Time to wait for desktop image | default: `5` |
+    | `--res` | Resolution in WIDTHxHEIGHT format | default: `1024x768` |
+    | `--nla-screenshot` | Screenshot RDP login prompt if NLA is disabled |  |
 
-### options
+??? info "options"
 
-| Flag | Help | Default/Choices |
-|---|---|---|
-| `-h`, `--help` | show this help message and exit |  |
-| `-H`, `--hash` | NTLM hash(es) or file(s) containing NTLM hashes |  |
-| `--port` | RDP port | default: `3389` |
-| `--rdp-timeout` | RDP timeout on socket connection | default: `5` |
-| `--rdp-logon-timeout` | Time to wait for the logon confirmation of a server without NLA/CredSSP, raise it if a first logon is slow | default: `15` |
-| `-d` | domain to authenticate to |  |
-| `--local-auth` | authenticate locally to each target |  |
+    | Flag | Help | Default / choices |
+    |---|---|---|
+    | `-h`, `--help` | show this help message and exit |  |
+    | `-H`, `--hash` | NTLM hash(es) or file(s) containing NTLM hashes |  |
+    | `--port` | RDP port | default: `3389` |
+    | `--rdp-timeout` | RDP timeout on socket connection | default: `5` |
+    | `--rdp-logon-timeout` | Time to wait for the logon confirmation of a server without NLA/CredSSP, raise it if a first logon is slow | default: `15` |
+    | `-d` | domain to authenticate to |  |
+    | `--local-auth` | authenticate locally to each target |  |

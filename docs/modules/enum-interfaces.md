@@ -1,31 +1,41 @@
-# enum_interfaces
+# `enum_interfaces`
 
-`Admin-tier` · protocols: `smb` · category: Enumeration
+> Retrieve the list of network interfaces info (Name, IP Address, Subnet Mask, Default Gateway) from remote Windows registry (formerly --interfaces)
 
-Retrieve the list of network interfaces info (Name, IP Address, Subnet Mask, Default Gateway) from remote Windows registry (formerly --interfaces)
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** admin-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Remote registry reads.
+    Lists network interfaces/IP configuration, useful for pivot planning.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Lists network interfaces/IP configuration, useful for pivot planning.
+    Remote registry reads.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M enum_interfaces
+nxc smb <target> -u <user> -p <pass> -M enum_interfaces
 ```
 
-Source: `nxc/modules/enum_interfaces.py` (95 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/enum_interfaces.py` (95 lines)</small>

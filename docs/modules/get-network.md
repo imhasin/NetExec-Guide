@@ -1,32 +1,44 @@
-# get-network
+# `get-network`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Query all DNS records with the corresponding IP from the domain.
 
-Query all DNS records with the corresponding IP from the domain.
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads of DNS zones.
+    Dumps DNS records and IPs from AD-integrated DNS.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Dumps DNS records and IPs from AD-integrated DNS.
+    LDAP reads of DNS zones.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-ALL           Get DNS and IP (default: false)
-ONLY_HOSTS    Get DNS only (no ip) (default: false)
-```
+    | Option | Description |
+    |---|---|
+    | `ALL` | Get DNS and IP (default: false) |
+    | `ONLY_HOSTS` | Get DNS only (no ip) (default: false) |
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M get-network
+nxc ldap <target> -u <user> -p <pass> -M get-network -o ALL=<value>
 ```
 
-Source: `nxc/modules/get-network.py` (340 lines)
+Options: `ALL`, `ONLY_HOSTS` — pass with `-o KEY=value`.
+
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/get-network.py` (340 lines)</small>

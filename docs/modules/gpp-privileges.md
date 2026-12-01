@@ -1,31 +1,43 @@
-# gpp_privileges
+# `gpp_privileges`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> Extracts privileges assigned via GPOs and resolves SIDs via LDAP.
 
-Extracts privileges assigned via GPOs and resolves SIDs via LDAP.
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** domain-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">domain info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Reads SYSVOL and does LDAP SID resolution.
+    Extracts restricted-group/privilege GPO settings, useful for finding who was granted local admin via GPO.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Extracts restricted-group/privilege GPO settings, useful for finding who was granted local admin via GPO.
+    Reads SYSVOL and does LDAP SID resolution.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-NO_LDAP      If set to True, disables LDAP queries for resolving SIDs.
-```
+    | Option | Description |
+    |---|---|
+    | `NO_LDAP` | If set to True, disables LDAP queries for resolving SIDs. |
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M gpp_privileges
+nxc smb <target> -u <user> -p <pass> -M gpp_privileges -o NO_LDAP=<value>
 ```
 
-Source: `nxc/modules/gpp_privileges.py` (234 lines)
+Options: `NO_LDAP` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/gpp_privileges.py` (234 lines)</small>

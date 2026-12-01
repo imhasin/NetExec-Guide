@@ -1,25 +1,35 @@
-# uac
+# `uac`
 
-`Admin-tier` · protocols: `smb` · category: Enumeration
+> Checks UAC status
 
-Checks UAC status
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** admin-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Remote registry read.
+    Reports the UAC configuration of a host.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Reports the UAC configuration of a host.
+    Remote registry read.
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M uac
+nxc smb <target> -u <user> -p <pass> -M uac
 ```
 
-Source: `nxc/modules/uac.py` (40 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/uac.py` (40 lines)</small>

@@ -1,31 +1,41 @@
-# nopac
+# `nopac`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> Check if the DC is vulnerable to CVE-2021-42278 and CVE-2021-42287 to impersonate DA from standard domain user
 
-Check if the DC is vulnerable to CVE-2021-42278 and CVE-2021-42287 to impersonate DA from standard domain user
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-vulnerability-check">Vuln check</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `vulnerability-check`
-- **Requires:** valid-cred
-- **Produces:** vuln-status
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-bug-check: Vulnerability checks |
+| **Protocols** | `smb` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">vuln status</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Low-noise check; does not exploit by default.
+    Checks for the sAMAccountName spoofing issue (CVE-2021-42278/42287, noPac).
 
-## Notes
+!!! danger "Opsec — loud"
 
-Checks for the sAMAccountName spoofing issue (CVE-2021-42278/42287, noPac).
+    Low-noise check; does not exploit by default.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M nopac
+nxc smb <target> -u <user> -p <pass> -M nopac
 ```
 
-Source: `nxc/modules/nopac.py` (55 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/nopac.py` (55 lines)</small>

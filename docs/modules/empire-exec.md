@@ -1,34 +1,58 @@
-# empire_exec
+# `empire_exec`
 
-`Admin-tier` · protocols: `smb`, `mssql` · category: Privilege Escalation
+> Uses Empire's RESTful API to generate a launcher for the specified listener and executes it
 
-Uses Empire's RESTful API to generate a launcher for the specified listener and executes it
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-execution">Execution</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">mssql</span></p>
 
-- **Phase:** `execution`
-- **Requires:** admin-cred, empire-listener
-- **Produces:** shell
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-flash: Execution / shells |
+| **Protocols** | `smb`, `mssql` |
+| **Requires** | `admin-cred`, `empire-listener` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">shell</span> |
 
-## Opsec
+!!! warning "Extra prerequisite"
 
-Downloads and executes a stager; AV/EDR likely to flag Empire payloads.
+    On top of the access tier above, this needs **an Empire listener**.
 
-## Notes
+!!! tip "When to use it"
 
-Executes an Empire C2 launcher via WMI/service exec.
+    Executes an Empire C2 launcher via WMI/service exec.
 
-## Module options
+!!! danger "Opsec — loud"
 
-```text
-LISTENER        Listener name to generate the launcher for
-SSL             True if the listener is using SSL/TLS
-OBFUSCATE       True if you want to use the built-in Obfuscation (that calls Invoke-Obfuscate)
-OBFUSCATE_CMD   Override Invoke-Obfuscation command (Default is "Token,All,1" and is picked up by Defender)
-```
+    Downloads and executes a stager; AV/EDR likely to flag Empire payloads.
 
-## Example
+??? note "Module options (`-o KEY=value`)"
 
-```bash
-nxc smb <target> -u user -p pass -M empire_exec
-```
+    | Option | Description |
+    |---|---|
+    | `LISTENER` | Listener name to generate the launcher for |
+    | `SSL` | True if the listener is using SSL/TLS |
+    | `OBFUSCATE` | True if you want to use the built-in Obfuscation (that calls Invoke-Obfuscate) |
+    | `OBFUSCATE_CMD` | Override Invoke-Obfuscation command (Default is "Token,All,1" and is picked up by Defender) |
 
-Source: `nxc/modules/empire_exec.py` (128 lines)
+## Usage
+
+=== "smb"
+
+    ```bash
+    nxc smb <target> -u <user> -p <pass> -M empire_exec -o LISTENER=<value>
+    ```
+
+=== "mssql"
+
+    ```bash
+    nxc mssql <target> -u <user> -p <pass> -M empire_exec -o LISTENER=<value>
+    ```
+
+Options: `LISTENER`, `SSL`, `OBFUSCATE`, `OBFUSCATE_CMD` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [`mssql` protocol](../protocols/mssql.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/empire_exec.py` (128 lines)</small>

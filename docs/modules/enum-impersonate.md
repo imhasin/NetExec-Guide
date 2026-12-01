@@ -1,25 +1,39 @@
-# enum_impersonate
+# `enum_impersonate`
 
-`Low-priv` · protocols: `mssql` · category: Enumeration
+> Enumerate users with impersonation privileges
 
-Enumerate users with impersonation privileges
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">mssql</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** sql-login
-- **Produces:** domain-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `mssql` |
+| **Requires** | `sql-login` |
+| **Produces** | <span class="nxc-badge nb-prod">domain info</span> |
 
-## Opsec
+!!! warning "Extra prerequisite"
 
-SQL reads.
+    On top of the access tier above, this needs **a SQL login**.
 
-## Notes
+!!! tip "When to use it"
 
-Lists logins that can be impersonated (IMPERSONATE permission).
+    Lists logins that can be impersonated (IMPERSONATE permission).
 
-## Example
+!!! note "Opsec / footprint"
+
+    SQL reads.
+
+## Usage
 
 ```bash
-nxc mssql <target> -u user -p pass -M enum_impersonate
+nxc mssql <target> -u <user> -p <pass> -M enum_impersonate
 ```
 
-Source: `nxc/modules/enum_impersonate.py` (49 lines)
+## See also
+
+[`mssql` protocol](../protocols/mssql.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/enum_impersonate.py` (49 lines)</small>

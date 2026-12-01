@@ -1,32 +1,56 @@
-# web_delivery
+# `web_delivery`
 
-`Admin-tier` · protocols: `smb`, `mssql` · category: Privilege Escalation
+> Kicks off a Metasploit Payload using the exploit/multi/script/web_delivery module
 
-Kicks off a Metasploit Payload using the exploit/multi/script/web_delivery module
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-execution">Execution</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">mssql</span></p>
 
-- **Phase:** `execution`
-- **Requires:** admin-cred, metasploit-handler
-- **Produces:** shell
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-flash: Execution / shells |
+| **Protocols** | `smb`, `mssql` |
+| **Requires** | `admin-cred`, `metasploit-handler` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">shell</span> |
 
-## Opsec
+!!! warning "Extra prerequisite"
 
-Downloads and runs a Metasploit web_delivery payload; staged payload traffic is a common detection point.
+    On top of the access tier above, this needs **a Metasploit handler**.
 
-## Notes
+!!! tip "When to use it"
 
-One-liner style Metasploit shell delivery through nxc's exec mechanism.
+    One-liner style Metasploit shell delivery through nxc's exec mechanism.
 
-## Module options
+!!! note "Opsec / footprint"
 
-```text
-URL  URL for the download cradle
-PAYLOAD  Payload architecture (choices: 64 or 32) Default: 64
-```
+    Downloads and runs a Metasploit web_delivery payload; staged payload traffic is a common detection point.
 
-## Example
+??? note "Module options (`-o KEY=value`)"
 
-```bash
-nxc smb <target> -u user -p pass -M web_delivery
-```
+    | Option | Description |
+    |---|---|
+    | `URL` | URL for the download cradle |
+    | `PAYLOAD` | Payload architecture (choices: 64 or 32) Default: 64 |
 
-Source: `nxc/modules/web_delivery.py` (42 lines)
+## Usage
+
+=== "smb"
+
+    ```bash
+    nxc smb <target> -u <user> -p <pass> -M web_delivery -o URL=<value>
+    ```
+
+=== "mssql"
+
+    ```bash
+    nxc mssql <target> -u <user> -p <pass> -M web_delivery -o URL=<value>
+    ```
+
+Options: `URL`, `PAYLOAD` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [`mssql` protocol](../protocols/mssql.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/web_delivery.py` (42 lines)</small>

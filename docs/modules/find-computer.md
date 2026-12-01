@@ -1,35 +1,45 @@
-# find-computer
+# `find-computer`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Finds computers in the domain via the provided text
 
-Finds computers in the domain via the provided text
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads.
+    Searches computer objects by text.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Searches computer objects by text.
+    LDAP reads.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-TEXT    Search TEXT in the operating system or name of the computer.
+    ```text
+    TEXT    Search TEXT in the operating system or name of the computer.
 
 Examples:
 nxc ldap $DC-IP -u Username -p Password -M find-computer -o TEXT="server"
 nxc ldap $DC-IP -u Username -p Password -M find-computer -o TEXT="SQL"
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M find-computer
+nxc ldap <target> -u <user> -p <pass> -M find-computer
 ```
 
-Source: `nxc/modules/find-computer.py` (80 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/find-computer.py` (80 lines)</small>

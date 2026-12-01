@@ -1,31 +1,43 @@
-# whoami
+# `whoami`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Get details of provided user
 
-Get details of provided user
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** domain-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">domain info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads.
+    Shows details of a given user (groups, flags, attributes).
 
-## Notes
+!!! success "Opsec — quiet"
 
-Shows details of a given user (groups, flags, attributes).
+    LDAP reads.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-USER  Enumerate information about a different SamAccountName
-```
+    | Option | Description |
+    |---|---|
+    | `USER` | Enumerate information about a different SamAccountName |
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M whoami
+nxc ldap <target> -u <user> -p <pass> -M whoami -o USER=<value>
 ```
 
-Source: `nxc/modules/whoami.py` (134 lines)
+Options: `USER` — pass with `-o KEY=value`.
+
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/whoami.py` (134 lines)</small>

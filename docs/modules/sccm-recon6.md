@@ -1,31 +1,41 @@
-# sccm-recon6
+# `sccm-recon6`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> Check if target is a Distribution point or Primary Site Server through winreg (RECON-6)
 
-Check if target is a Distribution point or Primary Site Server through winreg (RECON-6)
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** admin-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Remote registry read.
+    Identifies SCCM Distribution Points / Primary Site Servers via registry (SCCM RECON-6 technique).
 
-## Notes
+!!! note "Opsec / footprint"
 
-Identifies SCCM Distribution Points / Primary Site Servers via registry (SCCM RECON-6 technique).
+    Remote registry read.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M sccm-recon6
+nxc smb <target> -u <user> -p <pass> -M sccm-recon6
 ```
 
-Source: `nxc/modules/sccm-recon6.py` (126 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/sccm-recon6.py` (126 lines)</small>

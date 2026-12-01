@@ -1,6 +1,42 @@
 # Methodology / kill-chain view
 
-Two layers. First, a [full engagement walkthrough](#full-engagement-walkthrough-start-to-finish) that goes start-to-finish through a real AD test across four common starting scenarios. Second, the complete module set reorganized as a quick-reference lookup: **what do I already have, and what does that let me run next?** — split by situation, then by phase, with the reasoning for each module spelled out instead of just its name.
+!!! abstract "How to read this page"
+
+    Two layers. First, a [full engagement walkthrough](#full-engagement-walkthrough-start-to-finish) that runs start-to-finish through a real AD test across four common starting scenarios. Second, the complete module set reorganised as a quick-reference lookup — **what do I already have, and what does that let me run next?** — split by situation, then by phase, with the reasoning for each module spelled out instead of just its name.
+
+??? abstract "Badge legend"
+
+    **Access tier** — what you must already hold:
+
+    - <span class="nxc-badge nb-none">No cred</span> no credential needed (pre-auth)
+    - <span class="nxc-badge nb-cred">Any cred</span> any valid account, non-admin
+    - <span class="nxc-badge nb-admin">Admin</span> admin-level access (local admin / DC admin / SQL sysadmin / Backup Operator)
+
+    **Phase** — where it sits in the kill chain: <span class="nxc-badge nb-ph-discovery">Discovery</span> <span class="nxc-badge nb-ph-vulnerability-check">Vuln check</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-ph-privilege-escalation">Privesc</span> <span class="nxc-badge nb-ph-execution">Execution</span>
+
+    **Produces** — red pills are high-value loot (<span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod-hot">hashes</span> <span class="nxc-badge nb-prod-hot">shell</span>) vs informational (<span class="nxc-badge nb-prod">host info</span> <span class="nxc-badge nb-prod">domain info</span>).
+
+## Pick your starting point
+
+<div class="grid cards" markdown>
+
+-   :material-lan-disconnect: __[No AD account](#scenario-1-network-access-no-ad-account)__
+
+    On the network, no credential. Goal: turn access into one valid credential.
+
+-   :material-account-key: __[One low-priv credential](#scenario-2-assumed-breach-one-low-privilege-credential)__
+
+    Assumed breach. Goal: map the domain and find a path up.
+
+-   :material-shield-account: __[Local admin on a host](#scenario-3-local-admin-on-at-least-one-host)__
+
+    Dump credentials and spread laterally.
+
+-   :material-crown: __[Domain Admin reached](#scenario-4-domain-admin-reached-dominance-and-write-up)__
+
+    Prove impact and document the chain.
+
+</div>
 
 ## Full engagement walkthrough: start to finish
 
@@ -143,551 +179,810 @@ specifically call for a persistence test.
 
 ## Module quick reference, by situation
 
-- [You have no credential yet](#you-have-no-credential-yet)
-- [You have a valid credential (domain or local, non-admin)](#you-have-a-valid-credential-domain-or-local-non-admin)
-- [You have admin-level access](#you-have-admin-level-access)
+Start from what you already hold and read down.
+
+- :material-lock-open-variant: [You have no credential yet](#you-have-no-credential-yet)
+- :material-account-key: [You have a valid credential (domain or local, non-admin)](#you-have-a-valid-credential-domain-or-local-non-admin)
+- :material-shield-crown: [You have admin-level access](#you-have-admin-level-access)
 
 ## You have no credential yet
 
+<p class="nxc-badges"><span class="nxc-badge nb-none">No cred</span></p>
+
 Nothing authenticated yet. These either need no credential at all, or only check for a vulnerability/misconfiguration pre-auth. Run these first on any new target — some of them (`gpp_password`, `timeroast`, `zerologon`) can hand you a credential outright.
 
-### Discovery (no credential yet)
+### :material-radar: Discovery (no credential yet)
 
-**[`test_connection`](../modules/test-connection.md)** (`smb`, `mssql`)
+**[`test_connection`](../modules/test-connection.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">mssql</span>
 
-> Quick reachability check before running heavier modules against a host. *(produces: host-info)*
+> Quick reachability check before running heavier modules against a host.
 
-### Vulnerability checks
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`ms17-010`](../modules/ms17-010.md)** (`smb`)
+### :material-bug-check: Vulnerability checks
 
-> Checks EternalBlue (MS17-010) exposure; combine with a dedicated exploit, not included here. *(produces: vuln-status)*
+**[`ms17-010`](../modules/ms17-010.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`mssql_cbt`](../modules/mssql-cbt.md)** (`mssql`)
+> Checks EternalBlue (MS17-010) exposure; combine with a dedicated exploit, not included here.
 
-> Checks whether Channel Binding (EPA) is enabled, relevant for NTLM relay to MSSQL. *(produces: vuln-status)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-**[`smbghost`](../modules/smbghost.md)** (`smb`)
+**[`mssql_cbt`](../modules/mssql-cbt.md)** <span class="nxc-badge nb-proto">mssql</span>
 
-> Checks SMBGhost (CVE-2020-0796) exposure via SMB 3.1.1 compression support. *(produces: vuln-status)*
+> Checks whether Channel Binding (EPA) is enabled, relevant for NTLM relay to MSSQL.
 
-**[`zerologon`](../modules/zerologon.md)** (`smb`, `wmi`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-> Checks CVE-2020-1472 exposure. Treat exploitation as a one-way, high-impact action. *(produces: vuln-status)*
+**[`smbghost`](../modules/smbghost.md)** <span class="nxc-badge nb-proto">smb</span>
 
-### Credential access / looting
+> Checks SMBGhost (CVE-2020-0796) exposure via SMB 3.1.1 compression support.
 
-**[`timeroast`](../modules/timeroast.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-> Harvests crackable hashes for computer/trust accounts via NTP authentication, without any AD credential. *(produces: hashes)*
+**[`zerologon`](../modules/zerologon.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span>
+
+> Checks CVE-2020-1472 exposure. Treat exploitation as a one-way, high-impact action.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
+
+### :material-key-variant: Credential access / looting
+
+**[`timeroast`](../modules/timeroast.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Harvests crackable hashes for computer/trust accounts via NTP authentication, without any AD credential.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">hashes</span></p>
 
 
 ## You have a valid credential (domain or local, non-admin)
 
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span></p>
+
 Any domain or local account, no admin rights. Most of what you can do here is read-only recon and looting of secrets that were left somewhere a regular user can reach. A few modules need something more specific on top of a credential (a writable share, a SQL login, a coercion listener) — that extra requirement is called out on each one.
 
-### Vulnerability checks
+### :material-bug-check: Vulnerability checks
 
-**[`badsuccessor`](../modules/badsuccessor.md)** (`ldap`)
+**[`badsuccessor`](../modules/badsuccessor.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> Checks for the dMSA (delegated Managed Service Account) condition behind the BadSuccessor issue by reviewing permissions on OUs. *(produces: vuln-status)*
+> Checks for the dMSA (delegated Managed Service Account) condition behind the BadSuccessor issue by reviewing permissions on OUs.
 
-**[`coerce_plus`](../modules/coerce-plus.md)** (`smb`) — needs **a listener you control (for coercion)** on top of this
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-> Without LISTENER it only checks whether coercion RPC interfaces are reachable; with ALWAYS and a LISTENER it actually triggers them. *(produces: vuln-status, ntlm-auth-capture)*
+**[`coerce_plus`](../modules/coerce-plus.md)** <span class="nxc-badge nb-proto">smb</span> — needs **a listener you control (for coercion)** on top of this
 
-**[`nopac`](../modules/nopac.md)** (`smb`)
+> Without LISTENER it only checks whether coercion RPC interfaces are reachable; with ALWAYS and a LISTENER it actually triggers them.
 
-> Checks for the sAMAccountName spoofing issue (CVE-2021-42278/42287, noPac). *(produces: vuln-status)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span> <span class="nxc-badge nb-prod-hot">NTLM capture</span></p>
 
-**[`ntlmsign`](../modules/ntlmsign.md)** (`smb`, `ldap`)
+**[`nopac`](../modules/nopac.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Tests whether NTLM signing is actually enforced on the target (KB5135557 / ServerRequireNtlmSign), beyond what SMB negotiation reports. *(produces: vuln-status)*
+> Checks for the sAMAccountName spoofing issue (CVE-2021-42278/42287, noPac).
 
-**[`printnightmare`](../modules/printnightmare.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-> Checks PrintNightmare (CVE-2021-1675/34527) exposure. *(produces: vuln-status)*
+**[`ntlmsign`](../modules/ntlmsign.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">ldap</span>
 
-**[`reauth_swap`](../modules/reauth-swap.md)** (`smb`) — needs **a second account to test with** on top of this
+> Tests whether NTLM signing is actually enforced on the target (KB5135557 / ServerRequireNtlmSign), beyond what SMB negotiation reports.
 
-> Checks whether SMB signing enforcement can be bypassed by swapping the authenticated user mid-session. *(produces: vuln-status)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-**[`remove-mic`](../modules/remove-mic.md)** (`smb`)
+**[`printnightmare`](../modules/printnightmare.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Checks CVE-2019-1040 (NTLM MIC removal relay) exposure. *(produces: vuln-status)*
+> Checks PrintNightmare (CVE-2021-1675/34527) exposure.
 
-**[`webdav`](../modules/webdav.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-> WebClient running is a prerequisite for several WebDAV-based coercion/relay tricks. *(produces: vuln-status)*
+**[`reauth_swap`](../modules/reauth-swap.md)** <span class="nxc-badge nb-proto">smb</span> — needs **a second account to test with** on top of this
 
-### Enumeration (have a valid credential)
+> Checks whether SMB signing enforcement can be bypassed by swapping the authenticated user mid-session.
 
-**[`adcs`](../modules/adcs.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-> First step of the AD CS workflow. Lists enrollment services (CAs) and template names, which feed later template review. *(produces: domain-info)*
+**[`remove-mic`](../modules/remove-mic.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`certipy-find`](../modules/certipy-find.md)** (`ldap`)
+> Checks CVE-2019-1040 (NTLM MIC removal relay) exposure.
 
-> Wraps Certipy's find logic inside nxc. By default only vulnerable templates are shown; options export text/csv/json. *(produces: domain-info, files)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-**[`daclread`](../modules/daclread.md)** (`ldap`)
+**[`webdav`](../modules/webdav.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Reads and can back up the DACL of an AD object. Useful for spotting ACL-based paths (GenericAll, WriteDacl, etc.) on a specific target or principal. *(produces: domain-info, files)*
+> WebClient running is a prerequisite for several WebDAV-based coercion/relay tricks.
 
-**[`dns-nonsecure`](../modules/dns-nonsecure.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-> Finds AD-integrated DNS zones allowing nonsecure dynamic updates. *(produces: domain-info)*
+### :material-format-list-bulleted: Enumeration (have a valid credential)
 
-**[`dump-computers`](../modules/dump-computers.md)** (`ldap`)
+**[`adcs`](../modules/adcs.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> Lists FQDN and operating system of all computer objects; good for building target lists. *(produces: host-info)*
+> First step of the AD CS workflow. Lists enrollment services (CAs) and template names, which feed later template review.
 
-**[`entra-id`](../modules/entra-id.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-> Finds the Entra ID (Azure AD Connect) sync server so it can be targeted with the msol module. *(produces: host-info)*
+**[`certipy-find`](../modules/certipy-find.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`enum_av`](../modules/enum-av.md)** (`smb`)
+> Wraps Certipy's find logic inside nxc. By default only vulnerable templates are shown; options export text/csv/json.
 
-> Identifies installed AV/EDR products — run this before choosing a credential-dumping module to pick an opsec-safe path. *(produces: host-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span> <span class="nxc-badge nb-prod">files</span></p>
 
-**[`enum_ca`](../modules/enum-ca.md)** (`smb`)
+**[`daclread`](../modules/daclread.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> Finds ADCS Certificate Authorities over SMB/RPC rather than LDAP; complements adcs. *(produces: host-info)*
+> Reads and can back up the DACL of an AD object. Useful for spotting ACL-based paths (GenericAll, WriteDacl, etc.) on a specific target or principal.
 
-**[`enum_cve`](../modules/enum-cve.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span> <span class="nxc-badge nb-prod">files</span></p>
 
-> Flags common exploitable CVEs from OS version/UBR; good first-touch triage module. *(produces: host-info)*
+**[`dns-nonsecure`](../modules/dns-nonsecure.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`enum_impersonate`](../modules/enum-impersonate.md)** (`mssql`) — needs **a SQL login** on top of this
+> Finds AD-integrated DNS zones allowing nonsecure dynamic updates.
 
-> Lists logins that can be impersonated (IMPERSONATE permission). *(produces: domain-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-**[`enum_links`](../modules/enum-links.md)** (`mssql`) — needs **a SQL login** on top of this
+**[`dump-computers`](../modules/dump-computers.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> Lists linked servers and how their logins are mapped. *(produces: domain-info)*
+> Lists FQDN and operating system of all computer objects; good for building target lists.
 
-**[`enum_logins`](../modules/enum-logins.md)** (`mssql`) — needs **a SQL login** on top of this
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Lists SQL, domain and local logins on the instance. *(produces: domain-info)*
+**[`entra-id`](../modules/entra-id.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`find-computer`](../modules/find-computer.md)** (`ldap`)
+> Finds the Entra ID (Azure AD Connect) sync server so it can be targeted with the msol module.
 
-> Searches computer objects by text. *(produces: host-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`get-network`](../modules/get-network.md)** (`ldap`)
+**[`enum_av`](../modules/enum-av.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Dumps DNS records and IPs from AD-integrated DNS. *(produces: host-info)*
+> Identifies installed AV/EDR products — run this before choosing a credential-dumping module to pick an opsec-safe path.
 
-**[`get-scriptpath`](../modules/get-scriptpath.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Lists users' scriptPath logon script attribute; scripts on writable shares are a modification target. *(produces: domain-info)*
+**[`enum_ca`](../modules/enum-ca.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`gpp_privileges`](../modules/gpp-privileges.md)** (`smb`)
+> Finds ADCS Certificate Authorities over SMB/RPC rather than LDAP; complements adcs.
 
-> Extracts restricted-group/privilege GPO settings, useful for finding who was granted local admin via GPO. *(produces: domain-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`groupmembership`](../modules/groupmembership.md)** (`ldap`)
+**[`enum_cve`](../modules/enum-cve.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Shows the groups a user belongs to. *(produces: domain-info)*
+> Flags common exploitable CVEs from OS version/UBR; good first-touch triage module.
 
-**[`ioxidresolver`](../modules/ioxidresolver.md)** (`smb`, `wmi`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Finds additional network interfaces of a host via the DCOM OXID resolver, useful for multi-homed pivot discovery. *(produces: host-info)*
+**[`enum_impersonate`](../modules/enum-impersonate.md)** <span class="nxc-badge nb-proto">mssql</span> — needs **a SQL login** on top of this
 
-**[`maq`](../modules/maq.md)** (`ldap`)
+> Lists logins that can be impersonated (IMPERSONATE permission).
 
-> Reads ms-DS-MachineAccountQuota and related privilege settings that decide whether add-computer will work. *(produces: domain-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-**[`obsolete`](../modules/obsolete.md)** (`ldap`)
+**[`enum_links`](../modules/enum-links.md)** <span class="nxc-badge nb-proto">mssql</span> — needs **a SQL login** on top of this
 
-> Lists computer objects running obsolete operating systems. *(produces: host-info)*
+> Lists linked servers and how their logins are mapped.
 
-**[`sccm`](../modules/sccm.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-> Locates SCCM/MECM infrastructure (site servers, management points) through the System Management container. *(produces: host-info)*
+**[`enum_logins`](../modules/enum-logins.md)** <span class="nxc-badge nb-proto">mssql</span> — needs **a SQL login** on top of this
 
-**[`spider_plus`](../modules/spider-plus.md)** (`smb`)
+> Lists SQL, domain and local logins on the instance.
 
-> Best first pass for share-content recon; produces a JSON manifest of files you can later target with --get-file. *(produces: files)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-**[`spooler`](../modules/spooler.md)** (`smb`, `wmi`)
+**[`find-computer`](../modules/find-computer.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> Flags whether the Print Spooler is running, a prerequisite for several coercion attacks (PrinterBug). *(produces: host-info)*
+> Searches computer objects by text.
 
-**[`subnets`](../modules/subnets.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Lists AD Sites and Subnets, useful for scoping internal ranges. *(produces: domain-info)*
+**[`get-network`](../modules/get-network.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`tombstone`](../modules/tombstone.md)** (`ldap`)
+> Dumps DNS records and IPs from AD-integrated DNS.
 
-> Query, restore or delete objects in the Deleted Objects container. *(produces: domain-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`whoami`](../modules/whoami.md)** (`ldap`)
+**[`get-scriptpath`](../modules/get-scriptpath.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> Shows details of a given user (groups, flags, attributes). *(produces: domain-info)*
+> Lists users' scriptPath logon script attribute; scripts on writable shares are a modification target.
 
-### Credential access / looting
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-**[`aws-credentials`](../modules/aws-credentials.md)** (`ssh`, `smb`, `winrm`)
+**[`gpp_privileges`](../modules/gpp-privileges.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Searches default AWS CLI/SDK credential file locations on Linux and Windows. *(produces: cleartext-creds, files)*
+> Extracts restricted-group/privilege GPO settings, useful for finding who was granted local admin via GPO.
 
-**[`get-desc-users`](../modules/get-desc-users.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-> Dumps user description attributes, which sometimes contain passwords. See also user-desc for a more configurable version. *(produces: cleartext-creds)*
+**[`groupmembership`](../modules/groupmembership.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`get-info-users`](../modules/get-info-users.md)** (`ldap`)
+> Shows the groups a user belongs to.
 
-> Dumps the info attribute of users, which sometimes holds passwords. *(produces: cleartext-creds)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-**[`get-unixUserPassword`](../modules/get-unixuserpassword.md)** (`ldap`)
+**[`ioxidresolver`](../modules/ioxidresolver.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span>
 
-> Reads unixUserPassword for all users. *(produces: cleartext-creds, hashes)*
+> Finds additional network interfaces of a host via the DCOM OXID resolver, useful for multi-homed pivot discovery.
 
-**[`get-userPassword`](../modules/get-userpassword.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Reads userPassword for all users. *(produces: cleartext-creds, hashes)*
+**[`maq`](../modules/maq.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`gpp_autologin`](../modules/gpp-autologin.md)** (`smb`)
+> Reads ms-DS-MachineAccountQuota and related privilege settings that decide whether add-computer will work.
 
-> Classic GPP autologon credential extraction from SYSVOL. *(produces: cleartext-creds)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-**[`gpp_password`](../modules/gpp-password.md)** (`smb`)
+**[`obsolete`](../modules/obsolete.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> The classic cPassword GPP extraction (MS14-025). Always run this against a DC early. *(produces: cleartext-creds)*
+> Lists computer objects running obsolete operating systems.
 
-**[`laps`](../modules/laps.md)** (`ldap`) — needs **read rights on LAPS attributes** on top of this
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Reads every LAPS password the current account is allowed to read. Plain LAPS and Windows LAPS are both handled. *(produces: cleartext-creds)*
+**[`sccm`](../modules/sccm.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`mssql_dumper`](../modules/mssql-dumper.md)** (`mssql`) — needs **a SQL login** on top of this
+> Locates SCCM/MECM infrastructure (site servers, management points) through the System Management container.
 
-> Searches all databases for sensitive data using presets, regex or LIKE patterns. *(produces: cleartext-creds, files)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`slinky`](../modules/slinky.md)** (`smb`) — needs **write access to a share** on top of this
+**[`spider_plus`](../modules/spider-plus.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Lighter-weight sibling of drop-sc/drop-library-ms/scuffy for coercing NTLM auth via share icon rendering. Not in the official wiki — found by reading nxc/modules/slinky.py directly. *(produces: ntlm-auth-capture)*
+> Best first pass for share-content recon; produces a JSON manifest of files you can later target with --get-file.
 
-**[`user-desc`](../modules/user-desc.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">files</span></p>
 
-> Configurable description search (filters, keyword lists) for secrets left in user descriptions. *(produces: cleartext-creds)*
+**[`spooler`](../modules/spooler.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span>
 
-### Privilege escalation / abuse
+> Flags whether the Print Spooler is running, a prerequisite for several coercion attacks (PrinterBug).
 
-**[`add-computer`](../modules/add-computer.md)** (`smb`, `ldap`) — needs **available Machine Account Quota** on top of this
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Creates a machine account you control, a building block for RBCD and relay-based chains. Check MAQ first with the maq module. *(produces: config-change, cleartext-creds)*
+**[`subnets`](../modules/subnets.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`change-password`](../modules/change-password.md)** (`smb`)
+> Lists AD Sites and Subnets, useful for scoping internal ranges.
 
-> Change or reset a user's password through SAMR/Kerberos. *(produces: config-change)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-**[`drop-library-ms`](../modules/drop-library-ms.md)** (`smb`) — needs **write access to a share** on top of this
+**[`tombstone`](../modules/tombstone.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> Leaves a .library-ms file whose icon points to your listener, capturing NTLMv2 when a victim interacts with the share. *(produces: ntlm-auth-capture)*
+> Query, restore or delete objects in the Deleted Objects container.
 
-**[`drop-sc`](../modules/drop-sc.md)** (`smb`) — needs **write access to a share** on top of this
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-> Same coercion idea as drop-library-ms but with searchConnector-ms. *(produces: ntlm-auth-capture)*
+**[`whoami`](../modules/whoami.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`link_enable_cmdshell`](../modules/link-enable-cmdshell.md)** (`mssql`) — needs **a SQL login, a linked SQL server** on top of this
+> Shows details of a given user (groups, flags, attributes).
 
-> Remote equivalent of enable_cmdshell. *(produces: config-change)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">domain info</span></p>
 
-**[`modify-group`](../modules/modify-group.md)** (`smb`, `ldap`) — needs **write rights on a group** on top of this
+### :material-key-variant: Credential access / looting
 
-> Adds or removes a user or computer from a group via SAMR (SMB) or LDAP. Needs write rights on the group. *(produces: config-change)*
+**[`aws-credentials`](../modules/aws-credentials.md)** <span class="nxc-badge nb-proto">ssh</span> <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">winrm</span>
 
-**[`mssql_coerce`](../modules/mssql-coerce.md)** (`mssql`) — needs **a SQL login, a listener you control (for coercion)** on top of this
+> Searches default AWS CLI/SDK credential file locations on Linux and Windows.
 
-> SQL-based coercion of the service account's NTLM authentication. *(produces: ntlm-auth-capture)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod">files</span></p>
 
-**[`mssql_priv`](../modules/mssql-priv.md)** (`mssql`) — needs **a SQL login** on top of this
+**[`get-desc-users`](../modules/get-desc-users.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> Enumerate (ACTION=enum_priv) and exploit (privesc/rollback) MSSQL privilege paths such as impersonation and ownership chains. *(produces: config-change)*
+> Dumps user description attributes, which sometimes contain passwords. See also user-desc for a more configurable version.
 
-**[`pre2k`](../modules/pre2k.md)** (`ldap`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-> Finds pre-created computer accounts whose password is predictable (lowercase hostname) and requests TGTs for them. *(produces: tickets, cleartext-creds)*
+**[`get-info-users`](../modules/get-info-users.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`raisechild`](../modules/raisechild.md)** (`ldap`) — needs **admin on a child domain** on top of this
+> Dumps the info attribute of users, which sometimes holds passwords.
 
-> Child-to-parent domain compromise through trust abuse (equivalent to Impacket raiseChild). Requires admin on the child domain. *(produces: tickets, hashes)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-**[`resetnightmare`](../modules/resetnightmare.md)** (`ldap`)
+**[`get-unixUserPassword`](../modules/get-unixuserpassword.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-> Exploits the issue tracked as CVE-2026-27912 (Kerberos change-password handling) to reset a target account's password. Lab-test before use; only run against systems you are authorized to test. *(produces: config-change)*
+> Reads unixUserPassword for all users.
 
-**[`scuffy`](../modules/scuffy.md)** (`smb`) — needs **write access to a share** on top of this
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod-hot">hashes</span></p>
 
-> Legacy .scf icon-coercion module, same family as slinky/drop-sc. *(produces: ntlm-auth-capture)*
+**[`get-userPassword`](../modules/get-userpassword.md)** <span class="nxc-badge nb-proto">ldap</span>
 
-**[`shadow-creds`](../modules/shadow-creds.md)** (`ldap`) — needs **write rights on msDS-KeyCredentialLink** on top of this
+> Reads userPassword for all users.
 
-> Manage Shadow Credentials on a user or computer. Backup/revert exist so the original attribute value can be restored. *(produces: config-change, tickets)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod-hot">hashes</span></p>
 
-### Execution / shells
+**[`gpp_autologin`](../modules/gpp-autologin.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`exec_on_link`](../modules/exec-on-link.md)** (`mssql`) — needs **a SQL login, a linked SQL server** on top of this
+> Classic GPP autologon credential extraction from SYSVOL.
 
-> Pivot through linked servers. *(produces: shell)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-**[`link_xpcmd`](../modules/link-xpcmd.md)** (`mssql`) — needs **a SQL login, a linked SQL server** on top of this
+**[`gpp_password`](../modules/gpp-password.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Run OS commands on a linked SQL server. *(produces: shell)*
+> The classic cPassword GPP extraction (MS14-025). Always run this against a DC early.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+**[`laps`](../modules/laps.md)** <span class="nxc-badge nb-proto">ldap</span> — needs **read rights on LAPS attributes** on top of this
+
+> Reads every LAPS password the current account is allowed to read. Plain LAPS and Windows LAPS are both handled.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+**[`mssql_dumper`](../modules/mssql-dumper.md)** <span class="nxc-badge nb-proto">mssql</span> — needs **a SQL login** on top of this
+
+> Searches all databases for sensitive data using presets, regex or LIKE patterns.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod">files</span></p>
+
+**[`slinky`](../modules/slinky.md)** <span class="nxc-badge nb-proto">smb</span> — needs **write access to a share** on top of this
+
+> Lighter-weight sibling of drop-sc/drop-library-ms/scuffy for coercing NTLM auth via share icon rendering. Not in the official wiki — found by reading nxc/modules/slinky.py directly.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">NTLM capture</span></p>
+
+**[`user-desc`](../modules/user-desc.md)** <span class="nxc-badge nb-proto">ldap</span>
+
+> Configurable description search (filters, keyword lists) for secrets left in user descriptions.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+### :material-arrow-up-bold-box: Privilege escalation / abuse
+
+**[`add-computer`](../modules/add-computer.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">ldap</span> — needs **available Machine Account Quota** on top of this
+
+> Creates a machine account you control, a building block for RBCD and relay-based chains. Check MAQ first with the maq module.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span> <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+**[`change-password`](../modules/change-password.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Change or reset a user's password through SAMR/Kerberos.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+**[`drop-library-ms`](../modules/drop-library-ms.md)** <span class="nxc-badge nb-proto">smb</span> — needs **write access to a share** on top of this
+
+> Leaves a .library-ms file whose icon points to your listener, capturing NTLMv2 when a victim interacts with the share.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">NTLM capture</span></p>
+
+**[`drop-sc`](../modules/drop-sc.md)** <span class="nxc-badge nb-proto">smb</span> — needs **write access to a share** on top of this
+
+> Same coercion idea as drop-library-ms but with searchConnector-ms.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">NTLM capture</span></p>
+
+**[`link_enable_cmdshell`](../modules/link-enable-cmdshell.md)** <span class="nxc-badge nb-proto">mssql</span> — needs **a SQL login, a linked SQL server** on top of this
+
+> Remote equivalent of enable_cmdshell.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+**[`modify-group`](../modules/modify-group.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">ldap</span> — needs **write rights on a group** on top of this
+
+> Adds or removes a user or computer from a group via SAMR (SMB) or LDAP. Needs write rights on the group.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+**[`mssql_coerce`](../modules/mssql-coerce.md)** <span class="nxc-badge nb-proto">mssql</span> — needs **a SQL login, a listener you control (for coercion)** on top of this
+
+> SQL-based coercion of the service account's NTLM authentication.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">NTLM capture</span></p>
+
+**[`mssql_priv`](../modules/mssql-priv.md)** <span class="nxc-badge nb-proto">mssql</span> — needs **a SQL login** on top of this
+
+> Enumerate (ACTION=enum_priv) and exploit (privesc/rollback) MSSQL privilege paths such as impersonation and ownership chains.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+**[`pre2k`](../modules/pre2k.md)** <span class="nxc-badge nb-proto">ldap</span>
+
+> Finds pre-created computer accounts whose password is predictable (lowercase hostname) and requests TGTs for them.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">tickets</span> <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+**[`raisechild`](../modules/raisechild.md)** <span class="nxc-badge nb-proto">ldap</span> — needs **admin on a child domain** on top of this
+
+> Child-to-parent domain compromise through trust abuse (equivalent to Impacket raiseChild). Requires admin on the child domain.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">tickets</span> <span class="nxc-badge nb-prod-hot">hashes</span></p>
+
+**[`resetnightmare`](../modules/resetnightmare.md)** <span class="nxc-badge nb-proto">ldap</span>
+
+> Exploits the issue tracked as CVE-2026-27912 (Kerberos change-password handling) to reset a target account's password. Lab-test before use; only run against systems you are authorized to test.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+**[`scuffy`](../modules/scuffy.md)** <span class="nxc-badge nb-proto">smb</span> — needs **write access to a share** on top of this
+
+> Legacy .scf icon-coercion module, same family as slinky/drop-sc.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">NTLM capture</span></p>
+
+**[`shadow-creds`](../modules/shadow-creds.md)** <span class="nxc-badge nb-proto">ldap</span> — needs **write rights on msDS-KeyCredentialLink** on top of this
+
+> Manage Shadow Credentials on a user or computer. Backup/revert exist so the original attribute value can be restored.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span> <span class="nxc-badge nb-prod-hot">tickets</span></p>
+
+### :material-flash: Execution / shells
+
+**[`exec_on_link`](../modules/exec-on-link.md)** <span class="nxc-badge nb-proto">mssql</span> — needs **a SQL login, a linked SQL server** on top of this
+
+> Pivot through linked servers.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">shell</span></p>
+
+**[`link_xpcmd`](../modules/link-xpcmd.md)** <span class="nxc-badge nb-proto">mssql</span> — needs **a SQL login, a linked SQL server** on top of this
+
+> Run OS commands on a linked SQL server.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">shell</span></p>
 
 
 ## You have admin-level access
 
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span></p>
+
 Local admin on the target, admin on a DC, SQL sysadmin, or Backup Operator membership. This is where lsass/NTDS dumping, service exec and most privilege-abuse modules live. Prefer the quieter options (`masky`, `dpapi_hash`) over the loud ones (`procdump`, `nanodump`) when opsec matters — `enum_av` tells you what's watching before you choose.
 
-### Vulnerability checks
+### :material-bug-check: Vulnerability checks
 
-**[`ntlmv1`](../modules/ntlmv1.md)** (`smb`)
+**[`ntlmv1`](../modules/ntlmv1.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Flags hosts with LmCompatibilityLevel < 3 (NTLMv1 enabled), a relay/crack target. *(produces: vuln-status)*
+> Flags hosts with LmCompatibilityLevel < 3 (NTLMv1 enabled), a relay/crack target.
 
-### Enumeration (have a valid credential)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">vuln status</span></p>
 
-**[`bitlocker`](../modules/bitlocker.md)** (`smb`, `wmi`)
+### :material-format-list-bulleted: Enumeration (have a valid credential)
 
-> Reports BitLocker protection status per volume. *(produces: host-info)*
+**[`bitlocker`](../modules/bitlocker.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span>
 
-**[`enum_dns`](../modules/enum-dns.md)** (`smb`, `wmi`)
+> Reports BitLocker protection status per volume.
 
-> Dumps DNS records via WMI on an AD-integrated DNS server; needs admin. *(produces: host-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`enum_interfaces`](../modules/enum-interfaces.md)** (`smb`)
+**[`enum_dns`](../modules/enum-dns.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span>
 
-> Lists network interfaces/IP configuration, useful for pivot planning. *(produces: host-info)*
+> Dumps DNS records via WMI on an AD-integrated DNS server; needs admin.
 
-**[`get_netconnections`](../modules/get-netconnections.md)** (`smb`, `wmi`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Lists active network connections, an alternative to netstat without a shell. *(produces: host-info)*
+**[`enum_interfaces`](../modules/enum-interfaces.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`hyperv-host`](../modules/hyperv-host.md)** (`smb`)
+> Lists network interfaces/IP configuration, useful for pivot planning.
 
-> Identifies the Hyper-V host of a VM, useful for finding hypervisor targets. *(produces: host-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`install_elevated`](../modules/install-elevated.md)** (`smb`)
+**[`get_netconnections`](../modules/get-netconnections.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span>
 
-> Checks AlwaysInstallElevated, a classic local-privesc misconfiguration, remotely across many hosts at once. *(produces: host-info)*
+> Lists active network connections, an alternative to netstat without a shell.
 
-**[`keepass_discover`](../modules/keepass-discover.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Finds KeePass installs/config/db files as a precursor to keepass_trigger. *(produces: host-info, files)*
+**[`hyperv-host`](../modules/hyperv-host.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`lockscreendoors`](../modules/lockscreendoors.md)** (`smb`)
+> Identifies the Hyper-V host of a VM, useful for finding hypervisor targets.
 
-> Detects lock-screen backdoors (sticky-keys style persistence) by checking replaced accessibility binaries. *(produces: host-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`onelogon`](../modules/onelogon.md)** (`smb`)
+**[`install_elevated`](../modules/install-elevated.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Finds machine accounts vulnerable to the OneLogon GPO misconfiguration. *(produces: host-info)*
+> Checks AlwaysInstallElevated, a classic local-privesc misconfiguration, remotely across many hosts at once.
 
-**[`presence`](../modules/presence.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Finds where Domain/Enterprise Admins have sessions, useful for hunting a path to a DA session to dump. *(produces: host-info)*
+**[`keepass_discover`](../modules/keepass-discover.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`reg-query`](../modules/reg-query.md)** (`smb`)
+> Finds KeePass installs/config/db files as a precursor to keepass_trigger.
 
-> General-purpose remote registry query/delete tool. *(produces: host-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span> <span class="nxc-badge nb-prod">files</span></p>
 
-**[`runasppl`](../modules/runasppl.md)** (`smb`)
+**[`lockscreendoors`](../modules/lockscreendoors.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Checks whether RunAsPPL (LSA protection) is enabled, which affects whether lsass-dump modules will work. *(produces: host-info)*
+> Detects lock-screen backdoors (sticky-keys style persistence) by checking replaced accessibility binaries.
 
-**[`sccm-recon6`](../modules/sccm-recon6.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Identifies SCCM Distribution Points / Primary Site Servers via registry (SCCM RECON-6 technique). *(produces: host-info)*
+**[`onelogon`](../modules/onelogon.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`uac`](../modules/uac.md)** (`smb`)
+> Finds machine accounts vulnerable to the OneLogon GPO misconfiguration.
 
-> Reports the UAC configuration of a host. *(produces: host-info)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`wcc`](../modules/wcc.md)** (`smb`)
+**[`presence`](../modules/presence.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Batches a set of common Windows hardening checks (similar to a mini security baseline) in one pass. *(produces: host-info, files)*
+> Finds where Domain/Enterprise Admins have sessions, useful for hunting a path to a DA session to dump.
 
-### Credential access / looting
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`dpapi_hash`](../modules/dpapi-hash.md)** (`smb`, `wmi`, `winrm`, `mssql`)
+**[`reg-query`](../modules/reg-query.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Extracts DPAPI masterkey hashes for offline cracking (feeds secretsdump-style DPAPI decryption). *(produces: hashes)*
+> General-purpose remote registry query/delete tool.
 
-**[`eventlog_creds`](../modules/eventlog-creds.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Scans event IDs 4688/Sysmon process-creation for passwords passed on the command line. *(produces: cleartext-creds)*
+**[`runasppl`](../modules/runasppl.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`handlekatz`](../modules/handlekatz.md)** (`smb`)
+> Checks whether RunAsPPL (LSA protection) is enabled, which affects whether lsass-dump modules will work.
 
-> lsass-dump via handle duplication, avoiding a direct process-open on lsass. *(produces: hashes, files)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`iis`](../modules/iis.md)** (`smb`)
+**[`sccm-recon6`](../modules/sccm-recon6.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Reads IIS application pool identity passwords from configuration. *(produces: cleartext-creds)*
+> Identifies SCCM Distribution Points / Primary Site Servers via registry (SCCM RECON-6 technique).
 
-**[`keepass_trigger`](../modules/keepass-trigger.md)** (`smb`) — needs **KeePass running on the target** on top of this
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-> Exports the KeePass DB in cleartext by planting an export trigger. *(produces: cleartext-creds)*
+**[`uac`](../modules/uac.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`lsassy`](../modules/lsassy.md)** (`smb`)
+> Reports the UAC configuration of a host.
 
-> The most common lsass-dump-and-parse module; pick METHOD to dodge specific EDR signatures. *(produces: hashes)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span></p>
 
-**[`masky`](../modules/masky.md)** (`smb`) — needs **a usable ADCS enrollment template** on top of this
+**[`wcc`](../modules/wcc.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Gets a user's NT hash via an ADCS certificate instead of touching lsass — much quieter than lsassy/procdump. *(produces: cleartext-creds)*
+> Batches a set of common Windows hardening checks (similar to a mini security baseline) in one pass.
 
-**[`mobaxterm`](../modules/mobaxterm.md)** (`smb`, `wmi`, `winrm`, `mssql`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">host info</span> <span class="nxc-badge nb-prod">files</span></p>
 
-> Extracts saved MobaXterm session passwords. *(produces: cleartext-creds)*
+### :material-key-variant: Credential access / looting
 
-**[`mremoteng`](../modules/mremoteng.md)** (`smb`, `wmi`, `winrm`, `mssql`)
+**[`dpapi_hash`](../modules/dpapi-hash.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span> <span class="nxc-badge nb-proto">mssql</span>
 
-> Extracts and decrypts mRemoteNG saved connection passwords. *(produces: cleartext-creds)*
+> Extracts DPAPI masterkey hashes for offline cracking (feeds secretsdump-style DPAPI decryption).
 
-**[`msol`](../modules/msol.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">hashes</span></p>
 
-> Recovers the MSOL/Entra Connect sync account's cleartext password, which usually has DCSync rights. *(produces: cleartext-creds)*
+**[`eventlog_creds`](../modules/eventlog-creds.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`nanodump`](../modules/nanodump.md)** (`smb`, `mssql`)
+> Scans event IDs 4688/Sysmon process-creation for passwords passed on the command line.
 
-> Alternative lsass-dump method to lsassy/procdump when those are signatured. *(produces: hashes)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-**[`notepad`](../modules/notepad.md)** (`smb`)
+**[`handlekatz`](../modules/handlekatz.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Recovers unsaved Notepad content left in tab-state binary files. *(produces: files)*
+> lsass-dump via handle duplication, avoiding a direct process-open on lsass.
 
-**[`notepad++`](../modules/notepad.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">hashes</span> <span class="nxc-badge nb-prod">files</span></p>
 
-> Same idea as notepad, for Notepad++'s unsaved-file cache. *(produces: files)*
+**[`iis`](../modules/iis.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`ntds-dump-raw`](../modules/ntds-dump-raw.md)** (`smb`, `wmi`, `winrm`) — needs **admin specifically on a DC** on top of this
+> Reads IIS application pool identity passwords from configuration.
 
-> Use when vss/drsuapi NTDS dumping is blocked or monitored. *(produces: ntds)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-**[`ntdsutil`](../modules/ntdsutil.md)** (`smb`) — needs **admin specifically on a DC** on top of this
+**[`keepass_trigger`](../modules/keepass-trigger.md)** <span class="nxc-badge nb-proto">smb</span> — needs **KeePass running on the target** on top of this
 
-> NTDS dump using the built-in ntdsutil IFM method as an alternative to --ntds. *(produces: ntds)*
+> Exports the KeePass DB in cleartext by planting an export trigger.
 
-**[`powershell_history`](../modules/powershell-history.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-> Looks for secrets typed into PowerShell by past interactive sessions. *(produces: cleartext-creds, files)*
+**[`lsassy`](../modules/lsassy.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`procdump`](../modules/procdump.md)** (`smb`)
+> The most common lsass-dump-and-parse module; pick METHOD to dodge specific EDR signatures.
 
-> Classic lsass dump via Sysinternals procdump + pypykatz parsing. *(produces: hashes)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">hashes</span></p>
 
-**[`putty`](../modules/putty.md)** (`smb`)
+**[`masky`](../modules/masky.md)** <span class="nxc-badge nb-proto">smb</span> — needs **a usable ADCS enrollment template** on top of this
 
-> Finds PuTTY-saved SSH private keys. *(produces: files)*
+> Gets a user's NT hash via an ADCS certificate instead of touching lsass — much quieter than lsassy/procdump.
 
-**[`rclone`](../modules/rclone.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-> Common exfil-tool config credential recovery. *(produces: cleartext-creds)*
+**[`mobaxterm`](../modules/mobaxterm.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span> <span class="nxc-badge nb-proto">mssql</span>
 
-**[`rdcman`](../modules/rdcman.md)** (`smb`, `wmi`, `winrm`, `mssql`)
+> Extracts saved MobaXterm session passwords.
 
-> Extracts Sysinternals RDCMan saved RDP credentials. *(produces: cleartext-creds)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-**[`recent_files`](../modules/recent-files.md)** (`smb`)
+**[`mremoteng`](../modules/mremoteng.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span> <span class="nxc-badge nb-proto">mssql</span>
 
-> Quick loot pass for interesting recently-touched files. *(produces: files)*
+> Extracts and decrypts mRemoteNG saved connection passwords.
 
-**[`recyclebin`](../modules/recyclebin.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-> Looks for sensitive deleted-but-recoverable files. *(produces: files)*
+**[`msol`](../modules/msol.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`reg-winlogon`](../modules/reg-winlogon.md)** (`smb`)
+> Recovers the MSOL/Entra Connect sync account's cleartext password, which usually has DCSync rights.
 
-> Reads DefaultUserName/DefaultPassword autologon credentials from the registry. *(produces: cleartext-creds)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-**[`security-questions`](../modules/security-questions.md)** (`smb`)
+**[`nanodump`](../modules/nanodump.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">mssql</span>
 
-> Retrieves Windows security question answers, sometimes reused as passwords. *(produces: cleartext-creds)*
+> Alternative lsass-dump method to lsassy/procdump when those are signatured.
 
-**[`snipped`](../modules/snipped.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">hashes</span></p>
 
-> Recovers recent screenshots that may contain sensitive on-screen data. *(produces: files)*
+**[`notepad`](../modules/notepad.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`teams_localdb`](../modules/teams-localdb.md)** (`smb`)
+> Recovers unsaved Notepad content left in tab-state binary files.
 
-> Pulls the Teams SSO auth cookie, which can be reused to access Teams/Graph as the user. *(produces: cleartext-creds)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">files</span></p>
 
-**[`veeam`](../modules/veeam.md)** (`smb`)
+**[`notepad++`](../modules/notepad.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Veeam backup server credentials are frequently domain admin — high-value target when present. *(produces: cleartext-creds)*
+> Same idea as notepad, for Notepad++'s unsaved-file cache.
 
-**[`vnc`](../modules/vnc.md)** (`smb`, `wmi`, `winrm`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">files</span></p>
 
-> Recovers VNC passwords (weakly obfuscated DES) from common VNC implementations. *(produces: cleartext-creds)*
+**[`ntds-dump-raw`](../modules/ntds-dump-raw.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span> — needs **admin specifically on a DC** on top of this
 
-**[`wam`](../modules/wam.md)** (`smb`, `wmi`, `winrm`, `mssql`)
+> Use when vss/drsuapi NTDS dumping is blocked or monitored.
 
-> Extracts cached Azure AD / Entra ID tokens left by Windows Account Manager. *(produces: cleartext-creds, tickets)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">ntds</span></p>
 
-**[`wifi`](../modules/wifi.md)** (`smb`, `wmi`, `winrm`, `mssql`)
+**[`ntdsutil`](../modules/ntdsutil.md)** <span class="nxc-badge nb-proto">smb</span> — needs **admin specifically on a DC** on top of this
 
-> Pulls saved Wi-Fi PSKs from a host, useful when pivoting toward physical/network access. *(produces: cleartext-creds)*
+> NTDS dump using the built-in ntdsutil IFM method as an alternative to --ntds.
 
-**[`winscp`](../modules/winscp.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">ntds</span></p>
 
-> Decodes WinSCP saved site passwords. *(produces: cleartext-creds)*
+**[`powershell_history`](../modules/powershell-history.md)** <span class="nxc-badge nb-proto">smb</span>
 
-### Privilege escalation / abuse
+> Looks for secrets typed into PowerShell by past interactive sessions.
 
-**[`backup_operator`](../modules/backup-operator.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod">files</span></p>
 
-> Abuses Backup Operators group membership to dump the SAM/NTDS without full local admin. *(produces: ntds, hashes)*
+**[`procdump`](../modules/procdump.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`enable_cmdshell`](../modules/enable-cmdshell.md)** (`mssql`)
+> Classic lsass dump via Sysinternals procdump + pypykatz parsing.
 
-> Enables or disables xp_cmdshell so that -x works. *(produces: config-change)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">hashes</span></p>
 
-**[`hash_spider`](../modules/hash-spider.md)** (`smb`) — needs **a BloodHound dataset already collected** on top of this
+**[`putty`](../modules/putty.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Chains lsass dumping across a BloodHound-derived local-admin graph to spread laterally from one hash. *(produces: hashes)*
+> Finds PuTTY-saved SSH private keys.
 
-**[`impersonate`](../modules/impersonate.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">files</span></p>
 
-> Lists logged-on users' tokens and lets you run a command as one of them. *(produces: shell)*
+**[`rclone`](../modules/rclone.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`rdp`](../modules/rdp.md)** (`smb`, `wmi`)
+> Common exfil-tool config credential recovery.
 
-> Enables/disables RDP remotely so you can RDP into a host that normally has it off. *(produces: config-change)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-**[`remote-uac`](../modules/remote-uac.md)** (`smb`)
+**[`rdcman`](../modules/rdcman.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span> <span class="nxc-badge nb-proto">mssql</span>
 
-> Enable/disable remote UAC restrictions, which affects whether local admin accounts can be used remotely. *(produces: config-change)*
+> Extracts Sysinternals RDCMan saved RDP credentials.
 
-**[`shadowrdp`](../modules/shadowrdp.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-> Toggle RDP Shadow so another logged-on user's session can be viewed/controlled. *(produces: config-change)*
+**[`recent_files`](../modules/recent-files.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`wdigest`](../modules/wdigest.md)** (`smb`)
+> Quick loot pass for interesting recently-touched files.
 
-> Flip WDigest on to make future logons leave a crackable cleartext password in lsass. *(produces: config-change)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">files</span></p>
 
-### Execution / shells
+**[`recyclebin`](../modules/recyclebin.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`empire_exec`](../modules/empire-exec.md)** (`smb`, `mssql`) — needs **an Empire listener** on top of this
+> Looks for sensitive deleted-but-recoverable files.
 
-> Executes an Empire C2 launcher via WMI/service exec. *(produces: shell)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">files</span></p>
 
-**[`met_inject`](../modules/met-inject.md)** (`smb`, `mssql`) — needs **a Metasploit handler** on top of this
+**[`reg-winlogon`](../modules/reg-winlogon.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> Gets a Meterpreter session without dropping a file to disk. *(produces: shell)*
+> Reads DefaultUserName/DefaultPassword autologon credentials from the registry.
 
-**[`pi`](../modules/pi.md)** (`smb`)
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-> Runs a command as a specific logged-on user via process injection — alternative to impersonate for targeting one PID. *(produces: shell)*
+**[`security-questions`](../modules/security-questions.md)** <span class="nxc-badge nb-proto">smb</span>
 
-**[`schtask_as`](../modules/schtask-as.md)** (`smb`)
+> Retrieves Windows security question answers, sometimes reused as passwords.
 
-> Runs a command as another logged-on user via a scheduled task, an alternative to impersonate/pi. *(produces: shell)*
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
 
-**[`web_delivery`](../modules/web-delivery.md)** (`smb`, `mssql`) — needs **a Metasploit handler** on top of this
+**[`snipped`](../modules/snipped.md)** <span class="nxc-badge nb-proto">smb</span>
 
-> One-liner style Metasploit shell delivery through nxc's exec mechanism. *(produces: shell)*
+> Recovers recent screenshots that may contain sensitive on-screen data.
 
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">files</span></p>
+
+**[`teams_localdb`](../modules/teams-localdb.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Pulls the Teams SSO auth cookie, which can be reused to access Teams/Graph as the user.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+**[`veeam`](../modules/veeam.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Veeam backup server credentials are frequently domain admin — high-value target when present.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+**[`vnc`](../modules/vnc.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span>
+
+> Recovers VNC passwords (weakly obfuscated DES) from common VNC implementations.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+**[`wam`](../modules/wam.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span> <span class="nxc-badge nb-proto">mssql</span>
+
+> Extracts cached Azure AD / Entra ID tokens left by Windows Account Manager.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod-hot">tickets</span></p>
+
+**[`wifi`](../modules/wifi.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span> <span class="nxc-badge nb-proto">mssql</span>
+
+> Pulls saved Wi-Fi PSKs from a host, useful when pivoting toward physical/network access.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+**[`winscp`](../modules/winscp.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Decodes WinSCP saved site passwords.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">cleartext creds</span></p>
+
+### :material-arrow-up-bold-box: Privilege escalation / abuse
+
+**[`backup_operator`](../modules/backup-operator.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Abuses Backup Operators group membership to dump the SAM/NTDS without full local admin.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">ntds</span> <span class="nxc-badge nb-prod-hot">hashes</span></p>
+
+**[`enable_cmdshell`](../modules/enable-cmdshell.md)** <span class="nxc-badge nb-proto">mssql</span>
+
+> Enables or disables xp_cmdshell so that -x works.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+**[`hash_spider`](../modules/hash-spider.md)** <span class="nxc-badge nb-proto">smb</span> — needs **a BloodHound dataset already collected** on top of this
+
+> Chains lsass dumping across a BloodHound-derived local-admin graph to spread laterally from one hash.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">hashes</span></p>
+
+**[`impersonate`](../modules/impersonate.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Lists logged-on users' tokens and lets you run a command as one of them.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">shell</span></p>
+
+**[`rdp`](../modules/rdp.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span>
+
+> Enables/disables RDP remotely so you can RDP into a host that normally has it off.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+**[`remote-uac`](../modules/remote-uac.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Enable/disable remote UAC restrictions, which affects whether local admin accounts can be used remotely.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+**[`shadowrdp`](../modules/shadowrdp.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Toggle RDP Shadow so another logged-on user's session can be viewed/controlled.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+**[`wdigest`](../modules/wdigest.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Flip WDigest on to make future logons leave a crackable cleartext password in lsass.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod">config change</span></p>
+
+### :material-flash: Execution / shells
+
+**[`empire_exec`](../modules/empire-exec.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">mssql</span> — needs **an Empire listener** on top of this
+
+> Executes an Empire C2 launcher via WMI/service exec.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">shell</span></p>
+
+**[`met_inject`](../modules/met-inject.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">mssql</span> — needs **a Metasploit handler** on top of this
+
+> Gets a Meterpreter session without dropping a file to disk.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">shell</span></p>
+
+**[`pi`](../modules/pi.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Runs a command as a specific logged-on user via process injection — alternative to impersonate for targeting one PID.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">shell</span></p>
+
+**[`schtask_as`](../modules/schtask-as.md)** <span class="nxc-badge nb-proto">smb</span>
+
+> Runs a command as another logged-on user via a scheduled task, an alternative to impersonate/pi.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">shell</span></p>
+
+**[`web_delivery`](../modules/web-delivery.md)** <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">mssql</span> — needs **a Metasploit handler** on top of this
+
+> One-liner style Metasploit shell delivery through nxc's exec mechanism.
+
+<p class="nxc-badges">produces: <span class="nxc-badge nb-prod-hot">shell</span></p>

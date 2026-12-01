@@ -1,31 +1,41 @@
-# recent_files
+# `recent_files`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Extracts recently modified files
 
-Extracts recently modified files
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** files
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">files</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Enumerates recently modified files across user profiles.
+    Quick loot pass for interesting recently-touched files.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Quick loot pass for interesting recently-touched files.
+    Enumerates recently modified files across user profiles.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M recent_files
+nxc smb <target> -u <user> -p <pass> -M recent_files
 ```
 
-Source: `nxc/modules/recent_files.py` (39 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/recent_files.py` (39 lines)</small>

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Render data/generated/nxc.json + data/curated/*.yml into docs/ for MkDocs Material.
 
-Usage: python tools/build_site.py
+Everything under docs/ is generated. Do not hand-edit it — change this script or the
+curated data in data/curated/ and re-run:
+
+    python tools/build_site.py
 """
 import json
 import re
@@ -17,6 +20,9 @@ for f in (ROOT / "data/curated").glob("modules_*.yml"):
 PROTO_META = yaml.safe_load((ROOT / "data/curated/protocols.yml").read_text())
 DOCS = ROOT / "docs"
 
+# --------------------------------------------------------------------------- #
+# Vocabulary
+# --------------------------------------------------------------------------- #
 PHASE_ORDER = [
     "discovery", "vulnerability-check", "enumeration", "credential-access",
     "privilege-escalation", "execution", "persistence", "exfiltration",
@@ -31,90 +37,26 @@ PHASE_LABEL = {
     "persistence": "Persistence",
     "exfiltration": "Exfiltration",
 }
-
-
-def slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-
-
-def admin_badge(m):
-    return "Admin-tier" if m["requires_admin"] else "Low-priv"
-
-
-def mod_sort_key(n):
-    return n.lower()
-
-
-def write(path, content):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content)
-
-
-def module_md(name, m, curated):
-    lines = [f"# {name}", ""]
-    badges = f"`{admin_badge(m)}` · protocols: {', '.join('`'+p+'`' for p in m['protocols'])} · category: {m['category'].replace('_',' ').title()}"
-    lines += [badges, ""]
-    if m["removed"]:
-        lines += ["> **Removed from current NetExec** — kept here for historical reference only.", ""]
-    lines += [m["description"], ""]
-    if curated:
-        lines += [f"- **Phase:** `{curated.get('ph','?')}`"]
-        lines += [f"- **Requires:** {', '.join(curated.get('req',[])) or 'none'}"]
-        lines += [f"- **Produces:** {', '.join(curated.get('prod',[])) or '-'}"]
-        lines += [""]
-        lines += ["## Opsec", "", curated.get("opsec", "_not documented_"), ""]
-        lines += ["## Notes", "", curated.get("note", "_not documented_"), ""]
-    if m["options_doc"]:
-        lines += ["## Module options", "", "```text", m["options_doc"], "```", ""]
-    proto = m["protocols"][0] if m["protocols"] else "smb"
-    lines += ["## Example", "", "```bash", f"nxc {proto} <target> -u user -p pass -M {name}", "```", ""]
-    lines += [f"Source: `{m['file']}` ({m['loc']} lines)"]
-    return "\n".join(lines)
-
-
-def arg_table(groups):
-    out = []
-    for gname, acts in groups.items():
-        if gname in ("Modules",):
-            continue
-        out.append(f"### {gname}\n")
-        out.append("| Flag | Help | Default/Choices |")
-        out.append("|---|---|---|")
-        for a in acts:
-            flags = ", ".join(f"`{f}`" for f in a["flags"])
-            help_ = a["help"].replace("|", "\\|")
-            extra = []
-            if a.get("choices"):
-                extra.append("choices: " + ", ".join(a["choices"]))
-            if "default" in a:
-                extra.append(f"default: `{a['default']}`")
-            out.append(f"| {flags} | {help_} | {'; '.join(extra)} |")
-        out.append("")
-    return "\n".join(out)
-
-
-def protocol_md(name, pdata, meta, modules_for_proto):
-    lines = [f"# {name.upper()} protocol", ""]
-    if meta:
-        lines += [f"**Role in a methodology:** {meta['phase_role']}", ""]
-        if meta.get("first_touch"):
-            lines += ["**Good first modules:** " + ", ".join(f"[`{m}`](../modules/{slug(m)}.md)" for m in meta["first_touch"]), ""]
-        if meta.get("notes"):
-            lines += [meta["notes"], ""]
-    lines += [f"_{pdata.get('help','')}_", ""]
-    lines += ["## Command-line options", ""]
-    lines += [arg_table(pdata["groups"])]
-    if modules_for_proto:
-        lines += ["## Modules for this protocol", ""]
-        lines += ["| Module | Tier | Category | Description |", "|---|---|---|---|"]
-        for n in sorted(modules_for_proto, key=mod_sort_key):
-            m = DATA["modules"][n]
-            if m["removed"]:
-                continue
-            lines.append(f"| [`{n}`](../modules/{slug(n)}.md) | {admin_badge(m)} | {m['category'].title()} | {m['description'][:90]} |")
-        lines.append("")
-    return "\n".join(lines)
-
+PHASE_SHORT = {
+    "discovery": "Discovery",
+    "vulnerability-check": "Vuln check",
+    "enumeration": "Enumeration",
+    "credential-access": "Cred access",
+    "privilege-escalation": "Privesc",
+    "execution": "Execution",
+    "persistence": "Persistence",
+    "exfiltration": "Exfiltration",
+}
+PHASE_ICON = {
+    "discovery": ":material-radar:",
+    "vulnerability-check": ":material-bug-check:",
+    "enumeration": ":material-format-list-bulleted:",
+    "credential-access": ":material-key-variant:",
+    "privilege-escalation": ":material-arrow-up-bold-box:",
+    "execution": ":material-flash:",
+    "persistence": ":material-pin:",
+    "exfiltration": ":material-export:",
+}
 
 TIER_ORDER = ["none", "cred", "admin"]
 TIER_LABEL = {
@@ -122,6 +64,10 @@ TIER_LABEL = {
     "cred": "You have a valid credential (domain or local, non-admin)",
     "admin": "You have admin-level access",
 }
+TIER_SHORT = {"none": "No cred", "cred": "Any cred", "admin": "Admin"}
+TIER_CLASS = {"none": "nb-none", "cred": "nb-cred", "admin": "nb-admin"}
+TIER_ICON = {"none": ":material-lock-open-variant:", "cred": ":material-account-key:",
+             "admin": ":material-shield-crown:"}
 TIER_BLURB = {
     "none": "Nothing authenticated yet. These either need no credential at all, or only check for a "
             "vulnerability/misconfiguration pre-auth. Run these first on any new target — some of them "
@@ -137,7 +83,7 @@ TIER_BLURB = {
 }
 ADMIN_REQS = {"admin-cred", "admin-cred-dc", "sql-sysadmin", "backup-operator-member"}
 NONE_REQS = {"none", ""}
-# requirement tags that mean "needs something extra beyond the tier baseline" — shown as a callout per module
+# requirement tags that mean "needs something extra beyond the tier baseline"
 EXTRA_REQ_LABEL = {
     "share-write": "write access to a share",
     "sql-login": "a SQL login",
@@ -156,6 +102,77 @@ EXTRA_REQ_LABEL = {
     "empire-listener": "an Empire listener",
     "admin-cred-dc": "admin specifically on a DC",
 }
+REQ_LABEL = {
+    "valid-cred": "any valid credential",
+    "admin-cred": "admin on the target",
+    "none": "none (pre-auth)",
+}
+REQ_LABEL.update(EXTRA_REQ_LABEL)
+
+# "produces" tags that are high-value loot — highlighted red
+HOT_PRODUCES = {"cleartext-creds", "hashes", "ntds", "shell", "tickets", "ntlm-auth-capture"}
+PRODUCES_LABEL = {
+    "cleartext-creds": "cleartext creds", "ntlm-auth-capture": "NTLM capture",
+    "host-info": "host info", "domain-info": "domain info", "vuln-status": "vuln status",
+    "config-change": "config change",
+}
+
+# opsec footprint classification (picks the admonition colour only — text is curated as-is)
+LOUD_RE = re.compile(
+    r"nois|loud|EDR|\bAV\b|flag|signatur|intrusive|detectab|heavily monitor|likely to (?:trigger|flag)|"
+    r"writes? a|drops? and runs?|process injection|on disk|many admin logon|heavy on",
+    re.I)
+QUIET_RE = re.compile(
+    r"read-only|low footprint|no admin|no credential|quiet|LDAP read|anonymous|metadata|"
+    r"RPC .*call|single query|WMI query",
+    re.I)
+
+
+# --------------------------------------------------------------------------- #
+# Helpers
+# --------------------------------------------------------------------------- #
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def mod_sort_key(n):
+    return n.lower()
+
+
+def clip(s, n=80):
+    """Truncate on a word boundary with an ellipsis."""
+    s = (s or "").strip()
+    if len(s) <= n:
+        return s
+    return s[:n].rsplit(" ", 1)[0] + "…"
+
+
+def clean_help(pdata):
+    h = (pdata.get("help") or "").strip()
+    if not h or h.lower().startswith("own stuff using"):
+        return ""
+    return h
+
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content.rstrip() + "\n")
+
+
+def badge(label, cls):
+    return f'<span class="nxc-badge {cls}">{label}</span>'
+
+
+def tier_of(m, curated):
+    """Admin tier from either the module flag or curated requirements."""
+    reqs = set((curated or {}).get("req", []))
+    if m["requires_admin"] or (reqs & ADMIN_REQS):
+        return "admin"
+    if reqs and reqs <= NONE_REQS:
+        return "none"
+    if not reqs:
+        return "admin" if m["requires_admin"] else "cred"
+    return "cred"
 
 
 def tier_for(req):
@@ -165,6 +182,242 @@ def tier_for(req):
     if reqs <= NONE_REQS:
         return "none"
     return "cred"
+
+
+def tier_badge(tier):
+    return badge(TIER_SHORT[tier], TIER_CLASS[tier])
+
+
+def phase_badge(ph):
+    return badge(PHASE_SHORT.get(ph, ph.title()), f"nb-ph-{ph}")
+
+
+def proto_badges(protos):
+    return " ".join(badge(p, "nb-proto") for p in protos)
+
+
+def produces_badges(prod):
+    if not prod:
+        return badge("—", "nb-prod")
+    out = []
+    for p in prod:
+        cls = "nb-prod-hot" if p in HOT_PRODUCES else "nb-prod"
+        out.append(badge(PRODUCES_LABEL.get(p, p), cls))
+    return " ".join(out)
+
+
+def opsec_admonition(opsec):
+    if not opsec or opsec == "_not documented_":
+        return ["!!! note \"Opsec / footprint\"", "", "    _not documented_", ""]
+    loud = bool(LOUD_RE.search(opsec))
+    quiet = bool(QUIET_RE.search(opsec)) and not loud
+    kind, title = ("danger", "Opsec — loud") if loud else \
+                  ("success", "Opsec — quiet") if quiet else \
+                  ("note", "Opsec / footprint")
+    return [f'!!! {kind} "{title}"', "", f"    {opsec}", ""]
+
+
+def options_table(options_doc):
+    """Parse 'NAME    description' lines into a table; fall back to a code block."""
+    rows = []
+    ok = True
+    for line in options_doc.splitlines():
+        if not line.strip():
+            continue
+        m = re.match(r"^(\S+)\s{2,}(.+)$", line)
+        if m:
+            rows.append((m.group(1), m.group(2).replace("|", "\\|")))
+        else:
+            ok = False
+            break
+    if ok and rows:
+        out = ["| Option | Description |", "|---|---|"]
+        for k, v in rows:
+            out.append(f"| `{k}` | {v} |")
+        return out, [r[0] for r in rows]
+    return ["```text", options_doc, "```"], []
+
+
+# --------------------------------------------------------------------------- #
+# Module page
+# --------------------------------------------------------------------------- #
+def module_md(name, m, curated):
+    tier = tier_of(m, curated)
+    c = curated or {}
+    lines = [f"# `{name}`", ""]
+
+    # lead description as a blockquote
+    lines += [f"> {m['description']}", ""]
+
+    if m["removed"]:
+        lines += ['!!! warning "Removed from current NetExec"',
+                  "", "    Kept here for historical reference only — not shipped in the documented build.", ""]
+
+    # badge row
+    badges = [tier_badge(tier)]
+    if c.get("ph"):
+        badges.append(phase_badge(c["ph"]))
+    badges.append(badge(m["category"].replace("_", " ").title(), "nb-cat"))
+    badges += [badge(p, "nb-proto") for p in m["protocols"]]
+    lines += ['<p class="nxc-badges">' + " ".join(badges) + "</p>", ""]
+
+    # at-a-glance table
+    req = c.get("req", [])
+    req_str = ", ".join(f"`{r}`" for r in req) if req else "`none`"
+    lines += ["| | |", "|---|---|"]
+    lines += [f"| **Access tier** | {TIER_LABEL[tier]} |"]
+    if c.get("ph"):
+        lines += [f"| **Phase** | {PHASE_ICON.get(c['ph'],'')} {PHASE_LABEL.get(c['ph'], c['ph'])} |"]
+    lines += [f"| **Protocols** | {', '.join('`'+p+'`' for p in m['protocols'])} |"]
+    lines += [f"| **Requires** | {req_str} |"]
+    lines += [f"| **Produces** | {produces_badges(c.get('prod', []))} |"]
+    lines += [""]
+
+    # extra prerequisite callout
+    extras = [EXTRA_REQ_LABEL[r] for r in req if r in EXTRA_REQ_LABEL]
+    if extras:
+        lines += ['!!! warning "Extra prerequisite"',
+                  "", f"    On top of the access tier above, this needs **{', '.join(extras)}**.", ""]
+
+    # when to use it
+    note = c.get("note")
+    if note and note != "_not documented_":
+        lines += ['!!! tip "When to use it"', "", f"    {note}", ""]
+
+    # opsec
+    lines += opsec_admonition(c.get("opsec"))
+
+    # module options
+    opt_keys = []
+    if m["options_doc"]:
+        body, opt_keys = options_table(m["options_doc"])
+        lines += ['??? note "Module options (`-o KEY=value`)"', ""]
+        lines += ["    " + l for l in body]
+        lines += [""]
+
+    # usage — content tabs per protocol
+    lines += ["## Usage", ""]
+    protos = m["protocols"] or ["smb"]
+    opt_hint = (" " + " ".join(f"-o {k}=<value>" for k in opt_keys[:1])) if opt_keys else ""
+    if len(protos) == 1:
+        p = protos[0]
+        lines += ["```bash", f"nxc {p} <target> -u <user> -p <pass> -M {name}{opt_hint}", "```", ""]
+    else:
+        for p in protos:
+            lines += [f'=== "{p}"', "", "    ```bash",
+                      f"    nxc {p} <target> -u <user> -p <pass> -M {name}{opt_hint}", "    ```", ""]
+    if opt_keys:
+        lines += [f"Options: {', '.join('`'+k+'`' for k in opt_keys)} — pass with `-o KEY=value`.", ""]
+
+    # cross-links
+    see = [f"[`{p}` protocol](../protocols/{p}.md)" for p in m["protocols"]]
+    see.append("[Methodology / kill-chain](../methodology/index.md)")
+    lines += ["## See also", "", " · ".join(see), ""]
+
+    lines += ["---", "", f"<small>Source: `{m['file']}` ({m['loc']} lines)</small>"]
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------- #
+# Protocol page
+# --------------------------------------------------------------------------- #
+def arg_table(groups, collapse_secondary=True):
+    """Render argparse groups. Common groups stay open; the rest collapse."""
+    primary = {"Authentication", "Command Execution", "Modules"}
+    out = []
+    for gname, acts in groups.items():
+        if gname in ("Modules",):
+            continue
+        rows = ["| Flag | Help | Default / choices |", "|---|---|---|"]
+        for a in acts:
+            flags = ", ".join(f"`{f}`" for f in a["flags"])
+            help_ = a["help"].replace("|", "\\|")
+            extra = []
+            if a.get("choices"):
+                extra.append("choices: " + ", ".join(a["choices"]))
+            if "default" in a:
+                extra.append(f"default: `{a['default']}`")
+            rows.append(f"| {flags} | {help_} | {'; '.join(extra)} |")
+        if collapse_secondary and gname not in primary:
+            out.append(f'??? info "{gname}"')
+            out.append("")
+            out += ["    " + r for r in rows]
+            out.append("")
+        else:
+            out.append(f"### {gname}")
+            out.append("")
+            out += rows
+            out.append("")
+    return "\n".join(out)
+
+
+def protocol_md(name, pdata, meta, modules_for_proto):
+    lines = [f"# {name.upper()} protocol", ""]
+    if meta:
+        lines += [f'!!! abstract "Role in an engagement"', "", f"    {meta['phase_role']}", ""]
+        help_txt = clean_help(pdata)
+        if help_txt:
+            lines += [f"_{help_txt}_", ""]
+        if meta.get("first_touch"):
+            lines += ['<div class="grid cards" markdown>', ""]
+            for mod in meta["first_touch"]:
+                md = DATA["modules"].get(mod, {})
+                desc = clip(md.get("description", ""), 90) if md else ""
+                lines += [f"-   __[`{mod}`](../modules/{slug(mod)}.md)__", ""]
+                if desc:
+                    lines += [f"    {desc}", ""]
+            lines += ["</div>", ""]
+        if meta.get("notes"):
+            lines += [f'!!! tip "Notes"', "", f"    {meta['notes']}", ""]
+    else:
+        help_txt = clean_help(pdata)
+        if help_txt:
+            lines += [f"_{help_txt}_", ""]
+
+    # modules first — that's what people scan for
+    live = [n for n in modules_for_proto if not DATA["modules"][n]["removed"]]
+    if live:
+        lines += ["## Modules on this protocol", "",
+                  f"{len(live)} module(s). Click a column header to sort.", "",
+                  "| Module | Tier | Phase | Produces | Description |",
+                  "|---|---|---|---|---|"]
+        def _k(n):
+            c = CURATED.get(n, {})
+            return (PHASE_ORDER.index(c["ph"]) if c.get("ph") in PHASE_ORDER else 99, n.lower())
+        for n in sorted(live, key=_k):
+            m = DATA["modules"][n]
+            c = CURATED.get(n, {})
+            tier = tier_of(m, c)
+            ph = phase_badge(c["ph"]) if c.get("ph") else ""
+            prod = produces_badges(c.get("prod", [])) if c.get("prod") else ""
+            lines.append(f"| [`{n}`](../modules/{slug(n)}.md) | {tier_badge(tier)} | {ph} | {prod} | "
+                         f"{clip(m['description'], 80)} |")
+        lines.append("")
+
+    lines += ["## Command-line options", "",
+              "Common groups are shown inline; the rest are collapsed — expand as needed.", ""]
+    lines += [arg_table(pdata["groups"])]
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------- #
+# Methodology page
+# --------------------------------------------------------------------------- #
+def legend_block():
+    phases = " ".join(phase_badge(p) for p in PHASE_ORDER
+                      if p in ("discovery", "vulnerability-check", "enumeration",
+                               "credential-access", "privilege-escalation", "execution"))
+    return [
+        '??? abstract "Badge legend"', "",
+        "    **Access tier** — what you must already hold:", "",
+        f"    - {tier_badge('none')} no credential needed (pre-auth)",
+        f"    - {tier_badge('cred')} any valid account, non-admin",
+        f"    - {tier_badge('admin')} admin-level access (local admin / DC admin / SQL sysadmin / Backup Operator)", "",
+        f"    **Phase** — where it sits in the kill chain: {phases}", "",
+        "    **Produces** — red pills are high-value loot "
+        f"({produces_badges(['cleartext-creds','hashes','shell'])}) vs informational "
+        f"({produces_badges(['host-info','domain-info'])}).", "",
+    ]
 
 
 def methodology_md():
@@ -180,26 +433,44 @@ def methodology_md():
     lines = [
         "# Methodology / kill-chain view",
         "",
-        "Two layers. First, a [full engagement walkthrough](#full-engagement-walkthrough-start-to-finish) "
-        "that goes start-to-finish through a real AD test across four common starting scenarios. Second, "
-        "the complete module set reorganized as a quick-reference lookup: **what do I already have, and "
-        "what does that let me run next?** — split by situation, then by phase, with the reasoning for each "
-        "module spelled out instead of just its name.",
-        "",
-        walkthrough,
-        "",
-        "## Module quick reference, by situation",
-        "",
+        '!!! abstract "How to read this page"', "",
+        "    Two layers. First, a [full engagement walkthrough](#full-engagement-walkthrough-start-to-finish) "
+        "that runs start-to-finish through a real AD test across four common starting scenarios. Second, the "
+        "complete module set reorganised as a quick-reference lookup — **what do I already have, and what does "
+        "that let me run next?** — split by situation, then by phase, with the reasoning for each module "
+        "spelled out instead of just its name.", "",
     ]
+    lines += legend_block()
+
+    # scenario quick-jump cards
+    lines += ['## Pick your starting point', "",
+              '<div class="grid cards" markdown>', "",
+              "-   :material-lan-disconnect: __[No AD account](#scenario-1-network-access-no-ad-account)__", "",
+              "    On the network, no credential. Goal: turn access into one valid credential.", "",
+              "-   :material-account-key: __[One low-priv credential](#scenario-2-assumed-breach-one-low-privilege-credential)__", "",
+              "    Assumed breach. Goal: map the domain and find a path up.", "",
+              "-   :material-shield-account: __[Local admin on a host](#scenario-3-local-admin-on-at-least-one-host)__", "",
+              "    Dump credentials and spread laterally.", "",
+              "-   :material-crown: __[Domain Admin reached](#scenario-4-domain-admin-reached-dominance-and-write-up)__", "",
+              "    Prove impact and document the chain.", "",
+              "</div>", ""]
+
+    lines += [walkthrough, ""]
+
+    lines += ["## Module quick reference, by situation", "",
+              "Start from what you already hold and read down.", ""]
     for tier in TIER_ORDER:
         if buckets.get(tier):
-            lines.append(f"- [{TIER_LABEL[tier]}](#{slug(TIER_LABEL[tier])})")
+            lines.append(f"- {TIER_ICON[tier]} [{TIER_LABEL[tier]}](#{slug(TIER_LABEL[tier])})")
     lines.append("")
+
     for tier in TIER_ORDER:
         phases = buckets.get(tier, {})
         if not phases:
             continue
         lines.append(f"## {TIER_LABEL[tier]}")
+        lines.append("")
+        lines.append(f'<p class="nxc-badges">{tier_badge(tier)}</p>')
         lines.append("")
         lines.append(TIER_BLURB[tier])
         lines.append("")
@@ -207,55 +478,164 @@ def methodology_md():
             mods = sorted(phases.get(ph, []), key=mod_sort_key)
             if not mods:
                 continue
-            lines.append(f"### {PHASE_LABEL.get(ph, ph.title())}")
+            lines.append(f"### {PHASE_ICON.get(ph,'')} {PHASE_LABEL.get(ph, ph.title())}")
             lines.append("")
             for n in mods:
                 m = DATA["modules"][n]
                 c = CURATED[n]
                 extras = [EXTRA_REQ_LABEL[r] for r in c.get("req", []) if r in EXTRA_REQ_LABEL]
                 extra_str = f" — needs **{', '.join(extras)}** on top of this" if extras else ""
-                protos = ", ".join(f"`{p}`" for p in m["protocols"])
-                produces = ", ".join(c.get("prod", [])) or "-"
-                lines.append(f"**[`{n}`](../modules/{slug(n)}.md)** ({protos}){extra_str}")
+                protos = proto_badges(m["protocols"])
+                prod = produces_badges(c.get("prod", []))
+                lines.append(f"**[`{n}`](../modules/{slug(n)}.md)** {protos}{extra_str}")
                 lines.append("")
-                lines.append(f"> {c.get('note', m['description'])} *(produces: {produces})*")
+                lines.append(f"> {c.get('note', m['description'])}")
+                lines.append("")
+                lines.append(f"<p class=\"nxc-badges\">produces: {prod}</p>")
                 lines.append("")
         lines.append("")
     return "\n".join(lines)
 
 
+# --------------------------------------------------------------------------- #
+# Index pages
+# --------------------------------------------------------------------------- #
 def index_md():
     n_mods = sum(1 for m in DATA["modules"].values() if not m["removed"])
     n_removed = sum(1 for m in DATA["modules"].values() if m["removed"])
-    return f"""# NetExec reference
+    return f"""# NetExec Reference
 
-Comprehensive, generated-from-source documentation of [NetExec](https://github.com/Pennyw0rth/NetExec) (nxc),
-built against **v1.5.1** ("Yippie-Ki-Yay", commit `3999b0ab`).
+Operator-first, generated-from-source documentation of
+[NetExec](https://github.com/Pennyw0rth/NetExec) (nxc), built against **v1.5.1**
+("Yippie-Ki-Yay", commit `3999b0ab`).
 
-- **{len(DATA['protocols'])}** protocols documented with every command-line flag.
-- **{n_mods}** active modules documented (plus {n_removed} tracked as removed/historical), each tagged with
-  phase, prerequisites, and output, including modules not listed on the official wiki (e.g. `slinky`).
-- A [methodology view](methodology/index.md) groups every module by kill-chain phase instead of by protocol,
-  so you can go from "what do I have" to "what can I run" directly.
+<div class="grid cards" markdown>
 
-## How this is built
+-   :material-sitemap: __Methodology / kill-chain__
 
-All mechanical facts (flags, options, hooks, docstrings) are introspected directly from the NetExec source
-with `tools/introspect.py` — nothing here is hand-transcribed from `--help` output. Phase/requires/produces/opsec
-fields are curated by hand in `data/curated/` on top of that. See the repo README for how to regenerate against
-a newer nxc release.
+    ---
 
-## Start here
+    The fastest way in. Four engagement scenarios start-to-finish, then every module
+    grouped by *what you already hold* → *what you can run next*.
 
-- [Protocol reference](protocols/index.md) — classic per-protocol docs (flags + modules)
-- [Methodology / kill-chain view](methodology/index.md) — modules grouped by attack phase
+    [:octicons-arrow-right-24: Open the kill-chain view](methodology/index.md)
+
+-   :material-console-network: __Protocols__
+
+    ---
+
+    Per-protocol reference: every command-line flag, plus the modules that ride each
+    protocol with their phase and loot at a glance.
+
+    [:octicons-arrow-right-24: Browse {len(DATA['protocols'])} protocols](protocols/index.md)
+
+-   :material-view-grid-plus: __All modules__
+
+    ---
+
+    {n_mods} active modules ({n_removed} more tracked as removed), each tagged with
+    access tier, phase, prerequisites and output. Grouped by phase, sortable.
+
+    [:octicons-arrow-right-24: Module index](modules/index.md)
+
+-   :material-source-branch: __How it's built__
+
+    ---
+
+    Flags and docstrings are introspected from source; phase/requires/produces/opsec
+    are curated on top. Nothing is transcribed from `--help`.
+
+    [:octicons-arrow-right-24: Regenerate against a newer nxc](https://github.com/imhasin/NetExec-Guide#regenerating-against-a-newer-netexec-release)
+
+</div>
+
+## First three commands on any engagement
+
+```bash
+nxc smb <range> --generate-hosts-file hosts.txt    # sweep: who's domain-joined, who's standalone
+nxc smb <dc> -u '' -p '' --pass-pol                 # lockout policy before you spray anything
+nxc ldap <dc> -u '' -p ''                           # confirm the domain name, try an anon bind
+```
+
+!!! tip "Start from what you hold"
+    If you already have a credential, skip straight to the
+    [module quick reference by situation](methodology/index.md#module-quick-reference-by-situation) —
+    it's organised around exactly that question.
 """
 
 
+def proto_index_md(mods_by_proto):
+    lines = ["# Protocol reference", "",
+             "Each protocol page lists its command-line flags and the modules that run on it. "
+             "Click a column header to sort.", "",
+             "| Protocol | Modules | Role in an engagement |", "|---|---|---|"]
+    for p in sorted(DATA["protocols"]):
+        meta = PROTO_META.get(p, {})
+        live = sum(1 for n in mods_by_proto.get(p, []) if not DATA["modules"][n]["removed"])
+        lines.append(f"| [`{p}`]({p}.md) | {live} | {clip(meta.get('phase_role',''), 90)} |")
+    return "\n".join(lines) + "\n"
+
+
+def modules_index_md():
+    live = [n for n in DATA["modules"] if n != "example module" and not DATA["modules"][n]["removed"]]
+    removed = [n for n in DATA["modules"] if n != "example module" and DATA["modules"][n]["removed"]]
+
+    lines = ["# All modules", "",
+             f"{len(live)} active modules, grouped by kill-chain phase. "
+             "Jump to the [full sortable table](#full-index) to look one up by name.", ""]
+    lines += legend_block()
+
+    # by phase
+    by_phase = defaultdict(list)
+    for n in live:
+        c = CURATED.get(n, {})
+        by_phase[c.get("ph", "enumeration")].append(n)
+
+    lines += ["## By phase", ""]
+    for ph in PHASE_ORDER:
+        mods = sorted(by_phase.get(ph, []), key=mod_sort_key)
+        if not mods:
+            continue
+        lines += [f"### {PHASE_ICON.get(ph,'')} {PHASE_LABEL.get(ph, ph.title())}", "",
+                  "| Module | Tier | Protocols | Produces | Description |", "|---|---|---|---|---|"]
+        for n in mods:
+            m = DATA["modules"][n]
+            c = CURATED.get(n, {})
+            tier = tier_of(m, c)
+            lines.append(f"| [`{n}`]({slug(n)}.md) | {tier_badge(tier)} | "
+                         f"{', '.join('`'+p+'`' for p in m['protocols'])} | "
+                         f"{produces_badges(c.get('prod', []))} | {clip(m['description'], 70)} |")
+        lines.append("")
+
+    # full sortable table
+    lines += ["## Full index", "",
+              "Every module A–Z (click a header to sort).", "",
+              "| Module | Tier | Phase | Protocols | Category |", "|---|---|---|---|---|"]
+    for n in sorted(live, key=mod_sort_key):
+        m = DATA["modules"][n]
+        c = CURATED.get(n, {})
+        tier = tier_of(m, c)
+        ph = PHASE_SHORT.get(c.get("ph"), "") if c.get("ph") else ""
+        lines.append(f"| [`{n}`]({slug(n)}.md) | {tier_badge(tier)} | {ph} | "
+                     f"{', '.join(m['protocols'])} | {m['category'].replace('_',' ').title()} |")
+    lines.append("")
+
+    if removed:
+        lines += ['## Removed / historical', "",
+                  "Tracked for reference; not in the current NetExec build.", "",
+                  "| Module | Protocols | Category |", "|---|---|---|"]
+        for n in sorted(removed, key=mod_sort_key):
+            m = DATA["modules"][n]
+            lines.append(f"| [`{n}`]({slug(n)}.md) | {', '.join(m['protocols'])} | "
+                         f"{m['category'].replace('_',' ').title()} |")
+        lines.append("")
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------- #
 def main():
     write(DOCS / "index.md", index_md())
 
-    proto_index = ["# Protocol reference", "", "| Protocol | Modules | Role |", "|---|---|---|"]
     mods_by_proto = defaultdict(list)
     for n, m in DATA["modules"].items():
         for p in m["protocols"]:
@@ -263,34 +643,28 @@ def main():
     for p in sorted(DATA["protocols"]):
         meta = PROTO_META.get(p, {})
         write(DOCS / f"protocols/{p}.md", protocol_md(p, DATA["protocols"][p], meta, mods_by_proto.get(p, [])))
-        proto_index.append(f"| [`{p}`]({p}.md) | {len(mods_by_proto.get(p, []))} | {meta.get('phase_role','')[:70]} |")
-    write(DOCS / "protocols/index.md", "\n".join(proto_index) + "\n")
+    write(DOCS / "protocols/index.md", proto_index_md(mods_by_proto))
 
     for n, m in DATA["modules"].items():
         if n == "example module":
             continue
         write(DOCS / f"modules/{slug(n)}.md", module_md(n, m, CURATED.get(n)))
-    mod_index = ["# All modules", "", "| Module | Tier | Protocols | Category |", "|---|---|---|---|"]
-    for n in sorted(DATA["modules"], key=mod_sort_key):
-        if n == "example module":
-            continue
-        m = DATA["modules"][n]
-        tag = " (removed)" if m["removed"] else ""
-        mod_index.append(f"| [`{n}`]({slug(n)}.md){tag} | {admin_badge(m)} | {', '.join(m['protocols'])} | {m['category'].title()} |")
-    write(DOCS / "modules/index.md", "\n".join(mod_index) + "\n")
+    write(DOCS / "modules/index.md", modules_index_md())
 
     write(DOCS / "methodology/index.md", methodology_md())
 
-    # nav snippet
+    # nav snippet (kept in sync with mkdocs.yml by hand)
     nav_lines = ["nav:", "  - Home: index.md",
-                 "  - Protocol reference:",
+                 "  - Methodology:",
+                 "    - Kill-chain view: methodology/index.md",
+                 "  - Protocols:",
                  "    - Overview: protocols/index.md"]
     for p in sorted(DATA["protocols"]):
         nav_lines.append(f"    - {p.upper()}: protocols/{p}.md")
-    nav_lines += ["  - Methodology: methodology/index.md",
-                  "  - All modules: modules/index.md"]
+    nav_lines += ["  - Modules:", "    - All modules: modules/index.md"]
     (ROOT / "nav_snippet.yml").write_text("\n".join(nav_lines) + "\n")
-    print(f"Wrote {len(DATA['protocols'])} protocol pages, {len(DATA['modules'])-1} module pages.")
+    print(f"Wrote {len(DATA['protocols'])} protocol pages, "
+          f"{sum(1 for n in DATA['modules'] if n != 'example module')} module pages.")
 
 
 if __name__ == "__main__":

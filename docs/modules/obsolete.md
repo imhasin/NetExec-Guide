@@ -1,31 +1,41 @@
-# obsolete
+# `obsolete`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Extract all obsolete operating systems from LDAP
 
-Extract all obsolete operating systems from LDAP
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads.
+    Lists computer objects running obsolete operating systems.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Lists computer objects running obsolete operating systems.
+    LDAP reads.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No module-specific options required.
-```
+    ```text
+    No module-specific options required.
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M obsolete
+nxc ldap <target> -u <user> -p <pass> -M obsolete
 ```
 
-Source: `nxc/modules/obsolete.py` (86 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/obsolete.py` (86 lines)</small>

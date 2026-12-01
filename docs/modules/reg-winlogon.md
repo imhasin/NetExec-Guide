@@ -1,25 +1,35 @@
-# reg-winlogon
+# `reg-winlogon`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Collect autologon credential stored in the registry
 
-Collect autologon credential stored in the registry
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** cleartext-creds
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">cleartext creds</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Remote registry read of the Winlogon key.
+    Reads DefaultUserName/DefaultPassword autologon credentials from the registry.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Reads DefaultUserName/DefaultPassword autologon credentials from the registry.
+    Remote registry read of the Winlogon key.
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M reg-winlogon
+nxc smb <target> -u <user> -p <pass> -M reg-winlogon
 ```
 
-Source: `nxc/modules/reg-winlogon.py` (47 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/reg-winlogon.py` (47 lines)</small>

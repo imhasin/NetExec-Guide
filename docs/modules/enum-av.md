@@ -1,25 +1,35 @@
-# enum_av
+# `enum_av`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> Gathers information on all endpoint protection solutions installed on the the remote host(s) via LsarLookupNames (no privilege needed)
 
-Gathers information on all endpoint protection solutions installed on the the remote host(s) via LsarLookupNames (no privilege needed)
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-RPC LsarLookupNames call, no admin needed, low footprint.
+    Identifies installed AV/EDR products — run this before choosing a credential-dumping module to pick an opsec-safe path.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Identifies installed AV/EDR products — run this before choosing a credential-dumping module to pick an opsec-safe path.
+    RPC LsarLookupNames call, no admin needed, low footprint.
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M enum_av
+nxc smb <target> -u <user> -p <pass> -M enum_av
 ```
 
-Source: `nxc/modules/enum_av.py` (467 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/enum_av.py` (467 lines)</small>

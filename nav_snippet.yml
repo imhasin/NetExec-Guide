@@ -1,6 +1,8 @@
 nav:
   - Home: index.md
-  - Protocol reference:
+  - Methodology:
+    - Kill-chain view: methodology/index.md
+  - Protocols:
     - Overview: protocols/index.md
     - FTP: protocols/ftp.md
     - LDAP: protocols/ldap.md
@@ -12,5 +14,5 @@ nav:
     - VNC: protocols/vnc.md
     - WINRM: protocols/winrm.md
     - WMI: protocols/wmi.md
-  - Methodology: methodology/index.md
-  - All modules: modules/index.md
+  - Modules:
+    - All modules: modules/index.md

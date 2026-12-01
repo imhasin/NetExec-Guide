@@ -1,31 +1,51 @@
-# spooler
+# `spooler`
 
-`Low-priv` · protocols: `smb`, `wmi` · category: Enumeration
+> Detect if print spooler is enabled or not
 
-Detect if print spooler is enabled or not
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb`, `wmi` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-RPC probe to the spooler service.
+    Flags whether the Print Spooler is running, a prerequisite for several coercion attacks (PrinterBug).
 
-## Notes
+!!! note "Opsec / footprint"
 
-Flags whether the Print Spooler is running, a prerequisite for several coercion attacks (PrinterBug).
+    RPC probe to the spooler service.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-PORT    Port to check (defaults to 135)
-```
+    | Option | Description |
+    |---|---|
+    | `PORT` | Port to check (defaults to 135) |
 
-## Example
+## Usage
 
-```bash
-nxc smb <target> -u user -p pass -M spooler
-```
+=== "smb"
 
-Source: `nxc/modules/spooler.py` (109 lines)
+    ```bash
+    nxc smb <target> -u <user> -p <pass> -M spooler -o PORT=<value>
+    ```
+
+=== "wmi"
+
+    ```bash
+    nxc wmi <target> -u <user> -p <pass> -M spooler -o PORT=<value>
+    ```
+
+Options: `PORT` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [`wmi` protocol](../protocols/wmi.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/spooler.py` (109 lines)</small>

@@ -1,36 +1,46 @@
-# enable_cmdshell
+# `enable_cmdshell`
 
-`Low-priv` · protocols: `mssql` · category: Privilege Escalation
+> Enable or disable xp_cmdshell in MSSQL Server
 
-Enable or disable xp_cmdshell in MSSQL Server
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-privilege-escalation">Privesc</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">mssql</span></p>
 
-- **Phase:** `privilege-escalation`
-- **Requires:** sql-sysadmin
-- **Produces:** config-change
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-arrow-up-bold-box: Privilege escalation / abuse |
+| **Protocols** | `mssql` |
+| **Requires** | `sql-sysadmin` |
+| **Produces** | <span class="nxc-badge nb-prod">config change</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Reconfigures the SQL Server (sp_configure); logged in SQL error log and often alerted.
+    Enables or disables xp_cmdshell so that -x works.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Enables or disables xp_cmdshell so that -x works.
+    Reconfigures the SQL Server (sp_configure); logged in SQL error log and often alerted.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-ACTION      enable or disable xp_cmdshell
+    ```text
+    ACTION      enable or disable xp_cmdshell
 
 Examples
 --------
 netexec mssql $TARGET -u $username -p $password -M enable_cmdshell -o ACTION=enable
 netexec mssql $TARGET -u $username -p $password -M enable_cmdshell -o ACTION=disable
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc mssql <target> -u user -p pass -M enable_cmdshell
+nxc mssql <target> -u <user> -p <pass> -M enable_cmdshell
 ```
 
-Source: `nxc/modules/enable_cmdshell.py` (80 lines)
+## See also
+
+[`mssql` protocol](../protocols/mssql.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/enable_cmdshell.py` (80 lines)</small>

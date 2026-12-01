@@ -1,31 +1,43 @@
-# wdigest
+# `wdigest`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Creates/Deletes the 'UseLogonCredential' registry key enabling WDigest cred dumping on Windows >= 8.1
 
-Creates/Deletes the 'UseLogonCredential' registry key enabling WDigest cred dumping on Windows >= 8.1
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-privilege-escalation">Privesc</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `privilege-escalation`
-- **Requires:** admin-cred
-- **Produces:** config-change
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-arrow-up-bold-box: Privilege escalation / abuse |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">config change</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Writes the UseLogonCredential registry value; next interactive logon then caches a cleartext password for lsass dumping to pick up.
+    Flip WDigest on to make future logons leave a crackable cleartext password in lsass.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Flip WDigest on to make future logons leave a crackable cleartext password in lsass.
+    Writes the UseLogonCredential registry value; next interactive logon then caches a cleartext password for lsass dumping to pick up.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-ACTION  Create/Delete the registry key (choices: enable, disable, check)
-```
+    | Option | Description |
+    |---|---|
+    | `ACTION` | Create/Delete the registry key (choices: enable, disable, check) |
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M wdigest
+nxc smb <target> -u <user> -p <pass> -M wdigest -o ACTION=<value>
 ```
 
-Source: `nxc/modules/wdigest.py` (131 lines)
+Options: `ACTION` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/wdigest.py` (131 lines)</small>

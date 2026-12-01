@@ -1,25 +1,29 @@
-# daclread
+# `daclread`
 
-`Low-priv` · protocols: `ldap` · category: Enumeration
+> Read and backup the Discretionary Access Control List of objects. Be careful, this module cannot read the DACLS recursively, see more explanation in the options.
 
-Read and backup the Discretionary Access Control List of objects. Be careful, this module cannot read the DACLS recursively, see more explanation in the options.
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">ldap</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** domain-info, files
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `ldap` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">domain info</span> <span class="nxc-badge nb-prod">files</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-LDAP reads of nTSecurityDescriptor.
+    Reads and can back up the DACL of an AD object. Useful for spotting ACL-based paths (GenericAll, WriteDacl, etc.) on a specific target or principal.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Reads and can back up the DACL of an AD object. Useful for spotting ACL-based paths (GenericAll, WriteDacl, etc.) on a specific target or principal.
+    LDAP reads of nTSecurityDescriptor.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-Be careful, this module cannot read the DACLS recursively.
+    ```text
+    Be careful, this module cannot read the DACLS recursively.
 For example, if an object has particular rights because it belongs to a group, the module will not be able to see it directly, you have to check the group rights manually.
 
 TARGET          The objects that we want to read or backup the DACLs, specified by its SamAccountName
@@ -31,12 +35,18 @@ RIGHTS          An interesting right to filter on ('FullControl', 'ResetPassword
 RIGHTS_GUID     A right GUID that specify a particular rights to filter on
 
 Based on the work of @_nwodtuhs and @BlWasp_.
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc ldap <target> -u user -p pass -M daclread
+nxc ldap <target> -u <user> -p <pass> -M daclread
 ```
 
-Source: `nxc/modules/daclread.py` (520 lines)
+## See also
+
+[`ldap` protocol](../protocols/ldap.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/daclread.py` (520 lines)</small>

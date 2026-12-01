@@ -1,25 +1,29 @@
-# enum_cve
+# `enum_cve`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> Enumerate common (useful) CVEs by querying the registry for the OS version and UBR.
 
-Enumerate common (useful) CVEs by querying the registry for the OS version and UBR.
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Remote registry reads only.
+    Flags common exploitable CVEs from OS version/UBR; good first-touch triage module.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Flags common exploitable CVEs from OS version/UBR; good first-touch triage module.
+    Remote registry reads only.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-Be aware that these checks solely rely on the OS version and UBR reported in the registry,
+    ```text
+    Be aware that these checks solely rely on the OS version and UBR reported in the registry,
 and do not check for the actual presence of the vulnerable components or mitigations.
 Test the attack yourself to verify the host is actually vulnerable.
 
@@ -37,12 +41,18 @@ Currently supported CVEs:
 
 CVE             Filter for a specific CVE/KB identifier from the list above (default: All)
 EXPLOITATION    Also provide sources for exploitation details (default: False)
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M enum_cve
+nxc smb <target> -u <user> -p <pass> -M enum_cve
 ```
 
-Source: `nxc/modules/enum_cve.py` (283 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/enum_cve.py` (283 lines)</small>

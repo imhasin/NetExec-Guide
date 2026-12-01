@@ -1,31 +1,41 @@
-# mssql_cbt
+# `mssql_cbt`
 
-`Low-priv` · protocols: `mssql` · category: Enumeration
+> Checks whether Channel Binding is enabled on the MSSQL database
 
-Checks whether Channel Binding is enabled on the MSSQL database
+<p class="nxc-badges"><span class="nxc-badge nb-none">No cred</span> <span class="nxc-badge nb-ph-vulnerability-check">Vuln check</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">mssql</span></p>
 
-- **Phase:** `vulnerability-check`
-- **Requires:** none
-- **Produces:** vuln-status
+| | |
+|---|---|
+| **Access tier** | You have no credential yet |
+| **Phase** | :material-bug-check: Vulnerability checks |
+| **Protocols** | `mssql` |
+| **Requires** | `none` |
+| **Produces** | <span class="nxc-badge nb-prod">vuln status</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Connection attempts only.
+    Checks whether Channel Binding (EPA) is enabled, relevant for NTLM relay to MSSQL.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Checks whether Channel Binding (EPA) is enabled, relevant for NTLM relay to MSSQL.
+    Connection attempts only.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc mssql <target> -u user -p pass -M mssql_cbt
+nxc mssql <target> -u <user> -p <pass> -M mssql_cbt
 ```
 
-Source: `nxc/modules/mssql_cbt.py` (58 lines)
+## See also
+
+[`mssql` protocol](../protocols/mssql.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/mssql_cbt.py` (58 lines)</small>

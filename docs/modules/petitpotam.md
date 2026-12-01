@@ -1,22 +1,43 @@
-# petitpotam
+# `petitpotam`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> [REMOVED] Module to check if the DC is vulnerable to PetitPotam, credit to @topotam
 
-> **Removed from current NetExec** — kept here for historical reference only.
+!!! warning "Removed from current NetExec"
 
-[REMOVED] Module to check if the DC is vulnerable to PetitPotam, credit to @topotam
+    Kept here for historical reference only — not shipped in the documented build.
 
-## Module options
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-```text
-LISTENER            IP of your listener
-PIPE                Default PIPE (default: lsarpc)
-```
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Protocols** | `smb` |
+| **Requires** | `none` |
+| **Produces** | <span class="nxc-badge nb-prod">—</span> |
 
-## Example
+!!! note "Opsec / footprint"
+
+    _not documented_
+
+??? note "Module options (`-o KEY=value`)"
+
+    | Option | Description |
+    |---|---|
+    | `LISTENER` | IP of your listener |
+    | `PIPE` | Default PIPE (default: lsarpc) |
+
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M petitpotam
+nxc smb <target> -u <user> -p <pass> -M petitpotam -o LISTENER=<value>
 ```
 
-Source: `nxc/modules/petitpotam.py` (23 lines)
+Options: `LISTENER`, `PIPE` — pass with `-o KEY=value`.
+
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/petitpotam.py` (23 lines)</small>

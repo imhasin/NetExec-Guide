@@ -1,33 +1,47 @@
-# link_xpcmd
+# `link_xpcmd`
 
-`Low-priv` · protocols: `mssql` · category: Privilege Escalation
+> Run xp_cmdshell commands on a linked SQL server
 
-Run xp_cmdshell commands on a linked SQL server
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-execution">Execution</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">mssql</span></p>
 
-- **Phase:** `execution`
-- **Requires:** sql-login, linked-server
-- **Produces:** shell
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-flash: Execution / shells |
+| **Protocols** | `mssql` |
+| **Requires** | `sql-login`, `linked-server` |
+| **Produces** | <span class="nxc-badge nb-prod-hot">shell</span> |
 
-## Opsec
+!!! warning "Extra prerequisite"
 
-Runs xp_cmdshell on the linked server.
+    On top of the access tier above, this needs **a SQL login, a linked SQL server**.
 
-## Notes
+!!! tip "When to use it"
 
-Run OS commands on a linked SQL server.
+    Run OS commands on a linked SQL server.
 
-## Module options
+!!! note "Opsec / footprint"
 
-```text
-Defines the options for running xp_cmdshell commands on a linked server.
+    Runs xp_cmdshell on the linked server.
+
+??? note "Module options (`-o KEY=value`)"
+
+    ```text
+    Defines the options for running xp_cmdshell commands on a linked server.
 LINKED_SERVER    The name of the linked SQL server to target.
 CMD              The command to run via xp_cmdshell.
-```
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc mssql <target> -u user -p pass -M link_xpcmd
+nxc mssql <target> -u <user> -p <pass> -M link_xpcmd
 ```
 
-Source: `nxc/modules/link_xpcmd.py` (53 lines)
+## See also
+
+[`mssql` protocol](../protocols/mssql.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/link_xpcmd.py` (53 lines)</small>

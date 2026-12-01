@@ -1,31 +1,41 @@
-# enum_ca
+# `enum_ca`
 
-`Low-priv` · protocols: `smb` · category: Enumeration
+> Anonymously uses RPC endpoints to hunt for ADCS CAs
 
-Anonymously uses RPC endpoints to hunt for ADCS CAs
+<p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-enumeration">Enumeration</span> <span class="nxc-badge nb-cat">Enumeration</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `enumeration`
-- **Requires:** valid-cred
-- **Produces:** host-info
+| | |
+|---|---|
+| **Access tier** | You have a valid credential (domain or local, non-admin) |
+| **Phase** | :material-format-list-bulleted: Enumeration (have a valid credential) |
+| **Protocols** | `smb` |
+| **Requires** | `valid-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">host info</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Anonymous RPC endpoint probing.
+    Finds ADCS Certificate Authorities over SMB/RPC rather than LDAP; complements adcs.
 
-## Notes
+!!! success "Opsec — quiet"
 
-Finds ADCS Certificate Authorities over SMB/RPC rather than LDAP; complements adcs.
+    Anonymous RPC endpoint probing.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M enum_ca
+nxc smb <target> -u <user> -p <pass> -M enum_ca
 ```
 
-Source: `nxc/modules/enum_ca.py` (125 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/enum_ca.py` (125 lines)</small>

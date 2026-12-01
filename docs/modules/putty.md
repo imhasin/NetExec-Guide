@@ -1,31 +1,41 @@
-# putty
+# `putty`
 
-`Admin-tier` · protocols: `smb` · category: Credential Dumping
+> Query the registry for users who saved ssh private keys in PuTTY. Download the private keys if found.
 
-Query the registry for users who saved ssh private keys in PuTTY. Download the private keys if found.
+<p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
-- **Phase:** `credential-access`
-- **Requires:** admin-cred
-- **Produces:** files
+| | |
+|---|---|
+| **Access tier** | You have admin-level access |
+| **Phase** | :material-key-variant: Credential access / looting |
+| **Protocols** | `smb` |
+| **Requires** | `admin-cred` |
+| **Produces** | <span class="nxc-badge nb-prod">files</span> |
 
-## Opsec
+!!! tip "When to use it"
 
-Reads registry for saved sessions, downloads private key files if present.
+    Finds PuTTY-saved SSH private keys.
 
-## Notes
+!!! note "Opsec / footprint"
 
-Finds PuTTY-saved SSH private keys.
+    Reads registry for saved sessions, downloads private key files if present.
 
-## Module options
+??? note "Module options (`-o KEY=value`)"
 
-```text
-No options available
-```
+    ```text
+    No options available
+    ```
 
-## Example
+## Usage
 
 ```bash
-nxc smb <target> -u user -p pass -M putty
+nxc smb <target> -u <user> -p <pass> -M putty
 ```
 
-Source: `nxc/modules/putty.py` (230 lines)
+## See also
+
+[`smb` protocol](../protocols/smb.md) · [Methodology / kill-chain](../methodology/index.md)
+
+---
+
+<small>Source: `nxc/modules/putty.py` (230 lines)</small>
