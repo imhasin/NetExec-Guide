@@ -1,13 +1,37 @@
 # NetExec Reference
 
-Comprehensive documentation for [NetExec](https://github.com/Pennyw0rth/NetExec) (nxc), built from the source
-rather than transcribed from `--help`, with a methodology/kill-chain view layered on top.
-
-Built against **v1.5.1** ("Yippie-Ki-Yay", commit `3999b0ab`): 10 protocols, 126 active modules (137 total
-tracked including historical/removed ones), each tagged with phase, prerequisites and output — including modules
-not listed in the official wiki at the time of writing (e.g. `slinky`).
+A source-generated, operator-first reference for [NetExec](https://github.com/Pennyw0rth/NetExec) (nxc):
+every protocol and every module introspected straight from NetExec's own code — flags, options, hooks and
+docstrings — then hand-annotated with the one thing the code can't tell you: *when* to reach for each module in
+a real engagement. Each module carries a phase, its prerequisites, what it produces, and its detection
+footprint, and the whole thing is navigable both as a flat module index and as a kill-chain walkthrough. Built
+against **v1.5.1** ("Yippie-Ki-Yay", commit `3999b0ab`): 10 protocols, 126 active modules (137 total tracked
+including historical/removed ones), including modules not listed in the official wiki at the time of writing
+(e.g. `slinky`).
 
 Live site: **https://imhasin.github.io/NetExec-Guide/**
+
+> **Not a CLI tool.** The other repos in this set are standalone tools with a benchmarkable output; this one is
+> a documentation site *about* NetExec, so it's structured around reference completeness and engagement flow
+> rather than a feature/flag manual of its own. There's nothing to benchmark — the comparison below is against
+> other ways of looking NetExec's surface up.
+
+## Why this exists (vs the other NetExec references)
+
+- **vs `nxc --help` / `-L` / `--options`:** the built-in help is per-invocation and terse — you see a module's
+  flags only once you know it exists. This is the whole surface at once: every module on a page with its phase,
+  prerequisites, output and opsec, searchable, cross-linked, and grouped by what you're trying to *do*.
+- **vs the official wiki:** the wiki is curated prose and lags the code — modules ship or change faster than
+  it's updated (`slinky` wasn't listed when this was built). Here the mechanical facts are regenerated from the
+  installed package (`tools/introspect.py`), and `sync-check.yml` diffs the latest NetExec weekly and opens an
+  issue when something new or undocumented appears, so drift is caught instead of accumulating.
+- **vs reading the source:** the source is authoritative but not a map. This keeps the source-derived facts
+  exact while adding the engagement context — the kill-chain/methodology view and per-module "why/when/pairs
+  with" notes — that you'd otherwise rebuild in your head every time.
+
+The trade-off is honest: this is a snapshot pinned to a NetExec version, not the live tool. It's a faster way to
+*plan and look things up*; always confirm a flag against your installed `nxc` before you run it, and
+regenerate (below) when you upgrade NetExec.
 
 Free to use, copy, modify and redistribute by anyone — see [License](#license).
 
