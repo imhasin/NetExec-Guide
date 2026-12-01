@@ -131,7 +131,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
 | `-p`, `--password` | password(s) or file(s) containing passwords |  |
 | `-id` | database credential ID(s) to use for authentication |  |
 | `--ignore-pw-decoding` | Ignore non UTF-8 characters when decoding the password file |  |
-| `--no-bruteforce` | No spray when using file for username and password (user1 => password1, user2 => password2) |  |
+| `--no-bruteforce` | No spray when using file for username and password (user1 =&gt; password1, user2 =&gt; password2) |  |
 | `--continue-on-success` | continues authentication attempts even after successes |  |
 | `--gfail-limit` | max number of global failed login attempts |  |
 | `--ufail-limit` | max number of failed login attempts per username |  |
@@ -154,7 +154,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
 | `--exec-method` | method to execute the command. Ignored if in MSSQL mode | choices: atexec, mmcexec, smbexec, wmiexec; default: `wmiexec` |
 | `--dcom-timeout` | DCOM connection timeout | default: `5` |
 | `--get-output-tries` | Number of times atexec/smbexec/mmcexec tries to get results | default: `10` |
-| `--codec` | Set encoding used (codec) from the target's output. If errors are detected, run chcp.com at the target & map the result with https://docs.python.org/3/library/codecs.html#standard-encodings and then execute again with --codec and the corresponding codec | default: `utf-8` |
+| `--codec` | Set encoding used (codec) from the target's output. If errors are detected, run chcp.com at the target &amp; map the result with https://docs.python.org/3/library/codecs.html#standard-encodings and then execute again with --codec and the corresponding codec | default: `utf-8` |
 | `--no-output` | do not retrieve command output |  |
 | `-x` | execute the specified CMD command |  |
 | `-X` | execute the specified PowerShell command |  |
@@ -185,7 +185,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     | Flag | Help | Default / choices |
     |---|---|---|
     | `-6` | Enable force IPv6 |  |
-    | `--dns-server` | Specify DNS server (default: Use hosts file & System DNS) |  |
+    | `--dns-server` | Specify DNS server (default: Use hosts file &amp; System DNS) |  |
     | `--dns-tcp` | Use TCP instead of UDP for DNS queries |  |
     | `--dns-timeout` | DNS query timeout in seconds | default: `3` |
 
@@ -293,7 +293,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     | `-h`, `--help` | show this help message and exit |  |
     | `-H`, `--hash` | NTLM hash(es) or file(s) containing NTLM hashes |  |
     | `--delegate` | Impersonate user with S4U2Self + S4U2Proxy |  |
-    | `--spn` | SPN to use for the Service Ticket. With --delegate it's the SPN used for S4U2Proxy (defaults to cifs/<target>). |  |
+    | `--spn` | SPN to use for the Service Ticket. With --delegate it's the SPN used for S4U2Proxy (defaults to cifs/&lt;target&gt;). |  |
     | `--generate-st` | Store a Service Ticket in the specified file. Use with --delegate to save the S4U ST, or without --delegate (together with --spn) to request a regular ST for the given SPN |  |
     | `--self` | Only do S4U2Self, no S4U2Proxy (use with delegate) |  |
     | `--u2u` | Use User-to-User (U2U) authentication with S4U2Self |  |

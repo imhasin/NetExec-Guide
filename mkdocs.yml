@@ -56,7 +56,6 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.keys
   - pymdownx.mark
-  - pymdownx.snippets
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
@@ -71,7 +70,7 @@ plugins:
 extra_css:
   - stylesheets/extra.css
 extra_javascript:
-  - https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.2.1/tablesort.min.js
+  - javascripts/vendor/tablesort-5.2.1.min.js  # vendored from npm tablesort@5.2.1 (integrity-checked) instead of a CDN script without SRI
   - javascripts/tablesort.js
 
 nav:

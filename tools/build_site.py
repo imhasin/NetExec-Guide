@@ -6,6 +6,7 @@ curated data in data/curated/ and re-run:
 
     python tools/build_site.py
 """
+import html
 import json
 import re
 import yaml
@@ -19,6 +20,26 @@ for f in (ROOT / "data/curated").glob("modules_*.yml"):
     CURATED.update(yaml.safe_load(f.read_text()))
 PROTO_META = yaml.safe_load((ROOT / "data/curated/protocols.yml").read_text())
 DOCS = ROOT / "docs"
+
+
+def _md_safe(s):
+    """Upstream NetExec text is rendered as Markdown, which passes raw HTML through:
+    escape < > & so a description can never inject markup/script into the site."""
+    return html.escape(s, quote=False) if isinstance(s, str) else s
+
+
+def _neutralise_upstream(data):
+    for m in data.get("modules", {}).values():
+        m["description"] = _md_safe(m.get("description") or "")
+    for pdata in data.get("protocols", {}).values():
+        pdata["help"] = _md_safe(pdata.get("help") or "")
+        for acts in (pdata.get("groups") or {}).values():
+            for a in acts:
+                a["help"] = _md_safe(a.get("help") or "")
+    return data
+
+
+_neutralise_upstream(DATA)
 
 # --------------------------------------------------------------------------- #
 # Vocabulary
@@ -156,7 +177,7 @@ def clean_help(pdata):
 
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content.rstrip() + "\n")
+    path.write_text(content.rstrip() + "\n", encoding="utf-8")
 
 
 def badge(label, cls):
@@ -226,7 +247,7 @@ def options_table(options_doc):
             continue
         m = re.match(r"^(\S+)\s{2,}(.+)$", line)
         if m:
-            rows.append((m.group(1), m.group(2).replace("|", "\\|")))
+            rows.append((m.group(1), _md_safe(m.group(2)).replace("|", "\\|")))
         else:
             ok = False
             break
@@ -662,7 +683,7 @@ def main():
     for p in sorted(DATA["protocols"]):
         nav_lines.append(f"    - {p.upper()}: protocols/{p}.md")
     nav_lines += ["  - Modules:", "    - All modules: modules/index.md"]
-    (ROOT / "nav_snippet.yml").write_text("\n".join(nav_lines) + "\n")
+    (ROOT / "nav_snippet.yml").write_text("\n".join(nav_lines) + "\n", encoding="utf-8")
     print(f"Wrote {len(DATA['protocols'])} protocol pages, "
           f"{sum(1 for n in DATA['modules'] if n != 'example module')} module pages.")
 
