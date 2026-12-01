@@ -28,7 +28,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
 | `-p`, `--password` | password(s) or file(s) containing passwords |  |
 | `-id` | database credential ID(s) to use for authentication |  |
 | `--ignore-pw-decoding` | Ignore non UTF-8 characters when decoding the password file |  |
-| `--no-bruteforce` | No spray when using file for username and password (user1 => password1, user2 => password2) |  |
+| `--no-bruteforce` | No spray when using file for username and password (user1 =&gt; password1, user2 =&gt; password2) |  |
 | `--continue-on-success` | continues authentication attempts even after successes |  |
 | `--gfail-limit` | max number of global failed login attempts |  |
 | `--ufail-limit` | max number of failed login attempts per username |  |
@@ -49,7 +49,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     | Flag | Help | Default / choices |
     |---|---|---|
     | `-6` | Enable force IPv6 |  |
-    | `--dns-server` | Specify DNS server (default: Use hosts file & System DNS) |  |
+    | `--dns-server` | Specify DNS server (default: Use hosts file &amp; System DNS) |  |
     | `--dns-tcp` | Use TCP instead of UDP for DNS queries |  |
     | `--dns-timeout` | DNS query timeout in seconds | default: `3` |
 

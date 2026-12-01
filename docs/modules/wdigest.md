@@ -1,6 +1,6 @@
 # `wdigest`
 
-> Creates/Deletes the 'UseLogonCredential' registry key enabling WDigest cred dumping on Windows >= 8.1
+> Creates/Deletes the 'UseLogonCredential' registry key enabling WDigest cred dumping on Windows &gt;= 8.1
 
 <p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-privilege-escalation">Privesc</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 

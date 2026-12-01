@@ -44,7 +44,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
 | `-p`, `--password` | password(s) or file(s) containing passwords |  |
 | `-id` | database credential ID(s) to use for authentication |  |
 | `--ignore-pw-decoding` | Ignore non UTF-8 characters when decoding the password file |  |
-| `--no-bruteforce` | No spray when using file for username and password (user1 => password1, user2 => password2) |  |
+| `--no-bruteforce` | No spray when using file for username and password (user1 =&gt; password1, user2 =&gt; password2) |  |
 | `--continue-on-success` | continues authentication attempts even after successes |  |
 | `--gfail-limit` | max number of global failed login attempts |  |
 | `--ufail-limit` | max number of failed login attempts per username |  |
@@ -64,7 +64,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
 
 | Flag | Help | Default / choices |
 |---|---|---|
-| `--codec` | Set encoding used (codec) from the target's output. If errors are detected, run chcp.com at the target & map the result with https://docs.python.org/3/library/codecs.html#standard-encodings and then execute again with --codec and the corresponding codec | default: `437` |
+| `--codec` | Set encoding used (codec) from the target's output. If errors are detected, run chcp.com at the target &amp; map the result with https://docs.python.org/3/library/codecs.html#standard-encodings and then execute again with --codec and the corresponding codec | default: `437` |
 | `--no-output` | do not retrieve command output |  |
 | `-x` | execute the specified command |  |
 | `-X` | execute the specified PowerShell command |  |
@@ -87,7 +87,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     | Flag | Help | Default / choices |
     |---|---|---|
     | `-6` | Enable force IPv6 |  |
-    | `--dns-server` | Specify DNS server (default: Use hosts file & System DNS) |  |
+    | `--dns-server` | Specify DNS server (default: Use hosts file &amp; System DNS) |  |
     | `--dns-tcp` | Use TCP instead of UDP for DNS queries |  |
     | `--dns-timeout` | DNS query timeout in seconds | default: `3` |
 
@@ -139,7 +139,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     |---|---|---|
     | `-h`, `--help` | show this help message and exit |  |
     | `-H`, `--hash` | NTLM hash(es) or file(s) containing NTLM hashes |  |
-    | `--port` | WinRM port - format: 'http-port https-port' (with space separated) or 'single-port' (http & https will use same port when given single port) | default: `['5985', '5986']` |
+    | `--port` | WinRM port - format: 'http-port https-port' (with space separated) or 'single-port' (http &amp; https will use same port when given single port) | default: `['5985', '5986']` |
     | `--check-proto` | Choose what protocol you want to check - format: 'http https' (with space separated) or 'single-protocol' | default: `['http', 'https']` |
     | `--laps` | LAPS authentication |  |
     | `--http-timeout` | HTTP timeout for WinRM connections | default: `10` |
