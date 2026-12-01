@@ -5,14 +5,18 @@ on:
     - cron: "0 6 * * 1"  # weekly, Monday 06:00 UTC
   workflow_dispatch: {}
 
-# Least privilege: read the repo, open an issue on drift, nothing else.
+# Least privilege: the job that installs and runs unpinned upstream NetExec code gets a
+# read-only token. Only the separate `report` job, which runs no third-party code, can
+# write issues, so code in the upstream install cannot reach an issues:write token
+# (e.g. by reading the runner process memory).
 permissions:
   contents: read
-  issues: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      drift: ${{ steps.diff.outputs.drift }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -30,9 +34,10 @@ jobs:
       - name: Introspect latest NetExec
         run: /tmp/nxcenv/bin/python tools/introspect.py /tmp/nxc-latest.json
       - name: Diff module/protocol names against curated data
+        id: diff
         run: |
           python - <<'PYEOF'
-          import json, yaml, glob, sys
+          import json, yaml, glob, os, sys
           latest = json.load(open("/tmp/nxc-latest.json"))
           curated = {}
           for f in glob.glob("data/curated/modules_*.yml"):
@@ -46,11 +51,31 @@ jobs:
               print("::warning::New/uncurated protocols:", new_protos)
               with open("sync-report.txt", "w") as f:
                   f.write(f"New modules not yet curated: {new_mods}\nNew protocols not yet curated: {new_protos}\n")
-              sys.exit(1)
-          print("No new modules/protocols found.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"drift={'true' if (new_mods or new_protos) else 'false'}\n")
+          if not (new_mods or new_protos):
+              print("No new modules/protocols found.")
           PYEOF
-      - name: Open issue if drift found
-        if: failure()
+      - name: Upload drift report
+        if: steps.diff.outputs.drift == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sync-report
+          path: sync-report.txt
+          retention-days: 7
+
+  report:
+    # Runs no third-party code; the only job with issues:write.
+    needs: check
+    if: needs.check.outputs.drift == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: sync-report
+      - name: Open issue for the drift
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
