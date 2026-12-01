@@ -101,6 +101,9 @@ def module_static(path):
 
 
 def main(out):
+    # A fresh NetExec install has no ~/.nxc yet (nxc creates it on first run), and building
+    # the parser lists ~/.nxc/modules for custom modules: create the empty dir so CI works.
+    (Path.home() / ".nxc" / "modules").mkdir(parents=True, exist_ok=True)
     root = get_root_parser()
     sub_action = [a for a in root._actions if isinstance(a, argparse._SubParsersAction)][0]
     protocols = {}
