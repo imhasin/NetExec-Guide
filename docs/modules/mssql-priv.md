@@ -28,9 +28,9 @@
 
     ```text
     ACTION    Specifies the action to perform:
-    - enum_priv (default)
-    - privesc
-    - rollback (remove sysadmin privilege)
+        - enum_priv (default)
+        - privesc
+        - rollback (remove sysadmin privilege)
     ```
 
 ## Usage

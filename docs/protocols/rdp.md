@@ -61,7 +61,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     |---|---|---|
     | `--version` | Display nxc version |  |
     | `-t`, `--threads` | set how many concurrent threads to use | default: `256` |
-    | `--timeout` | [DEPRECATED] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
+    | `--timeout` | \[DEPRECATED\] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
     | `--jitter` | sets a random delay between each authentication |  |
     | `--exclude-hosts` | Exclude one or more hosts, IPs, CIDRs or hostnames from the scan |  |
     | `--skip-self` | Exclude the local machine from the scan |  |
@@ -74,6 +74,15 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     | `--use-kcache` | Use Kerberos authentication from ccache file (KRB5CCNAME) |  |
     | `--aesKey` | AES key to use for Kerberos Authentication (128 or 256 bits) |  |
     | `--kdcHost` | FQDN of the domain controller. If omitted it will use the domain part (FQDN) specified in the target parameter |  |
+
+### Modules
+
+| Flag | Help | Default / choices |
+|---|---|---|
+| `-M`, `--module` | module to use | 137 choices, see the [module index](../modules/index.md) |
+| `-o` | module options |  |
+| `-L`, `--list-modules` | list available modules |  |
+| `--options` | display module options |  |
 
 ??? info "Output Options"
 

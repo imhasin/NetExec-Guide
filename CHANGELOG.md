@@ -6,6 +6,24 @@ means content, structure, tooling and CI rather than tool behaviour.
 
 ## [Unreleased]
 
+### Added
+- Test suite (233 tests): table-driven unit tests, golden check of the generated `docs/`, adversarial
+  rendering tests through the real Markdown pipeline, curated-data integrity, introspection tests.
+- CI (`ci.yml`): Python 3.10/3.12/3.13, 95 % coverage gate, golden + strict site build, an integration job
+  that re-introspects NetExec `3999b0ab` and requires a byte-identical `nxc.json`, and a benchmark job.
+- Reference-completeness benchmark against the official NetExec wiki (`bench/`, `make benchmark`) and a
+  "Testing and benchmark" page on the docs site.
+
+### Fixed
+- `notepad++` overwrote the `notepad` module page (slug collision); collisions now fail the build.
+- Multi-line module option docs broke out of their collapsible block on 36 module pages.
+- The "Modules" flag group (`-M`, `-o`, `-L`, `--options`) was missing from every protocol page.
+- Curated protocol cards pointed at modules that do not run on that protocol (LDAP, WMI, WinRM), and two
+  notes had stale module counts.
+- Upstream text: `[ ]`, `|` and backticks are escaped and newlines folded, so a description cannot become a
+  link or break a table; choices/defaults are escaped; unexpected module/protocol/category names are refused.
+- Weekly sync check no longer opens a duplicate issue each week; upstream names go in a code block.
+
 ### Changed
 - Reworked the README front page: added an explicit "what this is / why it exists" framing and a
   comparison against the other ways of looking NetExec's surface up (`--help`/`-L`, the official wiki,

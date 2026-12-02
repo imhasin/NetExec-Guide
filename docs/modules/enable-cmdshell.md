@@ -25,10 +25,10 @@
     ```text
     ACTION      enable or disable xp_cmdshell
 
-Examples
---------
-netexec mssql $TARGET -u $username -p $password -M enable_cmdshell -o ACTION=enable
-netexec mssql $TARGET -u $username -p $password -M enable_cmdshell -o ACTION=disable
+    Examples
+    --------
+    netexec mssql $TARGET -u $username -p $password -M enable_cmdshell -o ACTION=enable
+    netexec mssql $TARGET -u $username -p $password -M enable_cmdshell -o ACTION=disable
     ```
 
 ## Usage

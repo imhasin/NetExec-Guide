@@ -791,7 +791,7 @@ Local admin on the target, admin on a DC, SQL sysadmin, or Backup Operator membe
 
 <p class="nxc-badges">produces: <span class="nxc-badge nb-prod">files</span></p>
 
-**[`notepad++`](../modules/notepad.md)** <span class="nxc-badge nb-proto">smb</span>
+**[`notepad++`](../modules/notepad-plus-plus.md)** <span class="nxc-badge nb-proto">smb</span>
 
 > Same idea as notepad, for Notepad++'s unsaved-file cache.
 

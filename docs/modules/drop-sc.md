@@ -28,12 +28,12 @@
 
     ```text
     Technique discovered by @DTMSecurity and @domchell to remotely coerce an host to start WebClient service.
-https://dtm.uk/exploring-search-connectors-and-library-files-on-windows/
-Module by @zblurx
-URL         URL in the searchConnector-ms file, default https://rickroll
-CLEANUP     Cleanup (choices: True or False)
-SHARE       Specify a share to target
-FILENAME    Specify the filename used WITHOUT the extension searchConnector-ms (it's automatically added), default is "Documents"
+    https://dtm.uk/exploring-search-connectors-and-library-files-on-windows/
+    Module by @zblurx
+    URL         URL in the searchConnector-ms file, default https://rickroll
+    CLEANUP     Cleanup (choices: True or False)
+    SHARE       Specify a share to target
+    FILENAME    Specify the filename used WITHOUT the extension searchConnector-ms (it's automatically added), default is "Documents"
     ```
 
 ## Usage

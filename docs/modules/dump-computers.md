@@ -24,14 +24,14 @@
 
     ```text
     TYPE        Only dump NETBIOS or FQDN instead of 'FQDN (OS Version)'
-OUTPUT      Output to file in addition to printing to console
+    OUTPUT      Output to file in addition to printing to console
 
-Examples
---------
-netexec ldap $DC-IP -u $username -p $password -M dump-computers
-netexec ldap $DC-IP -u $username -p $password -M dump-computers -o TYPE=netbios
-netexec ldap $DC-IP -u $username -p $password -M dump-computers -o TYPE=fqdn
-netexec ldap $DC-IP -u $username -p $password -M dump-computers -o TYPE=netbios OUTPUT=<location>
+    Examples
+    --------
+    netexec ldap $DC-IP -u $username -p $password -M dump-computers
+    netexec ldap $DC-IP -u $username -p $password -M dump-computers -o TYPE=netbios
+    netexec ldap $DC-IP -u $username -p $password -M dump-computers -o TYPE=fqdn
+    netexec ldap $DC-IP -u $username -p $password -M dump-computers -o TYPE=netbios OUTPUT=<location>
     ```
 
 ## Usage

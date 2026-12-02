@@ -28,9 +28,9 @@
 
     ```text
     Dump NTDS with ntdsutil
-Module by @zblurx
+    Module by @zblurx
 
-DIR_RESULT  Local dir to write ntds dump. If specified, the local dump will not be deleted after parsing
+    DIR_RESULT  Local dir to write ntds dump. If specified, the local dump will not be deleted after parsing
     ```
 
 ## Usage

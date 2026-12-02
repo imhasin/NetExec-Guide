@@ -6,9 +6,13 @@
 
 <div class="grid cards" markdown>
 
--   __[`test_connection`](../modules/test-connection.md)__
+-   __[`enum_dns`](../modules/enum-dns.md)__
 
-    Pings a host
+    Uses WMI to dump DNS from an AD DNS Server
+
+-   __[`bitlocker`](../modules/bitlocker.md)__
+
+    Enumerating BitLocker Status on target(s) If it is enabled or disabled.
 
 </div>
 
@@ -73,7 +77,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
 | `--no-output` | do not retrieve command output |  |
 | `-x` | Creates a new cmd process and executes the specified command with output |  |
 | `-X` | Creates a new PowerShell process and executes the specified command with output |  |
-| `--exec-method` | method to execute the command. (default: wmiexec). [wmiexec (win32_process + StdRegProv)]: get command results over registry instead of using smb connection. [wmiexec-event (T1546.003)]: this method is not very stable, highly recommend use this method in single host, using on multiple hosts may crash (just try again if it crashed). | choices: wmiexec, wmiexec-event; default: `wmiexec` |
+| `--exec-method` | method to execute the command. (default: wmiexec). \[wmiexec (win32_process + StdRegProv)\]: get command results over registry instead of using smb connection. \[wmiexec-event (T1546.003)\]: this method is not very stable, highly recommend use this method in single host, using on multiple hosts may crash (just try again if it crashed). | choices: wmiexec, wmiexec-event; default: `wmiexec` |
 | `--exec-timeout` | Set timeout (in seconds) when executing a command, minimum 5 seconds is recommended. Default: %(default)s | default: `2` |
 | `--codec` | Set encoding used (codec) from the target's output (default: utf-8). If errors are detected, run chcp.com at the target &amp; map the result with https://docs.python.org/3/library/codecs.html#standard-encodings and then execute again with --codec and the corresponding codec | default: `utf-8` |
 
@@ -117,7 +121,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     |---|---|---|
     | `--version` | Display nxc version |  |
     | `-t`, `--threads` | set how many concurrent threads to use | default: `256` |
-    | `--timeout` | [DEPRECATED] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
+    | `--timeout` | \[DEPRECATED\] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
     | `--jitter` | sets a random delay between each authentication |  |
     | `--exclude-hosts` | Exclude one or more hosts, IPs, CIDRs or hostnames from the scan |  |
     | `--skip-self` | Exclude the local machine from the scan |  |
@@ -137,6 +141,15 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     |---|---|---|
     | `--wmi-query` | Issues the specified WMI query |  |
     | `--wmi-namespace` | WMI Namespace (default: %(default)s) | default: `root\cimv2` |
+
+### Modules
+
+| Flag | Help | Default / choices |
+|---|---|---|
+| `-M`, `--module` | module to use | 137 choices, see the [module index](../modules/index.md) |
+| `-o` | module options |  |
+| `-L`, `--list-modules` | list available modules |  |
+| `--options` | display module options |  |
 
 ??? info "Output Options"
 

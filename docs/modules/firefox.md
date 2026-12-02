@@ -1,6 +1,6 @@
 # `firefox`
 
-> [REMOVED] Dump credentials from Firefox
+> \[REMOVED\] Dump credentials from Firefox
 
 !!! warning "Removed from current NetExec"
 
@@ -24,7 +24,7 @@
     ```text
     [REMOVED] use the --dpapi flag instead of the module firefox.
 
-COOKIES    Get also Firefox cookies
+    COOKIES    Get also Firefox cookies
     ```
 
 ## Usage

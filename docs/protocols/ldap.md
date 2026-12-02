@@ -10,9 +10,9 @@
 
     Find PKI Enrollment Services in Active Directory and Certificate Templates Names
 
--   __[`gpp_password`](../modules/gpp-password.md)__
+-   __[`user-desc`](../modules/user-desc.md)__
 
-    Retrieves the plaintext password and other information for accounts pushed through Group…
+    Get user descriptions stored in Active Directory
 
 -   __[`daclread`](../modules/daclread.md)__
 
@@ -22,7 +22,7 @@
 
 !!! tip "Notes"
 
-    Hosts the BloodHound ingestor (--bloodhound), gMSA/LAPS dumping, Kerberoast/ASREPRoast flags, and 34 modules.
+    Hosts the BloodHound ingestor (--bloodhound), gMSA/LAPS dumping, Kerberoast/ASREPRoast flags, and 30 modules.
 
 ## Modules on this protocol
 
@@ -111,7 +111,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     |---|---|---|
     | `--version` | Display nxc version |  |
     | `-t`, `--threads` | set how many concurrent threads to use | default: `256` |
-    | `--timeout` | [DEPRECATED] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
+    | `--timeout` | \[DEPRECATED\] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
     | `--jitter` | sets a random delay between each authentication |  |
     | `--exclude-hosts` | Exclude one or more hosts, IPs, CIDRs or hostnames from the scan |  |
     | `--skip-self` | Exclude the local machine from the scan |  |
@@ -124,6 +124,15 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     | `--use-kcache` | Use Kerberos authentication from ccache file (KRB5CCNAME) |  |
     | `--aesKey` | AES key to use for Kerberos Authentication (128 or 256 bits) |  |
     | `--kdcHost` | FQDN of the domain controller. If omitted it will use the domain part (FQDN) specified in the target parameter |  |
+
+### Modules
+
+| Flag | Help | Default / choices |
+|---|---|---|
+| `-M`, `--module` | module to use | 137 choices, see the [module index](../modules/index.md) |
+| `-o` | module options |  |
+| `-L`, `--list-modules` | list available modules |  |
+| `--options` | display module options |  |
 
 ??? info "Output Options"
 
@@ -159,7 +168,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     | `--base-dn` | base DN for search queries |  |
     | `--query` | Query LDAP with a custom filter and attributes |  |
     | `--find-delegation` | Finds delegation relationships within an Active Directory domain. (Enabled Accounts only) |  |
-    | `--trusted-for-delegation` | [REMOVED] Use --find-delegation instead. |  |
+    | `--trusted-for-delegation` | \[REMOVED\] Use --find-delegation instead. |  |
     | `--password-not-required` | Get the list of users with flag PASSWD_NOTREQD |  |
     | `--password-never-expires` | Get the list of users with flag DONT_EXPIRE_PASSWORD |  |
     | `--admin-count` | Get user that had the value adminCount=1 |  |

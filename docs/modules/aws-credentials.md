@@ -24,10 +24,10 @@
 
     ```text
     SEARCH_PATH_LINUX       Linux location where to search for aws credentials related files
-                        Default: "'/home/' '/tmp/'"
+                            Default: "'/home/' '/tmp/'"
 
-SEARCH_PATH_WIN         Windows locations where to search for aws credentials related files
-                        Default: "'C:\\Users\\', 'C:\\ProgramData\\AWSCLI\\', 'C:\\Temp\\'"
+    SEARCH_PATH_WIN         Windows locations where to search for aws credentials related files
+                            Default: "'C:\\Users\\', 'C:\\ProgramData\\AWSCLI\\', 'C:\\Temp\\'"
     ```
 
 ## Usage

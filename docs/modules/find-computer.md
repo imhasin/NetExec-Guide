@@ -25,9 +25,9 @@
     ```text
     TEXT    Search TEXT in the operating system or name of the computer.
 
-Examples:
-nxc ldap $DC-IP -u Username -p Password -M find-computer -o TEXT="server"
-nxc ldap $DC-IP -u Username -p Password -M find-computer -o TEXT="SQL"
+    Examples:
+    nxc ldap $DC-IP -u Username -p Password -M find-computer -o TEXT="server"
+    nxc ldap $DC-IP -u Username -p Password -M find-computer -o TEXT="SQL"
     ```
 
 ## Usage

@@ -1,6 +1,6 @@
 # `ntlm_reflection`
 
-> [REMOVED] This module has been integrated into the enum_cve module.
+> \[REMOVED\] This module has been integrated into the enum_cve module.
 
 !!! warning "Removed from current NetExec"
 

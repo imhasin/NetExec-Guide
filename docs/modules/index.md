@@ -111,7 +111,7 @@
 | [`mssql_dumper`](mssql-dumper.md) | <span class="nxc-badge nb-cred">Any cred</span> | `mssql` | <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod">files</span> | Search for Sensitive Data across all databases |
 | [`nanodump`](nanodump.md) | <span class="nxc-badge nb-admin">Admin</span> | `smb`, `mssql` | <span class="nxc-badge nb-prod-hot">hashes</span> | Get lsass dump using nanodump and parse the result with pypykatz |
 | [`notepad`](notepad.md) | <span class="nxc-badge nb-admin">Admin</span> | `smb` | <span class="nxc-badge nb-prod">files</span> | Extracts content from Windows Notepad tab state binary files. |
-| [`notepad++`](notepad.md) | <span class="nxc-badge nb-admin">Admin</span> | `smb` | <span class="nxc-badge nb-prod">files</span> | Extracts notepad++ unsaved files. |
+| [`notepad++`](notepad-plus-plus.md) | <span class="nxc-badge nb-admin">Admin</span> | `smb` | <span class="nxc-badge nb-prod">files</span> | Extracts notepad++ unsaved files. |
 | [`ntds-dump-raw`](ntds-dump-raw.md) | <span class="nxc-badge nb-admin">Admin</span> | `smb`, `wmi`, `winrm` | <span class="nxc-badge nb-prod-hot">ntds</span> | Extracting the ntds.dit, SAM, and SYSTEM files from DC by accessing… |
 | [`ntdsutil`](ntdsutil.md) | <span class="nxc-badge nb-admin">Admin</span> | `smb` | <span class="nxc-badge nb-prod-hot">ntds</span> | Dump NTDS with ntdsutil |
 | [`powershell_history`](powershell-history.md) | <span class="nxc-badge nb-admin">Admin</span> | `smb` | <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod">files</span> | Extracts PowerShell history for all users and looks for sensitive… |
@@ -247,7 +247,7 @@ Every module A–Z (click a header to sort).
 | [`nanodump`](nanodump.md) | <span class="nxc-badge nb-admin">Admin</span> | Cred access | smb, mssql | Credential Dumping |
 | [`nopac`](nopac.md) | <span class="nxc-badge nb-cred">Any cred</span> | Vuln check | smb | Enumeration |
 | [`notepad`](notepad.md) | <span class="nxc-badge nb-admin">Admin</span> | Cred access | smb | Credential Dumping |
-| [`notepad++`](notepad.md) | <span class="nxc-badge nb-admin">Admin</span> | Cred access | smb | Credential Dumping |
+| [`notepad++`](notepad-plus-plus.md) | <span class="nxc-badge nb-admin">Admin</span> | Cred access | smb | Credential Dumping |
 | [`ntds-dump-raw`](ntds-dump-raw.md) | <span class="nxc-badge nb-admin">Admin</span> | Cred access | smb, wmi, winrm | Credential Dumping |
 | [`ntdsutil`](ntdsutil.md) | <span class="nxc-badge nb-admin">Admin</span> | Cred access | smb | Credential Dumping |
 | [`ntlmsign`](ntlmsign.md) | <span class="nxc-badge nb-cred">Any cred</span> | Vuln check | smb, ldap | Enumeration |

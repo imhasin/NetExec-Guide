@@ -24,14 +24,14 @@
 
     ```text
     List files recursively (excluding `EXCLUDE_FILTER` and `EXCLUDE_EXTS` extensions) and save JSON share-file metadata to the `OUTPUT_FOLDER`.
-If `DOWNLOAD_FLAG`=True, download files smaller then `MAX_FILE_SIZE` to the `OUTPUT_FOLDER`.
+    If `DOWNLOAD_FLAG`=True, download files smaller then `MAX_FILE_SIZE` to the `OUTPUT_FOLDER`.
 
-DOWNLOAD_FLAG     Download all share folders/files (Default: False)
-STATS_FLAG        Disable file/download statistics (Default: True)
-EXCLUDE_EXTS      Case-insensitive extension filter to exclude (Default: ico,lnk)
-EXCLUDE_FILTER    Case-insensitive filter to exclude folders/files (Default: print$,ipc$)
-MAX_FILE_SIZE     Max file size to download (Default: 51200)
-OUTPUT_FOLDER     Path of the local folder to save files (Default: NXC_PATH/nxc_spider_plus)
+    DOWNLOAD_FLAG     Download all share folders/files (Default: False)
+    STATS_FLAG        Disable file/download statistics (Default: True)
+    EXCLUDE_EXTS      Case-insensitive extension filter to exclude (Default: ico,lnk)
+    EXCLUDE_FILTER    Case-insensitive filter to exclude folders/files (Default: print$,ipc$)
+    MAX_FILE_SIZE     Max file size to download (Default: 51200)
+    OUTPUT_FOLDER     Path of the local folder to save files (Default: NXC_PATH/nxc_spider_plus)
     ```
 
 ## Usage

@@ -24,11 +24,11 @@
 
     ```text
     ALTUSER     Alternative domain user to enumerate admin groups with
-ALTPASS     Password for ALTUSER
-ALTDOMAIN   Domain FQDN of the alternative credentials
-ALTDC       DC IP
+    ALTPASS     Password for ALTUSER
+    ALTDOMAIN   Domain FQDN of the alternative credentials
+    ALTDC       DC IP
 
-When alternative credentials are supplied, Domain and Enterprise Admins are enumerated over SAMR against the DC using those credentials, rather than the local administrator session (which cannot enumerate these groups).
+    When alternative credentials are supplied, Domain and Enterprise Admins are enumerated over SAMR against the DC using those credentials, rather than the local administrator session (which cannot enumerate these groups).
     ```
 
 ## Usage

@@ -28,9 +28,9 @@
 
     ```text
     TARGET: Specify the source from which the hashes will be extracted [NTDS, SAM, LSA] or any combination of them
-Usage: nxc smb $IP -u Username -p Password -M ntds-dump-raw -o TARGET=SAM
-       nxc smb $IP -u Username -p Password -M ntds-dump-raw -o TARGET=NTDS,LSA,SAM
-$IP can be a Domain Controller or a regular Windows machine.
+    Usage: nxc smb $IP -u Username -p Password -M ntds-dump-raw -o TARGET=SAM
+           nxc smb $IP -u Username -p Password -M ntds-dump-raw -o TARGET=NTDS,LSA,SAM
+    $IP can be a Domain Controller or a regular Windows machine.
     ```
 
 ## Usage

@@ -1,6 +1,6 @@
 # `shadowcoerce`
 
-> [REMOVED] Module to check if the target is vulnerable to ShadowCoerce, credit to @Shutdown and @topotam
+> \[REMOVED\] Module to check if the target is vulnerable to ShadowCoerce, credit to @Shutdown and @topotam
 
 !!! warning "Removed from current NetExec"
 

@@ -25,9 +25,9 @@
     ```text
     ALL     Attempt to authenticate for every computer object in the domain (default: False)
 
-Examples:
-nxc ldap $IP -u $USER -p $PASSWORD -M pre2k
-nxc ldap $IP -u $USER -p $PASSWORD -M pre2k -o ALL=True
+    Examples:
+    nxc ldap $IP -u $USER -p $PASSWORD -M pre2k
+    nxc ldap $IP -u $USER -p $PASSWORD -M pre2k -o ALL=True
     ```
 
 ## Usage

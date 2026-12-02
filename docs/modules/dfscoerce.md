@@ -1,6 +1,6 @@
 # `dfscoerce`
 
-> [REMOVED] Module to check if the DC is vulnerable to DFSCoerce, credit to @filip_dragovic/@Wh04m1001 and @topotam
+> \[REMOVED\] Module to check if the DC is vulnerable to DFSCoerce, credit to @filip_dragovic/@Wh04m1001 and @topotam
 
 !!! warning "Removed from current NetExec"
 

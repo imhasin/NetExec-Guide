@@ -1,6 +1,6 @@
 # `printerbug`
 
-> [REMOVED] Module to check if the Target is vulnerable to PrinterBug. Set LISTENER IP for coercion.
+> \[REMOVED\] Module to check if the Target is vulnerable to PrinterBug. Set LISTENER IP for coercion.
 
 !!! warning "Removed from current NetExec"
 

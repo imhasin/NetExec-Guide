@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements.txt pytest pytest-cov
+      - name: Unit, golden, adversarial and data-integrity tests (coverage gate)
+        run: make coverage PY=python
+      - name: Generated docs are in sync with the generator
+        run: make golden PY=python
+      - name: Strict site build (broken links / missing pages fail)
+        run: make site PY=python
+
+  integration:
+    # Installs the pinned NetExec build and re-introspects it: the committed nxc.json must be
+    # reproduced byte for byte. Runs third-party code, so read-only token and no stored creds.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: make integration PY=python
+
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Reference-completeness benchmark (pinned NetExec wiki commit)
+        run: make benchmark PY=python
+      - name: Results match the committed bench/results.json (runtime excluded)
+        run: |
+          python - <<'PYEOF'
+          import json, subprocess
+          fresh = json.load(open("bench/results.json"))
+          committed = json.loads(subprocess.check_output(["git", "show", "HEAD:bench/results.json"]))
+          for r in (fresh, committed):
+              r.pop("runtime_s", None)
+          assert fresh == committed, "benchmark results changed: re-run `make benchmark` and commit"
+          print("benchmark results reproduced")
+          PYEOF
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: benchmark-results
+          path: bench/results.json
+          retention-days: 14

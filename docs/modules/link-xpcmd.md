@@ -28,8 +28,8 @@
 
     ```text
     Defines the options for running xp_cmdshell commands on a linked server.
-LINKED_SERVER    The name of the linked SQL server to target.
-CMD              The command to run via xp_cmdshell.
+    LINKED_SERVER    The name of the linked SQL server to target.
+    CMD              The command to run via xp_cmdshell.
     ```
 
 ## Usage

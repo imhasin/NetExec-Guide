@@ -28,27 +28,27 @@
 
     ```text
     Required (at least one of):
-GROUP       Name of the group to add/remove the user to/from
-USER        Username of the account to modify
+    GROUP       Name of the group to add/remove the user to/from
+    USER        Username of the account to modify
 
-Optional:
-REMOVE      Set to 'True' to remove the user from the specified group instead of adding (default: False)
+    Optional:
+    REMOVE      Set to 'True' to remove the user from the specified group instead of adding (default: False)
 
-Examples
---------
-Adding a user to a group:
-    netexec smb <DC_IP> -u adminuser -p password -M modify-group -o USER='targetuser' GROUP='Domain Admins'
-    netexec ldap <DC_IP> -u adminuser -p password -M modify-group -o USER='targetuser' GROUP='Enterprise Admins'
+    Examples
+    --------
+    Adding a user to a group:
+        netexec smb <DC_IP> -u adminuser -p password -M modify-group -o USER='targetuser' GROUP='Domain Admins'
+        netexec ldap <DC_IP> -u adminuser -p password -M modify-group -o USER='targetuser' GROUP='Enterprise Admins'
 
-Removing a user from a group:
-    netexec smb <DC_IP> -u adminuser -p password -M modify-group -o USER='targetuser' GROUP='Domain Admins' REMOVE=True
-    netexec ldap <DC_IP> -u adminuser -p password -M modify-group -o USER='targetuser' GROUP='Enterprise Admins' REMOVE=True
+    Removing a user from a group:
+        netexec smb <DC_IP> -u adminuser -p password -M modify-group -o USER='targetuser' GROUP='Domain Admins' REMOVE=True
+        netexec ldap <DC_IP> -u adminuser -p password -M modify-group -o USER='targetuser' GROUP='Enterprise Admins' REMOVE=True
 
-SMB/SAMR KNOWN LIMITATIONS:
-    - SAMR only supports modification of Global security groups.
-      Domain Local and Universal groups require the LDAP protocol.
-    - Cross-domain groups (e.g. Enterprise Admins) cannot be modified via SAMR.
-      Use LDAP instead.
+    SMB/SAMR KNOWN LIMITATIONS:
+        - SAMR only supports modification of Global security groups.
+          Domain Local and Universal groups require the LDAP protocol.
+        - Cross-domain groups (e.g. Enterprise Admins) cannot be modified via SAMR.
+          Use LDAP instead.
     ```
 
 ## Usage

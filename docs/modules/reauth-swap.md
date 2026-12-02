@@ -28,17 +28,17 @@
 
     ```text
     PROBE_USER      second account, must differ from the login account (required)
-PROBE_PASS      second account password
-PROBE_NTHASH    second account NT hash (instead of PROBE_PASS)
+    PROBE_PASS      second account password
+    PROBE_NTHASH    second account NT hash (instead of PROBE_PASS)
 
-The second account is probed over NTLM; its privileges do not matter.
+    The second account is probed over NTLM; its privileges do not matter.
 
-Lockout warning: every target triggers one real NTLM logon as PROBE_USER
-(in the login account's domain). A correct password never increments
-badPwdCount, whether the host is patched (ACCESS_DENIED) or not (SUCCESS).
-A wrong PROBE_PASS/PROBE_NTHASH, or a PROBE_USER that does not exist in that
-domain, returns LOGON_FAILURE and raises badPwdCount once per host.
-Validate PROBE_USER on a single host before running wide.
+    Lockout warning: every target triggers one real NTLM logon as PROBE_USER
+    (in the login account's domain). A correct password never increments
+    badPwdCount, whether the host is patched (ACCESS_DENIED) or not (SUCCESS).
+    A wrong PROBE_PASS/PROBE_NTHASH, or a PROBE_USER that does not exist in that
+    domain, returns LOGON_FAILURE and raises badPwdCount once per host.
+    Validate PROBE_USER on a single host before running wide.
     ```
 
 ## Usage
