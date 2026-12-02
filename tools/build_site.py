@@ -22,20 +22,47 @@ PROTO_META = yaml.safe_load((ROOT / "data/curated/protocols.yml").read_text())
 DOCS = ROOT / "docs"
 
 
+_MD_ESCAPES = str.maketrans({"[": "\\[", "]": "\\]", "|": "\\|", "`": "\\`"})
+# Names become file names, link targets, code spans and CSS-free badge labels. NetExec's
+# own names fit this easily; anything else is refused instead of being rendered.
+_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.+ -]{0,63}$")
+
+
 def _md_safe(s):
-    """Upstream NetExec text is rendered as Markdown, which passes raw HTML through:
-    escape < > & so a description can never inject markup/script into the site."""
-    return html.escape(s, quote=False) if isinstance(s, str) else s
+    """Upstream NetExec text is rendered as Markdown, which passes raw HTML through.
+    Escape < > & so a description can never inject markup/script, escape [ ] so it
+    cannot become a link (e.g. javascript: URLs), escape | and ` so it cannot break
+    out of a table cell or code span, and fold newlines so it stays on one line
+    (a blockquote, table row or card)."""
+    if not isinstance(s, str):
+        return s
+    s = " ".join(s.split())
+    return html.escape(s, quote=False).translate(_MD_ESCAPES)
+
+
+def _check_name(kind, name):
+    if not isinstance(name, str) or not _NAME_RE.match(name):
+        raise ValueError(f"refusing to render {kind} with unexpected name: {name!r}")
+    return name
 
 
 def _neutralise_upstream(data):
-    for m in data.get("modules", {}).values():
+    for n, m in data.get("modules", {}).items():
+        _check_name("module", n)
+        for p in m.get("protocols") or []:
+            _check_name("protocol", p)
         m["description"] = _md_safe(m.get("description") or "")
-    for pdata in data.get("protocols", {}).values():
+        _check_name("category", m.get("category") or "none")
+    for pname, pdata in data.get("protocols", {}).items():
+        _check_name("protocol", pname)
         pdata["help"] = _md_safe(pdata.get("help") or "")
         for acts in (pdata.get("groups") or {}).values():
             for a in acts:
                 a["help"] = _md_safe(a.get("help") or "")
+                if a.get("choices"):
+                    a["choices"] = [_md_safe(str(c)) for c in a["choices"]]
+                if "default" in a:
+                    a["default"] = _md_safe(str(a["default"]))
     return data
 
 
@@ -145,7 +172,7 @@ LOUD_RE = re.compile(
     re.I)
 QUIET_RE = re.compile(
     r"read-only|low footprint|no admin|no credential|quiet|LDAP read|anonymous|metadata|"
-    r"RPC .*call|single query|WMI query",
+    r"RPC .{0,80}?call|single query|WMI query",
     re.I)
 
 
@@ -153,7 +180,19 @@ QUIET_RE = re.compile(
 # Helpers
 # --------------------------------------------------------------------------- #
 def slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    # "+" is spelled out so notepad++ does not collide with notepad (both -> notepad.md)
+    s = s.lower().replace("+", "-plus")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def check_unique_slugs(names):
+    """Two modules rendering to the same page means one silently overwrites the other."""
+    seen = {}
+    for n in names:
+        k = slug(n)
+        if k in seen:
+            raise ValueError(f"modules {seen[k]!r} and {n!r} both render to {k}.md")
+        seen[k] = n
 
 
 def mod_sort_key(n):
@@ -181,7 +220,15 @@ def write(path, content):
 
 
 def badge(label, cls):
-    return f'<span class="nxc-badge {cls}">{label}</span>'
+    return f'<span class="nxc-badge {html.escape(cls)}">{html.escape(label, quote=False)}</span>'
+
+
+def fence(text, lang="text"):
+    """A fenced block that the text cannot close early: the fence is longer than any
+    backtick run inside it."""
+    runs = [len(r) for r in re.findall(r"`+", text)]
+    tick = "`" * max(3, max(runs, default=0) + 1)
+    return [f"{tick}{lang}", text, tick]
 
 
 def tier_of(m, curated):
@@ -245,9 +292,9 @@ def options_table(options_doc):
     for line in options_doc.splitlines():
         if not line.strip():
             continue
-        m = re.match(r"^(\S+)\s{2,}(.+)$", line)
+        m = re.match(r"^([A-Za-z0-9_.-]{1,64})\s{2,}(.+)$", line)
         if m:
-            rows.append((m.group(1), _md_safe(m.group(2)).replace("|", "\\|")))
+            rows.append((m.group(1), _md_safe(m.group(2))))
         else:
             ok = False
             break
@@ -256,7 +303,7 @@ def options_table(options_doc):
         for k, v in rows:
             out.append(f"| `{k}` | {v} |")
         return out, [r[0] for r in rows]
-    return ["```text", options_doc, "```"], []
+    return fence(options_doc), []
 
 
 # --------------------------------------------------------------------------- #
@@ -313,7 +360,9 @@ def module_md(name, m, curated):
     if m["options_doc"]:
         body, opt_keys = options_table(m["options_doc"])
         lines += ['??? note "Module options (`-o KEY=value`)"', ""]
-        lines += ["    " + l for l in body]
+        # indent every physical line: a multi-line options doc must stay inside both the
+        # collapsible block and its code fence
+        lines += [("    " + l).rstrip() for l in "\n".join(body).splitlines()]
         lines += [""]
 
     # usage — content tabs per protocol
@@ -347,14 +396,15 @@ def arg_table(groups, collapse_secondary=True):
     primary = {"Authentication", "Command Execution", "Modules"}
     out = []
     for gname, acts in groups.items():
-        if gname in ("Modules",):
-            continue
         rows = ["| Flag | Help | Default / choices |", "|---|---|---|"]
         for a in acts:
             flags = ", ".join(f"`{f}`" for f in a["flags"])
-            help_ = a["help"].replace("|", "\\|")
+            help_ = a["help"]
             extra = []
-            if a.get("choices"):
+            if a.get("choices") and len(a["choices"]) > 20:
+                # -M lists every module: point at the module index instead of a wall of names
+                extra.append(f"{len(a['choices'])} choices, see the [module index](../modules/index.md)")
+            elif a.get("choices"):
                 extra.append("choices: " + ", ".join(a["choices"]))
             if "default" in a:
                 extra.append(f"default: `{a['default']}`")
@@ -654,8 +704,9 @@ def modules_index_md():
 
 
 # --------------------------------------------------------------------------- #
-def main():
-    write(DOCS / "index.md", index_md())
+def main(docs=DOCS, nav_path=ROOT / "nav_snippet.yml"):
+    check_unique_slugs(n for n in DATA["modules"] if n != "example module")
+    write(docs / "index.md", index_md())
 
     mods_by_proto = defaultdict(list)
     for n, m in DATA["modules"].items():
@@ -663,16 +714,16 @@ def main():
             mods_by_proto[p].append(n)
     for p in sorted(DATA["protocols"]):
         meta = PROTO_META.get(p, {})
-        write(DOCS / f"protocols/{p}.md", protocol_md(p, DATA["protocols"][p], meta, mods_by_proto.get(p, [])))
-    write(DOCS / "protocols/index.md", proto_index_md(mods_by_proto))
+        write(docs / f"protocols/{p}.md", protocol_md(p, DATA["protocols"][p], meta, mods_by_proto.get(p, [])))
+    write(docs / "protocols/index.md", proto_index_md(mods_by_proto))
 
     for n, m in DATA["modules"].items():
         if n == "example module":
             continue
-        write(DOCS / f"modules/{slug(n)}.md", module_md(n, m, CURATED.get(n)))
-    write(DOCS / "modules/index.md", modules_index_md())
+        write(docs / f"modules/{slug(n)}.md", module_md(n, m, CURATED.get(n)))
+    write(docs / "modules/index.md", modules_index_md())
 
-    write(DOCS / "methodology/index.md", methodology_md())
+    write(docs / "methodology/index.md", methodology_md())
 
     # nav snippet (kept in sync with mkdocs.yml by hand)
     nav_lines = ["nav:", "  - Home: index.md",
@@ -683,7 +734,7 @@ def main():
     for p in sorted(DATA["protocols"]):
         nav_lines.append(f"    - {p.upper()}: protocols/{p}.md")
     nav_lines += ["  - Modules:", "    - All modules: modules/index.md"]
-    (ROOT / "nav_snippet.yml").write_text("\n".join(nav_lines) + "\n", encoding="utf-8")
+    nav_path.write_text("\n".join(nav_lines) + "\n", encoding="utf-8")
     print(f"Wrote {len(DATA['protocols'])} protocol pages, "
           f"{sum(1 for n in DATA['modules'] if n != 'example module')} module pages.")
 

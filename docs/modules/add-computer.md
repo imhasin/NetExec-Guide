@@ -28,17 +28,17 @@
 
     ```text
     add-computer: Adds, deletes, or changes the password of a domain computer account.
-Uses SAMR when invoked with nxc smb.
+    Uses SAMR when invoked with nxc smb.
 
-NAME        Computer name (required). Trailing '$' is added automatically.
-PASSWORD    Computer password (required for add/changepw).
-DELETE      Set to delete the computer account.
-CHANGEPW    Set to change an existing computer's password.
+    NAME        Computer name (required). Trailing '$' is added automatically.
+    PASSWORD    Computer password (required for add/changepw).
+    DELETE      Set to delete the computer account.
+    CHANGEPW    Set to change an existing computer's password.
 
-Usage (same syntax for ldap):
-    nxc smb  $DC-IP -u Username -p Password -M add-computer -o NAME="BADPC" PASSWORD="Password1"
-    nxc smb  $DC-IP -u Username -p Password -M add-computer -o NAME="BADPC" DELETE=True
-    nxc smb  $DC-IP -u Username -p Password -M add-computer -o NAME="BADPC" PASSWORD="Password2" CHANGEPW=True
+    Usage (same syntax for ldap):
+        nxc smb  $DC-IP -u Username -p Password -M add-computer -o NAME="BADPC" PASSWORD="Password1"
+        nxc smb  $DC-IP -u Username -p Password -M add-computer -o NAME="BADPC" DELETE=True
+        nxc smb  $DC-IP -u Username -p Password -M add-computer -o NAME="BADPC" PASSWORD="Password2" CHANGEPW=True
     ```
 
 ## Usage

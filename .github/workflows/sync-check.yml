@@ -80,11 +80,24 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const body = fs.existsSync('sync-report.txt') ? fs.readFileSync('sync-report.txt', 'utf8') : 'New modules/protocols detected.';
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: 'NetExec docs out of sync with upstream',
-              body: body + '\n\nRun `tools/introspect.py` against latest NetExec and add entries to `data/curated/`.',
-              labels: ['docs-sync']
+            const report = fs.existsSync('sync-report.txt') ? fs.readFileSync('sync-report.txt', 'utf8') : 'New modules/protocols detected.';
+            // Upstream module names are untrusted text: show them in a code block so they
+            // cannot render as markdown or @-mention anyone.
+            const body = '```text\n' + report.replace(/`/g, "'") + '\n```\n\n' +
+              'Run `tools/introspect.py` against latest NetExec and add entries to `data/curated/`.';
+            // One open issue per drift: comment on it instead of opening a new one every week.
+            const open = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: 'docs-sync', per_page: 10,
             });
+            if (open.data.length) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: open.data[0].number, body: 'Still out of sync:\n\n' + body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title: 'NetExec docs out of sync with upstream', body, labels: ['docs-sync'],
+              });
+            }

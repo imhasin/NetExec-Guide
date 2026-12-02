@@ -28,10 +28,10 @@
 
     ```text
     Defines the options for enabling or disabling xp_cmdshell on the linked server.
-ACTION           Specifies whether to enable or disable:
-                  - enable (default)
-                  - disable
-LINKED_SERVER    The name of the linked SQL server to target.
+    ACTION           Specifies whether to enable or disable:
+                      - enable (default)
+                      - disable
+    LINKED_SERVER    The name of the linked SQL server to target.
     ```
 
 ## Usage

@@ -28,7 +28,7 @@
 
     ```text
     LINKED_SERVER: The name of the linked server to execute the command on.
-COMMAND: The command to execute on the linked server.
+    COMMAND: The command to execute on the linked server.
     ```
 
 ## Usage

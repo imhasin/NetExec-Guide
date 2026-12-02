@@ -1,6 +1,6 @@
 # `ldap-checker`
 
-> [REMOVED] Checks whether LDAP signing and channel binding are required and / or enforced
+> \[REMOVED\] Checks whether LDAP signing and channel binding are required and / or enforced
 
 !!! warning "Removed from current NetExec"
 

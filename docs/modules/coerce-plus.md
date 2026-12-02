@@ -30,7 +30,7 @@
     |---|---|
     | `LISTENER` | LISTENER for exploitation (default: 127.0.0.1) |
     | `ALWAYS` | Always continue to all exploit (default: False) |
-    | `METHOD` | Exploit method (Petitpotam, DFSCoerce, ShadowCoerce, Printerbug, MSEven, All   default: All) |
+    | `METHOD` | Exploit method (Petitpotam, DFSCoerce, ShadowCoerce, Printerbug, MSEven, All default: All) |
     | `M` | Alias for METHOD |
     | `L` | Alias for LISTENER |
 

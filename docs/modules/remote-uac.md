@@ -24,9 +24,9 @@
 
     ```text
     Enables UAC (prevent non RID500 account to get high priv token remotely)
-Disables UAC (allow non RID500 account to get high priv token remotely)
+    Disables UAC (allow non RID500 account to get high priv token remotely)
 
-ACTION:     "enable" or "disable" (required)
+    ACTION:     "enable" or "disable" (required)
     ```
 
 ## Usage

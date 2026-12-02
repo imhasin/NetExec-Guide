@@ -91,3 +91,5 @@ nav:
     - WMI: protocols/wmi.md
   - Modules:
     - All modules: modules/index.md
+  - About:
+    - Testing and benchmark: about/benchmark.md

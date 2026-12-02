@@ -25,11 +25,11 @@
     ```text
     PATH        Specify the Path if you already found a WinSCP.ini file. (Example: PATH="C:\\Users\\USERNAME\\Documents\\WinSCP_Passwords\\WinSCP.ini")
 
-REQUIRES ADMIN PRIVILEGES:
-As Default the script looks into the registry and searches for WinSCP.ini files in
-    \"C:\\Users\\{USERNAME}\\Documents\\WinSCP.ini\" and in
-    \"C:\\Users\\{USERNAME}\\AppData\\Roaming\\WinSCP.ini\",
-    for every user found on the System.
+    REQUIRES ADMIN PRIVILEGES:
+    As Default the script looks into the registry and searches for WinSCP.ini files in
+        \"C:\\Users\\{USERNAME}\\Documents\\WinSCP.ini\" and in
+        \"C:\\Users\\{USERNAME}\\AppData\\Roaming\\WinSCP.ini\",
+        for every user found on the System.
     ```
 
 ## Usage

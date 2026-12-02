@@ -1,6 +1,6 @@
 # `enum_trusts`
 
-> [REMOVED] Extract all Trust Relationships, Trusting Direction, and Trust Transitivity
+> \[REMOVED\] Extract all Trust Relationships, Trusting Direction, and Trust Transitivity
 
 !!! warning "Removed from current NetExec"
 

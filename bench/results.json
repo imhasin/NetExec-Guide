@@ -1,0 +1,133 @@
+{
+ "guide": {
+  "curated": {
+   "fully_curated": 126,
+   "live": 126,
+   "share": 1.0
+  },
+  "flags": {
+   "flags_shown": 176,
+   "flags_total": 176,
+   "missing_sample": [],
+   "recall": 1.0
+  },
+  "modules": {
+   "documented": 126,
+   "f1": 1.0,
+   "missing": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "stale_or_unknown": [],
+   "stale_that_are_removed_upstream": [],
+   "true_positive": 126
+  }
+ },
+ "runtime_s": 2.247,
+ "truth": {
+  "live_modules": 126,
+  "long_flags": 176,
+  "removed_modules": 11
+ },
+ "wiki": {
+  "flags": {
+   "flags_shown": 98,
+   "flags_total": 176,
+   "missing_sample": [
+    "--aesKey",
+    "--append-host",
+    "--base-dn",
+    "--cat",
+    "--check-proto",
+    "--clear-obfscripts",
+    "--codec",
+    "--computers",
+    "--content",
+    "--database",
+    "--dcom-timeout",
+    "--depth",
+    "--domain",
+    "--dump-method",
+    "--exclude-dirs"
+   ],
+   "recall": 0.557
+  },
+  "modules": {
+   "documented": 69,
+   "f1": 0.677,
+   "missing": [
+    "add-computer",
+    "aws-credentials",
+    "badsuccessor",
+    "certipy-find",
+    "dpapi_hash",
+    "drop-library-ms",
+    "drop-sc",
+    "dump-computers",
+    "enable_cmdshell",
+    "enum_ca",
+    "enum_dns",
+    "enum_impersonate",
+    "enum_interfaces",
+    "enum_logins",
+    "find-computer",
+    "get-info-users",
+    "get-userPassword",
+    "get_netconnections",
+    "gpp_autologin",
+    "gpp_password",
+    "gpp_privileges",
+    "groupmembership",
+    "handlekatz",
+    "hash_spider",
+    "hyperv-host",
+    "impersonate",
+    "install_elevated",
+    "ioxidresolver",
+    "laps",
+    "masky",
+    "mobaxterm",
+    "msol",
+    "mssql_coerce",
+    "mssql_dumper",
+    "ntlmsign",
+    "onelogon",
+    "powershell_history",
+    "procdump",
+    "rdp",
+    "recent_files",
+    "recyclebin",
+    "reg-query",
+    "reg-winlogon",
+    "remote-uac",
+    "remove-mic",
+    "runasppl",
+    "scuffy",
+    "shadowrdp",
+    "slinky",
+    "snipped",
+    "subnets",
+    "test_connection",
+    "timeroast",
+    "tombstone",
+    "uac",
+    "user-desc",
+    "wcc",
+    "wdigest",
+    "web_delivery",
+    "whoami"
+   ],
+   "precision": 0.957,
+   "recall": 0.524,
+   "stale_or_unknown": [
+    "get-userPasswsord",
+    "ldap-checker",
+    "mimikatz"
+   ],
+   "stale_that_are_removed_upstream": [
+    "ldap-checker"
+   ],
+   "true_positive": 66
+  },
+  "modules_mentioned_anywhere": 85
+ }
+}

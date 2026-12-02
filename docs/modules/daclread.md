@@ -24,17 +24,17 @@
 
     ```text
     Be careful, this module cannot read the DACLS recursively.
-For example, if an object has particular rights because it belongs to a group, the module will not be able to see it directly, you have to check the group rights manually.
+    For example, if an object has particular rights because it belongs to a group, the module will not be able to see it directly, you have to check the group rights manually.
 
-TARGET          The objects that we want to read or backup the DACLs, specified by its SamAccountName
-TARGET_DN       The object that we want to read or backup the DACL, specified by its DN (useful to target the domain itself)
-PRINCIPAL       The trustee that we want to filter on
-ACTION          The action to realise on the DACL (read, backup)
-ACE_TYPE        The type of ACE to read (Allowed or Denied)
-RIGHTS          An interesting right to filter on ('FullControl', 'ResetPassword', 'WriteMembers', 'DCSync')
-RIGHTS_GUID     A right GUID that specify a particular rights to filter on
+    TARGET          The objects that we want to read or backup the DACLs, specified by its SamAccountName
+    TARGET_DN       The object that we want to read or backup the DACL, specified by its DN (useful to target the domain itself)
+    PRINCIPAL       The trustee that we want to filter on
+    ACTION          The action to realise on the DACL (read, backup)
+    ACE_TYPE        The type of ACE to read (Allowed or Denied)
+    RIGHTS          An interesting right to filter on ('FullControl', 'ResetPassword', 'WriteMembers', 'DCSync')
+    RIGHTS_GUID     A right GUID that specify a particular rights to filter on
 
-Based on the work of @_nwodtuhs and @BlWasp_.
+    Based on the work of @_nwodtuhs and @BlWasp_.
     ```
 
 ## Usage

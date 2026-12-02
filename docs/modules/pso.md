@@ -1,6 +1,6 @@
 # `pso`
 
-> [REMOVED] This module moved to the core option --pso
+> \[REMOVED\] This module moved to the core option --pso
 
 !!! warning "Removed from current NetExec"
 

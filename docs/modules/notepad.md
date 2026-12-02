@@ -1,6 +1,6 @@
-# `notepad++`
+# `notepad`
 
-> Extracts notepad++ unsaved files.
+> Extracts content from Windows Notepad tab state binary files.
 
 <p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span></p>
 
@@ -14,17 +14,25 @@
 
 !!! tip "When to use it"
 
-    Same idea as notepad, for Notepad++'s unsaved-file cache.
+    Recovers unsaved Notepad content left in tab-state binary files.
 
 !!! note "Opsec / footprint"
 
-    Reads Notepad++ backup/unsaved files from user profiles.
+    Reads Notepad tab-state files from user profiles.
+
+??? note "Module options (`-o KEY=value`)"
+
+    | Option | Description |
+    |---|---|
+    | `KILL` | Kill for notepad.exe process. Default: False |
 
 ## Usage
 
 ```bash
-nxc smb <target> -u <user> -p <pass> -M notepad++
+nxc smb <target> -u <user> -p <pass> -M notepad -o KILL=<value>
 ```
+
+Options: `KILL` — pass with `-o KEY=value`.
 
 ## See also
 
@@ -32,4 +40,4 @@ nxc smb <target> -u <user> -p <pass> -M notepad++
 
 ---
 
-<small>Source: `nxc/modules/notepad++.py` (55 lines)</small>
+<small>Source: `nxc/modules/notepad.py` (201 lines)</small>

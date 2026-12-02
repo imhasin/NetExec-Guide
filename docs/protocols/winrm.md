@@ -6,9 +6,13 @@
 
 <div class="grid cards" markdown>
 
--   __[`test_connection`](../modules/test-connection.md)__
+-   __[`dpapi_hash`](../modules/dpapi-hash.md)__
 
-    Pings a host
+    Remotely dump Dpapi hash based on masterkeys
+
+-   __[`wifi`](../modules/wifi.md)__
+
+    Get key of all wireless interfaces
 
 </div>
 
@@ -104,7 +108,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     |---|---|---|
     | `--version` | Display nxc version |  |
     | `-t`, `--threads` | set how many concurrent threads to use | default: `256` |
-    | `--timeout` | [DEPRECATED] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
+    | `--timeout` | \[DEPRECATED\] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
     | `--jitter` | sets a random delay between each authentication |  |
     | `--exclude-hosts` | Exclude one or more hosts, IPs, CIDRs or hostnames from the scan |  |
     | `--skip-self` | Exclude the local machine from the scan |  |
@@ -124,6 +128,15 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     |---|---|---|
     | `--dir` | List the content of a path (default path: '%(const)s') |  |
 
+### Modules
+
+| Flag | Help | Default / choices |
+|---|---|---|
+| `-M`, `--module` | module to use | 137 choices, see the [module index](../modules/index.md) |
+| `-o` | module options |  |
+| `-L`, `--list-modules` | list available modules |  |
+| `--options` | display module options |  |
+
 ??? info "Output Options"
 
     | Flag | Help | Default / choices |
@@ -139,8 +152,8 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     |---|---|---|
     | `-h`, `--help` | show this help message and exit |  |
     | `-H`, `--hash` | NTLM hash(es) or file(s) containing NTLM hashes |  |
-    | `--port` | WinRM port - format: 'http-port https-port' (with space separated) or 'single-port' (http &amp; https will use same port when given single port) | default: `['5985', '5986']` |
-    | `--check-proto` | Choose what protocol you want to check - format: 'http https' (with space separated) or 'single-protocol' | default: `['http', 'https']` |
+    | `--port` | WinRM port - format: 'http-port https-port' (with space separated) or 'single-port' (http &amp; https will use same port when given single port) | default: `\['5985', '5986'\]` |
+    | `--check-proto` | Choose what protocol you want to check - format: 'http https' (with space separated) or 'single-protocol' | default: `\['http', 'https'\]` |
     | `--laps` | LAPS authentication |  |
     | `--http-timeout` | HTTP timeout for WinRM connections | default: `10` |
     | `-d` | domain to authenticate to |  |

@@ -11,10 +11,13 @@ against **v1.5.1** ("Yippie-Ki-Yay", commit `3999b0ab`): 10 protocols, 126 activ
 including historical/removed ones), including modules not listed in the official wiki at the time of writing
 (e.g. `slinky`).
 
+**Benchmark:** covers 126/126 live modules and 176/176 long flags of NetExec v1.5.1; the official wiki
+has a runnable example for 66/126 modules and shows 98/176 flags ([method and caveats](https://imhasin.github.io/NetExec-Guide/about/benchmark/)).
+Tests: `make test` (233 tests), CI re-introspects pinned NetExec and requires byte-identical output.
+
 > **Not a CLI tool.** The other repos in this set are standalone tools with a benchmarkable output; this one is
 > a documentation site *about* NetExec, so it's structured around reference completeness and engagement flow
-> rather than a feature/flag manual of its own. There's nothing to benchmark — the comparison below is against
-> other ways of looking NetExec's surface up.
+> rather than a feature/flag manual of its own. The benchmark measures reference completeness, not detection.
 
 ## Why this exists (vs the other NetExec references)
 

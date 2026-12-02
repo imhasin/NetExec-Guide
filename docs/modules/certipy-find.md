@@ -24,12 +24,12 @@
 
     ```text
     VULN        Show only vulnerable configurations (Default: True)
-ENABLED     Show only enabled templates
+    ENABLED     Show only enabled templates
 
-Export options:
-TEXT        Export results to a plain text file
-CSV         Export results to a CSV file
-JSON        Export results to a JSON file
+    Export options:
+    TEXT        Export results to a plain text file
+    CSV         Export results to a CSV file
+    JSON        Export results to a JSON file
     ```
 
 ## Usage

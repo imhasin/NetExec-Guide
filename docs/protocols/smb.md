@@ -22,7 +22,7 @@
 
 !!! tip "Notes"
 
-    Supports -x/-X command exec, --sam/--lsa/--ntds dumping, file ops, and the largest module set (95).
+    Supports -x/-X command exec, --sam/--lsa/--ntds dumping, file ops, and the largest module set (88 modules).
 
 ## Modules on this protocol
 
@@ -79,7 +79,7 @@
 | [`msol`](../modules/msol.md) | <span class="nxc-badge nb-admin">Admin</span> | <span class="nxc-badge nb-ph-credential-access">Cred access</span> | <span class="nxc-badge nb-prod-hot">cleartext creds</span> | Dump MSOL cleartext password and Entra ID credentials from the localDB on the… |
 | [`nanodump`](../modules/nanodump.md) | <span class="nxc-badge nb-admin">Admin</span> | <span class="nxc-badge nb-ph-credential-access">Cred access</span> | <span class="nxc-badge nb-prod-hot">hashes</span> | Get lsass dump using nanodump and parse the result with pypykatz |
 | [`notepad`](../modules/notepad.md) | <span class="nxc-badge nb-admin">Admin</span> | <span class="nxc-badge nb-ph-credential-access">Cred access</span> | <span class="nxc-badge nb-prod">files</span> | Extracts content from Windows Notepad tab state binary files. |
-| [`notepad++`](../modules/notepad.md) | <span class="nxc-badge nb-admin">Admin</span> | <span class="nxc-badge nb-ph-credential-access">Cred access</span> | <span class="nxc-badge nb-prod">files</span> | Extracts notepad++ unsaved files. |
+| [`notepad++`](../modules/notepad-plus-plus.md) | <span class="nxc-badge nb-admin">Admin</span> | <span class="nxc-badge nb-ph-credential-access">Cred access</span> | <span class="nxc-badge nb-prod">files</span> | Extracts notepad++ unsaved files. |
 | [`ntds-dump-raw`](../modules/ntds-dump-raw.md) | <span class="nxc-badge nb-admin">Admin</span> | <span class="nxc-badge nb-ph-credential-access">Cred access</span> | <span class="nxc-badge nb-prod-hot">ntds</span> | Extracting the ntds.dit, SAM, and SYSTEM files from DC by accessing the raw… |
 | [`ntdsutil`](../modules/ntdsutil.md) | <span class="nxc-badge nb-admin">Admin</span> | <span class="nxc-badge nb-ph-credential-access">Cred access</span> | <span class="nxc-badge nb-prod-hot">ntds</span> | Dump NTDS with ntdsutil |
 | [`powershell_history`](../modules/powershell-history.md) | <span class="nxc-badge nb-admin">Admin</span> | <span class="nxc-badge nb-ph-credential-access">Cred access</span> | <span class="nxc-badge nb-prod-hot">cleartext creds</span> <span class="nxc-badge nb-prod">files</span> | Extracts PowerShell history for all users and looks for sensitive commands. |
@@ -206,7 +206,7 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     |---|---|---|
     | `--version` | Display nxc version |  |
     | `-t`, `--threads` | set how many concurrent threads to use | default: `256` |
-    | `--timeout` | [DEPRECATED] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
+    | `--timeout` | \[DEPRECATED\] no longer used, replaced by per-protocol timeouts (--smb-timeout, --ldap-timeout, --dcom-timeout) |  |
     | `--jitter` | sets a random delay between each authentication |  |
     | `--exclude-hosts` | Exclude one or more hosts, IPs, CIDRs or hostnames from the scan |  |
     | `--skip-self` | Exclude the local machine from the scan |  |
@@ -245,6 +245,15 @@ Common groups are shown inline; the rest are collapsed — expand as needed.
     | `--qwinsta` | Enumerate user sessions. If a username is given, filter for it; if a file is given, filter for listed usernames. If no value is given, list all. |  |
     | `--tasklist` | Enumerate running processes and filter for the specified one if specified |  |
     | `--taskkill` | Kills a specific PID or a proces name's PID's |  |
+
+### Modules
+
+| Flag | Help | Default / choices |
+|---|---|---|
+| `-M`, `--module` | module to use | 137 choices, see the [module index](../modules/index.md) |
+| `-o` | module options |  |
+| `-L`, `--list-modules` | list available modules |  |
+| `--options` | display module options |  |
 
 ??? info "Output Options"
 

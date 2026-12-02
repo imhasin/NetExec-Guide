@@ -1,6 +1,6 @@
 # `petitpotam`
 
-> [REMOVED] Module to check if the DC is vulnerable to PetitPotam, credit to @topotam
+> \[REMOVED\] Module to check if the DC is vulnerable to PetitPotam, credit to @topotam
 
 !!! warning "Removed from current NetExec"
 

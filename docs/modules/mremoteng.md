@@ -1,6 +1,6 @@
 # `mremoteng`
 
-> Dump mRemoteNG Passwords in AppData and in Desktop / Documents folders (digging recursively in them) 
+> Dump mRemoteNG Passwords in AppData and in Desktop / Documents folders (digging recursively in them)
 
 <p class="nxc-badges"><span class="nxc-badge nb-admin">Admin</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Credential Dumping</span> <span class="nxc-badge nb-proto">smb</span> <span class="nxc-badge nb-proto">wmi</span> <span class="nxc-badge nb-proto">winrm</span> <span class="nxc-badge nb-proto">mssql</span></p>
 

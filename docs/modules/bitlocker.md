@@ -25,8 +25,8 @@
     ```text
     USAGE:
 
-NetExec smb <IP> -u <username> -p <password> -M bitlocker
-NetExec wmi <IP> -u <username> -p <password> -M bitlocker (Better option to use on real life.)
+    NetExec smb <IP> -u <username> -p <password> -M bitlocker
+    NetExec wmi <IP> -u <username> -p <password> -M bitlocker (Better option to use on real life.)
     ```
 
 ## Usage

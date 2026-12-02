@@ -1,6 +1,6 @@
 # `efsr_spray`
 
-> [REMOVED] Tries to activate the EFSR service by creating a file with the encryption attribute on some available share.
+> \[REMOVED\] Tries to activate the EFSR service by creating a file with the encryption attribute on some available share.
 
 !!! warning "Removed from current NetExec"
 
@@ -23,8 +23,8 @@
 
     ```text
     FILE_NAME      Name of the file which will be tried to create and afterwards delete
-SHARE_NAME     If set, ONLY this share will be used
-EXCLUDED_SHARES List of share names which will not be used, separated by comma
+    SHARE_NAME     If set, ONLY this share will be used
+    EXCLUDED_SHARES List of share names which will not be used, separated by comma
     ```
 
 ## Usage

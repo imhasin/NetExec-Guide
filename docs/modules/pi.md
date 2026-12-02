@@ -24,9 +24,9 @@
 
     ```text
     PID       // Process ID for Target User, PID=pid
-EXEC      // Command to exec, EXEC='command'  Single quote is better to use
+    EXEC      // Command to exec, EXEC='command'  Single quote is better to use
 
-This module reads the executed command output under the name C:\windows\temp\output.txt and deletes it. In case of a possible error, it may need to be deleted manually.
+    This module reads the executed command output under the name C:\windows\temp\output.txt and deletes it. In case of a possible error, it may need to be deleted manually.
     ```
 
 ## Usage

@@ -1,6 +1,6 @@
 # `slinky`
 
-> Creates windows shortcuts with the icon attribute containing a URI to the specified  server (default SMB) in all shares with write permissions
+> Creates windows shortcuts with the icon attribute containing a URI to the specified server (default SMB) in all shares with write permissions
 
 <p class="nxc-badges"><span class="nxc-badge nb-cred">Any cred</span> <span class="nxc-badge nb-ph-credential-access">Cred access</span> <span class="nxc-badge nb-cat">Privilege Escalation</span> <span class="nxc-badge nb-proto">smb</span></p>
 

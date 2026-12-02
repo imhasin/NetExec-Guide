@@ -8,12 +8,13 @@ Mechanical facts only (names, options, hooks, descriptions). Human fields live i
 """
 import argparse
 import ast
+import inspect
 import json
 import sys
 from pathlib import Path
 
-import nxc
-from nxc.helpers.misc import CATEGORY
+# NetExec itself is imported inside main(): module_static() is pure AST work and is
+# unit-tested without NetExec installed.
 
 
 class _Stop(Exception):
@@ -78,7 +79,10 @@ def protocol_args(sub):
 def module_static(path):
     src = Path(path).read_text(encoding="utf-8", errors="replace")
     tree = ast.parse(src)
-    cls = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "NXCModule"][-1]
+    classes = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "NXCModule"]
+    if not classes:
+        raise ValueError(f"{path}: no top-level NXCModule class")
+    cls = classes[-1]
     hooks = [n.name for n in cls.body if isinstance(n, ast.FunctionDef) and n.name.startswith("on_")]
     attrs = {}
     for n in cls.body:
@@ -101,6 +105,8 @@ def module_static(path):
 
 
 def main(out):
+    import nxc
+    from nxc.helpers.misc import CATEGORY
     # A fresh NetExec install has no ~/.nxc yet (nxc creates it on first run), and building
     # the parser lists ~/.nxc/modules for custom modules: create the empty dir so CI works.
     (Path.home() / ".nxc" / "modules").mkdir(parents=True, exist_ok=True)
@@ -123,10 +129,10 @@ def main(out):
             continue
         try:
             spec = ML.load_module_file(str(p)).NXCModule
+            st = module_static(p)
         except Exception as e:  # noqa
             print("skip", p, e, file=sys.stderr)
             continue
-        st = module_static(p)
         desc = spec.description
         info = {
             "name": spec.name,
@@ -136,7 +142,9 @@ def main(out):
             "protocols": list(spec.supported_protocols),
             "category": spec.category.name if isinstance(spec.category, CATEGORY) else str(spec.category),
             "requires_admin": hasattr(spec, "on_admin_login"),
-            "options_doc": (spec.options.__doc__ or "").strip(),
+            # cleandoc: Python 3.13+ dedents docstrings at compile time, older versions do not;
+            # normalise so the output is the same on every Python version
+            "options_doc": inspect.cleandoc(spec.options.__doc__ or "").strip(),
             "opsec_safe": getattr(spec, "opsec_safe", None),
             "multiple_hosts": getattr(spec, "multiple_hosts", None),
             **st,
