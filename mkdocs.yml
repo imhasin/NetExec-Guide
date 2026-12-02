@@ -1,5 +1,6 @@
 site_name: NetExec Reference
 site_description: Operator-first, source-generated documentation for NetExec (nxc) — every protocol, every module (including undocumented ones), organised around how a real engagement actually runs.
+site_url: https://imhasin.github.io/NetExec-Guide/
 repo_url: https://github.com/imhasin/NetExec-Guide
 repo_name: imhasin/NetExec-Guide
 theme:
@@ -92,4 +93,7 @@ nav:
   - Modules:
     - All modules: modules/index.md
   - About:
+    - How it works: about/how-it-works.md
     - Testing and benchmark: about/benchmark.md
+    - Development: about/development.md
+  - Changelog: https://github.com/imhasin/NetExec-Guide/blob/main/CHANGELOG.md
