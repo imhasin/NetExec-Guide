@@ -40,7 +40,7 @@ Operator-first, generated-from-source documentation of
     Flags and docstrings are introspected from source; phase/requires/produces/opsec
     are curated on top. Nothing is transcribed from `--help`.
 
-    [:octicons-arrow-right-24: Regenerate against a newer nxc](https://github.com/imhasin/NetExec-Guide#regenerating-against-a-newer-netexec-release)
+    [:octicons-arrow-right-24: How it works and regenerating against a newer nxc](about/how-it-works.md)
 
 </div>
 
@@ -56,3 +56,10 @@ nxc ldap <dc> -u '' -p ''                           # confirm the domain name, t
     If you already have a credential, skip straight to the
     [module quick reference by situation](methodology/index.md#module-quick-reference-by-situation) —
     it's organised around exactly that question.
+
+## Where to go next
+
+- [How it works and why it exists](about/how-it-works.md)
+- [Testing and benchmark](about/benchmark.md)
+- [Development](about/development.md)
+- [Changelog](https://github.com/imhasin/NetExec-Guide/blob/main/CHANGELOG.md)
