@@ -22,7 +22,7 @@
 
 !!! tip "Notes"
 
-    Supports -x/-X command exec, --sam/--lsa/--ntds dumping, file ops, and the largest module set (88 modules).
+    Supports -x/-X command exec, --sam/--lsa/--ntds dumping, file ops, and the largest module set (88 modules). If NTLM auth fails with STATUS_ACCOUNT_RESTRICTED against creds you're sure are correct, retry with -k (Kerberos) over the FQDN; if -k itself then fails with KRB_AP_ERR_SKEW, sync your clock to the DC first (sudo ntpdate -u <DC_IP>).
 
 ## Modules on this protocol
 

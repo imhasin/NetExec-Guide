@@ -14,7 +14,7 @@
 
 !!! tip "When to use it"
 
-    Enables or disables xp_cmdshell so that -x works.
+    Manually enables or disables xp_cmdshell. nxc's -x already toggles xp_cmdshell on and off automatically around each command, so you only need this module for deliberate manual control (e.g. leaving it enabled across several -x calls, or re-disabling it afterwards for opsec).
 
 !!! note "Opsec / footprint"
 

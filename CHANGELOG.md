@@ -10,6 +10,24 @@ tooling are minor; corrections are patches.
 
 ## [Unreleased]
 
+### Added
+- "Troubleshooting: gotchas that eat real time" subsection on the methodology page
+  (`data/curated/walkthrough.md`): a response-code table (`STATUS_LOGON_FAILURE`,
+  `STATUS_PASSWORD_MUST_CHANGE`, `STATUS_ACCOUNT_DISABLED`, `STATUS_ACCOUNT_LOCKED_OUT`,
+  `STATUS_ACCOUNT_RESTRICTED`, `STATUS_USER_SESSION_DELETED`) and worked explanations of
+  `-u`/`-p` file-pairing semantics with `--no-bruteforce`/`--continue-on-success`.
+- Null-session vs. guest-session distinction, Kerberos clock-skew (`KRB_AP_ERR_SKEW`) and
+  `STATUS_ACCOUNT_RESTRICTED` → `-k` fallback guidance, and a Kerberoast/AS-REP →
+  hashcat (modes `13100`/`18200`) hand-off note, folded into the Scenario 1/2 walkthrough
+  steps and the `smb`/`ldap` protocol page notes.
+- MSSQL `--local-auth`/`sa`-spray step called out explicitly in Scenario 2, and in the
+  `mssql` protocol page notes.
+
+### Changed
+- `enable_cmdshell` module note reworded: clarifies that `-x` over MSSQL already toggles
+  `xp_cmdshell` automatically, so the module is for deliberate manual control only, not a
+  prerequisite for `-x`.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

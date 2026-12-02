@@ -18,7 +18,7 @@
 
 !!! tip "Notes"
 
-    xp_cmdshell-based exec (-x), linked-server hopping (exec_on_link/link_xpcmd), 22 modules.
+    xp_cmdshell-based exec (-x), linked-server hopping (exec_on_link/link_xpcmd), 22 modules. SQL Server often carries a local sysadmin login distinct from AD (classically sa) — spray local accounts separately with --local-auth; -x auto-toggles xp_cmdshell around the command, so the enable_cmdshell module is only needed for deliberate manual on/off control.
 
 ## Modules on this protocol
 
