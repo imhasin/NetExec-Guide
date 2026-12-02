@@ -1,5 +1,7 @@
 # NetExec Reference
 
+📖 **Documentation: https://imhasin.github.io/NetExec-Guide/** — [Methodology / kill-chain walkthrough](https://imhasin.github.io/NetExec-Guide/methodology/) · [Protocols](https://imhasin.github.io/NetExec-Guide/protocols/) · [Modules](https://imhasin.github.io/NetExec-Guide/modules/)
+
 A source-generated, operator-first reference for [NetExec](https://github.com/Pennyw0rth/NetExec) (nxc):
 every protocol and every module introspected straight from NetExec's own code — flags, options, hooks and
 docstrings — then hand-annotated with the one thing the code can't tell you: *when* to reach for each module in
@@ -8,8 +10,6 @@ footprint, and the whole thing is navigable both as a flat module index and as a
 against **v1.5.1** ("Yippie-Ki-Yay", commit `3999b0ab`): 10 protocols, 126 active modules (137 total tracked
 including historical/removed ones), including modules not listed in the official wiki at the time of writing
 (e.g. `slinky`).
-
-Live site: **https://imhasin.github.io/NetExec-Guide/**
 
 > **Not a CLI tool.** The other repos in this set are standalone tools with a benchmarkable output; this one is
 > a documentation site *about* NetExec, so it's structured around reference completeness and engagement flow
