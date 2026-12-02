@@ -92,4 +92,5 @@ make integration    # installs NetExec 3999b0ab, re-introspects, requires a byte
 - **Introspection:** AST extraction never executes a module file and survives missing classes, syntax
   errors, undecodable bytes and oversized attributes.
 - **Integration (CI):** installs NetExec `3999b0ab` into a venv, re-introspects, and requires the committed
-  `nxc.json` byte for byte. Then `mkdocs build --strict` fails on any broken link.
+  `nxc.json` byte for byte. Pinned to Python 3.13: argparse files the `-h`/`--verbose`/`--debug` flags into
+  different groups on 3.12, and 3.13 dedents docstrings (introspection now normalises those with `cleandoc`). Then `mkdocs build --strict` fails on any broken link.

@@ -8,6 +8,7 @@ Mechanical facts only (names, options, hooks, descriptions). Human fields live i
 """
 import argparse
 import ast
+import inspect
 import json
 import sys
 from pathlib import Path
@@ -141,7 +142,9 @@ def main(out):
             "protocols": list(spec.supported_protocols),
             "category": spec.category.name if isinstance(spec.category, CATEGORY) else str(spec.category),
             "requires_admin": hasattr(spec, "on_admin_login"),
-            "options_doc": (spec.options.__doc__ or "").strip(),
+            # cleandoc: Python 3.13+ dedents docstrings at compile time, older versions do not;
+            # normalise so the output is the same on every Python version
+            "options_doc": inspect.cleandoc(spec.options.__doc__ or "").strip(),
             "opsec_safe": getattr(spec, "opsec_safe", None),
             "multiple_hosts": getattr(spec, "multiple_hosts", None),
             **st,
