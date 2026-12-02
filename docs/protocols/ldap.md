@@ -22,7 +22,7 @@
 
 !!! tip "Notes"
 
-    Hosts the BloodHound ingestor (--bloodhound), gMSA/LAPS dumping, Kerberoast/ASREPRoast flags, and 30 modules.
+    Hosts the BloodHound ingestor (--bloodhound), gMSA/LAPS dumping, Kerberoast/ASREPRoast flags, and 30 modules. --kerberoasting/--asreproast write hashcat-ready output (modes 13100/18200) — crack with hashcat -m 13100 <file> wordlist.txt (18200 for AS-REP) before expecting a cleartext password back.
 
 ## Modules on this protocol
 
