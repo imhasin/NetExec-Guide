@@ -116,3 +116,12 @@ def test_neutralise_does_not_touch_real_data_shape():
     data = copy.deepcopy(bs.DATA)  # already neutralised at import: idempotent on names
     for n in data["modules"]:
         bs._check_name("module", n)
+
+
+@pytest.mark.parametrize("payload", HOSTILE)
+def test_group_titles_and_flags_are_inert(payload):
+    act = {"flags": [f"--x{payload}"], "dest": "x", "help": "h", "action": "store"}
+    data = {"modules": {}, "protocols": {"smb": {"help": "", "groups": {payload: [act]}}}}
+    bs._neutralise_upstream(data)
+    for collapse in (True, False):
+        assert_inert(render(bs.arg_table(data["protocols"]["smb"]["groups"], collapse_secondary=collapse)))

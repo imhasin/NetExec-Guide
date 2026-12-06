@@ -56,8 +56,11 @@ def _neutralise_upstream(data):
     for pname, pdata in data.get("protocols", {}).items():
         _check_name("protocol", pname)
         pdata["help"] = _md_safe(pdata.get("help") or "")
-        for acts in (pdata.get("groups") or {}).values():
+        # group titles become headings/admonition titles, flags go into code spans
+        pdata["groups"] = {_md_safe(g): acts for g, acts in (pdata.get("groups") or {}).items()}
+        for acts in pdata["groups"].values():
             for a in acts:
+                a["flags"] = [_md_safe(f) for f in a.get("flags") or []]
                 a["help"] = _md_safe(a.get("help") or "")
                 if a.get("choices"):
                     a["choices"] = [_md_safe(str(c)) for c in a["choices"]]
